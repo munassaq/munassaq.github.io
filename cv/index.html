@@ -7,7 +7,7 @@
 <meta name="claude:search" content="أداة عربية وإنجليزية لتصميم السيرة الذاتية: يختار المستخدم واحدًا من عشرين تصميمًا، ويكتب بياناته، ويغيّر اللون والخط وشكل الصورة الشخصية، ثم يحمّل سيرته ملف PDF. تشبه منشئ السير الذاتية مع معاينة حية لصفحة A4.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@400;500;700&family=Alexandria:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@400;500;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Almarai:wght@300&family=Alexandria:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b1d21);--card:light-dark(#fff,#12292e);--ink:light-dark(#10262b,#e9efe9);--mute:light-dark(#5d6f73,#9fb2b4);--line:light-dark(#dfe3e1,#244148);--brand:#0E3B43;--acc:#F2A93B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -70,6 +70,16 @@ textarea{min-height:80px;resize:vertical}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
 #msg{min-height:22px;font-size:14px;margin-top:8px}
 
+
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:440px;width:100%;text-align:center}
+#gate b.lg{font:700 26px Alexandria,Tajawal,sans-serif;color:var(--ink)}#gate b.lg i{font-style:normal;color:var(--acc)}
+#gate h1{font-size:21px;margin:14px 0 6px}#gate p{color:var(--mute);margin:0 0 14px}
+#gate input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-size:20px;letter-spacing:2px;direction:ltr}
+#gate .err{color:#c0392b;min-height:22px;margin:8px 0}
+#gate a{color:var(--ink)}
+.lock{font-size:13px;color:var(--mute);margin-inline-start:6px}
 /* ===== CV page ===== */
 .cv{width:794px;height:1123px;background:#fff;color:#22282a;font-family:var(--f);font-size:14px;line-height:1.55;overflow:hidden;position:relative;text-align:start}
 .cv *{box-sizing:border-box}
@@ -90,6 +100,8 @@ textarea{min-height:80px;resize:vertical}
 .cv .ph.circle{border-radius:50%}.cv .ph.round{border-radius:18px}.cv .ph.none{display:none}
 .cv .ct div{margin:3px 0;overflow-wrap:anywhere}
 .cv .chips span{display:inline-block;padding:3px 10px;margin:0 0 6px;margin-inline-end:6px;border-radius:999px;font-size:12.5px}
+.cv .orn{position:absolute;inset:0;width:794px;height:1123px;pointer-events:none;z-index:2}
+.cv>div:not(.orn){position:relative;z-index:1}
 /* side */
 .L-side{display:grid;grid-template-columns:250px 1fr;height:100%}
 .L-side aside{background:var(--c);color:#fff;padding:40px 26px}
@@ -107,7 +119,7 @@ textarea{min-height:80px;resize:vertical}
 .L-band h2{display:flex;align-items:center;gap:10px}
 .L-band h2::after{content:"";flex:1;height:2px;background:var(--a)}
 .L-band .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.L-band .chips span{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.L-band .chips span{background:var(--c10);color:var(--c)}
 /* minimal */
 .L-min{padding:50px 50px}
 .L-min .hd{display:flex;gap:24px;align-items:center;padding-bottom:20px;border-bottom:3px solid var(--a);margin-bottom:26px}
@@ -119,12 +131,12 @@ textarea{min-height:80px;resize:vertical}
 .L-min .g aside h2{color:var(--a)}
 .L-min .chips span{border:1px solid var(--c);color:var(--c)}
 /* timeline */
-.L-time .hd{padding:44px 50px 28px;display:flex;gap:24px;align-items:center;background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 9%,#fff),#fff)}
+.L-time .hd{padding:44px 50px 28px;display:flex;gap:24px;align-items:center;background:linear-gradient(to bottom,var(--c09),#fff)}
 .L-time .hd .ph{width:120px;height:120px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--c)}
 .L-time h1{color:var(--c)}
 .L-time .hd .ct{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#5b6466;margin-top:10px}
 .L-time .bd{padding:6px 50px 30px}
-.L-time .tl{border-inline-start:3px solid color-mix(in srgb,var(--a) 50%,#fff);padding-inline-start:20px;margin-inline-start:6px}
+.L-time .tl{border-inline-start:3px solid var(--a50);padding-inline-start:20px;margin-inline-start:6px}
 .L-time .tl .jb{position:relative}
 .L-time .tl .jb::before{content:"";position:absolute;inset-inline-start:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--a);border:3px solid #fff}
 .L-time .two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
@@ -139,10 +151,11 @@ textarea{min-height:80px;resize:vertical}
 .L-center h2::before,.L-center h2::after{content:"";flex:1;height:1px;background:var(--a)}
 .L-center .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .L-center .chips{text-align:center}
-.L-center .chips span{background:color-mix(in srgb,var(--a) 18%,#fff);color:#3b2a10}
+.L-center .chips span{background:var(--a18);color:#3b2a10}
 </style>
 </head>
 <body>
+<div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم السيرة الذاتية</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode" style="text-align:start">رمز الدخول</label><input id="gcode" autocomplete="off" autocapitalize="characters" placeholder="CV-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p></form></div>
 <header>
   <b>منسّق <i>•</i> MUNASSAQ</b>
   <p id="hint">اختر تصميمك، واكتب بياناتك، ثم حمّل سيرتك PDF.</p>
@@ -165,6 +178,7 @@ textarea{min-height:80px;resize:vertical}
       <label for="c-c">لون مخصص</label><input type="color" id="c-c" style="width:64px;height:44px;border:0;background:none">
       <h3>لون التمييز</h3><div class="sw" id="sw-a"></div>
       <label for="c-a">لون مخصص</label><input type="color" id="c-a" style="width:64px;height:44px;border:0;background:none">
+      <h3>الزخرفة</h3><div class="opts" id="orns"></div>
       <h3>الخط</h3><div class="opts" id="fonts"></div>
       <h3>الصورة الشخصية</h3>
       <div class="photo"><div class="pv" id="pv"></div><div><label for="ph" style="margin-top:0">ارفع صورتك</label><input type="file" id="ph" accept="image/*"></div></div>
@@ -186,10 +200,25 @@ textarea{min-height:80px;resize:vertical}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAY=[['side','جانبي','Sidebar'],['band','شريط علوي','Banner'],['min','هادئ','Minimal'],['time','خط زمني','Timeline'],['center','متوازن','Centered']];
-const PAL=[['#0E3B43','#E0942A','بترولي','Petrol'],['#6B1E33','#C98B5B','عنابي','Burgundy'],['#1F4FA3','#F25C54','أزرق ملكي','Royal blue'],['#2E2E33','#3BA99C','فحمي','Charcoal']];
-const CS=['#0E3B43','#6B1E33','#1F4FA3','#2E2E33','#7A4E2D','#3E2C6B','#0F6E7A','#9B2335'];
-const AS=['#E0942A','#C98B5B','#F25C54','#3BA99C','#D4AF37','#7FD1C3','#E86A92','#8FA31E'];
-const FONTS=['Tajawal','Cairo','Almarai','IBM Plex Sans Arabic','Readex Pro'];
+const PAL=[['#0E3B43','#E0942A','بترولي','Petrol'],['#6B1E33','#C98B5B','عنابي','Burgundy'],['#1F4FA3','#F25C54','أزرق ملكي','Royal blue'],['#2E2E33','#3BA99C','فحمي','Charcoal'],['#0F4D3A','#D4AF37','زمردي','Emerald'],['#3E2C6B','#E8A0B4','بنفسجي','Violet'],['#7A4E2D','#E3B26B','بني دافئ','Warm brown'],['#14213D','#8FB8FF','كحلي','Navy']];
+const CS=['#0E3B43','#6B1E33','#1F4FA3','#2E2E33','#7A4E2D','#3E2C6B','#0F6E7A','#9B2335','#0F4D3A','#14213D','#4A5D23','#5C1A2B'];
+const AS=['#E0942A','#C98B5B','#F25C54','#3BA99C','#D4AF37','#7FD1C3','#E86A92','#8FA31E','#8FB8FF','#E3B26B','#B06BD9','#1F8A70'];
+const FONTS=['Tajawal','Cairo','Almarai','IBM Plex Sans Arabic','Readex Pro','Changa','El Messiri','Noto Kufi Arabic'];
+const ORN=[['none','بدون','None'],['frame','إطار مزدوج','Double frame'],['star','نجوم إسلامية','Islamic stars'],['najdi','نقش نجدي','Najdi pattern'],['corner','زخرفة الزاوية','Corner rosette'],['dots','نقاط','Dots'],['waves','أمواج','Waves'],['line','خط ذهبي','Gold line']];
+const star=(x,y,r,f,o)=>{let p='';for(let i=0;i<16;i++){const g=Math.PI*i/8,rr=i%2?r*.55:r;p+=`${(x+rr*Math.sin(g)).toFixed(1)},${(y-rr*Math.cos(g)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}" opacity="${o}"/>`};
+function orn(k,c,a,rtl){
+ const W=794,H=1123;let g='';
+ if(k==='frame')g=`<rect x="14" y="14" width="${W-28}" height="${H-28}" fill="none" stroke="${a}" stroke-width="3"/><rect x="22" y="22" width="${W-44}" height="${H-44}" fill="none" stroke="${a}" stroke-width="1"/>`;
+ if(k==='star'){for(let x=20;x<W;x+=44)g+=star(x,H-24,14,a,.55);g+=`<rect x="0" y="${H-6}" width="${W}" height="6" fill="${c}"/>`}
+ if(k==='najdi'){for(let x=0;x<W;x+=34)g+=`<path d="M${x} ${H} L${x+17} ${H-30} L${x+34} ${H}Z" fill="${a}" opacity=".8"/><path d="M${x+9} ${H} L${x+17} ${H-14} L${x+25} ${H}Z" fill="${c}"/>`;g+=`<rect x="0" y="${H-38}" width="${W}" height="3" fill="${a}" opacity=".6"/>`}
+ if(k==='corner'){const cx=rtl?0:W,cy=H;for(let r=60;r<=220;r+=40)g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${a}" stroke-width="2" opacity=".35"/>`;for(let i=0;i<7;i++){const t=Math.PI/2*i/6,x=cx+(rtl?1:-1)*140*Math.cos(t),y=cy-140*Math.sin(t);g+=star(x,y,12,a,.45)}}
+ if(k==='dots'){const x0=rtl?24:W-24-9*18;for(let i=0;i<10;i++)for(let j=0;j<6;j++)g+=`<circle cx="${x0+i*18}" cy="${H-24-j*18}" r="3" fill="${a}" opacity="${(.15+.07*(6-j)).toFixed(2)}"/>`}
+ if(k==='waves')g=`<path d="M0 ${H} V${H-60} Q${W*.25} ${H-100} ${W*.5} ${H-60} T${W} ${H-60} V${H}Z" fill="${a}" opacity=".22"/><path d="M0 ${H} V${H-34} Q${W*.25} ${H-64} ${W*.5} ${H-34} T${W} ${H-34} V${H}Z" fill="${c}" opacity=".9"/>`;
+ if(k==='line')g=`<rect x="0" y="0" width="${W}" height="8" fill="${a}"/><rect x="0" y="${H-8}" width="${W}" height="8" fill="${a}"/>`;
+ return g?`<svg class="orn" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`:'';
+}
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const mix=(h,p)=>{const c=hex(h);return '#'+c.map(v=>Math.round(v*p+255*(1-p)).toString(16).padStart(2,'0')).join('')};
 const SHAPES=[['circle','دائرية','Circle'],['round','مربعة','Square'],['none','بدون صورة','No photo']];
 const SEC={ar:{summary:'نبذة مختصرة',exp:'الخبرات العملية',edu:'التعليم',skills:'المهارات',courses:'الدورات والشهادات',langs:'اللغات',contact:'التواصل'},en:{summary:'Profile',exp:'Experience',edu:'Education',skills:'Skills',courses:'Courses & certificates',langs:'Languages',contact:'Contact'}};
 const SECKEYS=['summary','exp','edu','skills','courses','langs'];
@@ -210,8 +239,13 @@ const SAMPLE={
   skills:'Recruitment & interviewing\nEmployee development\nMudad & Qiwa\nMicrosoft Excel\nCommunication\nProblem solving',
   courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021',
   langs:'Arabic — Native\nEnglish — Very good'}};
+const KEYS={'133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'};
+let ACCESS=null;
+const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s_]+/g,'').replace(/[–—]/g,'-');
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function check(code){const k=KEYS[await sha(norm(code))];return k||null}
 const clone=o=>JSON.parse(JSON.stringify(o));
-let S={lang:'ar',lay:'side',c:PAL[0][0],a:PAL[0][1],font:'Tajawal',shape:'circle',photo:'',show:{summary:1,exp:1,edu:1,skills:1,courses:1,langs:1},data:clone(SAMPLE),edited:0,tab:'d'};
+let S={lang:'ar',lay:'side',orn:'none',c:PAL[0][0],a:PAL[0][1],font:'Tajawal',shape:'circle',photo:'',show:{summary:1,exp:1,edu:1,skills:1,courses:1,langs:1},data:clone(SAMPLE),edited:0,tab:'d'};
 
 const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
 function parts(st){
@@ -238,7 +272,7 @@ function cv(st){
  if(st.lay==='min')h=`<div class="L-min"><div class="hd">${p.ph}<div>${p.name}<div class="ct">${p.ct}</div></div></div><div class="g"><div>${p.summary}${p.exp}${p.eduS}</div><aside>${p.skills}${p.courses}${p.langs}</aside></div></div>`;
  if(st.lay==='time')h=`<div class="L-time"><div class="hd">${p.ph}<div>${p.name}<div class="ct">${p.ct}</div></div></div><div class="bd">${p.summary}${st.show.exp&&p.jobs?`<section><h2>${p.L.exp}</h2><div class="tl">${p.jobs}</div></section>`:''}<div class="two"><div>${p.eduS}</div><div>${p.skills}</div><div>${p.courses}${p.langs}</div></div></div></div>`;
  if(st.lay==='center')h=`<div class="L-center"><div class="hd">${p.ph}${p.name}<div class="ct">${p.ct}</div></div>${p.summary}${p.exp}<div class="two"><div>${p.eduS}${p.courses}</div><div>${p.skills}${p.langs}</div></div></div>`;
- return `<div class="cv" dir="${dir}" style="--c:${st.c};--a:${st.a};--f:'${st.font}',Tajawal,sans-serif">${h}</div>`;
+ return `<div class="cv" dir="${dir}" style="--c:${st.c};--a:${st.a};--c09:${mix(st.c,.09)};--c10:${mix(st.c,.1)};--a50:${mix(st.a,.5)};--a18:${mix(st.a,.18)};--f:'${st.font}',Tajawal,sans-serif">${h}${orn(st.orn||'none',st.c,st.a,dir==='rtl')}</div>`;
 }
 function fit(box){const w=box.clientWidth;const inner=box.firstElementChild;if(inner)inner.style.transform=`scale(${w/794})`}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
@@ -246,8 +280,9 @@ const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function gallery(){
  const g=$('gal');let html='';
  LAY.forEach(l=>PAL.forEach((pl,i)=>{
-  const st={...S,lay:l[0],c:pl[0],a:pl[1]};const on=S.lay===l[0]&&S.c===pl[0]&&S.a===pl[1];
-  html+=`<button class="th" data-l="${l[0]}" data-p="${i}" aria-pressed="${on}"><div class="mini"><div ${S.lang==='en'?'dir="ltr"':''}>${cv(st)}</div></div><span>${S.lang==='ar'?l[1]+' • '+pl[2]:l[2]+' • '+pl[3]}</span></button>`;
+  const li=LAY.indexOf(l),o=ORN[(li*3+i)%ORN.length][0];
+  const st={...S,lay:l[0],c:pl[0],a:pl[1],orn:o};const on=S.lay===l[0]&&S.c===pl[0]&&S.a===pl[1]&&(S.orn||'none')===o;
+  html+=`<button class="th" data-l="${l[0]}" data-p="${i}" data-o="${o}" aria-pressed="${on}"><div class="mini"><div ${S.lang==='en'?'dir="ltr"':''}>${cv(st)}</div></div><span>${S.lang==='ar'?l[1]+' • '+pl[2]:l[2]+' • '+pl[3]}</span></button>`;
  }));
  g.innerHTML=html;
  g.querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)});
@@ -289,7 +324,7 @@ $('p-f').addEventListener('click',e=>{
 });
 $('gal').addEventListener('click',e=>{
  const b=e.target.closest('.th');if(!b)return;const pl=PAL[+b.dataset.p];
- S.lay=b.dataset.l;S.c=pl[0];S.a=pl[1];
+ S.lay=b.dataset.l;S.c=pl[0];S.a=pl[1];S.orn=b.dataset.o;
  $('gal').querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',x===b));
  style();upd();
  if(innerWidth<900)$('paper').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -300,13 +335,14 @@ function style(){
  $('c-c').value=S.c;$('c-a').value=S.a;
  $('fonts').innerHTML=FONTS.map(f=>`<button data-f="${f}" style="font-family:'${f}'" aria-pressed="${S.font===f}">${f==='IBM Plex Sans Arabic'?'IBM Plex':f} أبجد</button>`).join('');
  const en=S.lang==='en';
+ $('orns').innerHTML=ORN.map(o=>`<button data-o="${o[0]}" aria-pressed="${(S.orn||'none')===o[0]}">${en?o[2]:o[1]}</button>`).join('');
  $('shapes').innerHTML=SHAPES.map(s=>`<button data-s="${s[0]}" aria-pressed="${S.shape===s[0]}">${en?s[2]:s[1]}</button>`).join('');
  $('secs').innerHTML=SECKEYS.map(k=>`<label><input type="checkbox" id="s-${k}" ${S.show[k]?'checked':''}>${SEC[S.lang][k]}</label>`).join('');
  $('pv').style.backgroundImage=S.photo?`url(${S.photo})`:'';
 }
 $('p-s').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.c)S.c=x.c;else if(x.a)S.a=x.a;else if(x.f)S.font=x.f;else if(x.s)S.shape=x.s;else return;
+ if(x.o)S.orn=x.o;else if(x.c)S.c=x.c;else if(x.a)S.a=x.a;else if(x.f)S.font=x.f;else if(x.s)S.shape=x.s;else return;
  style();upd();
 });
 $('c-c').addEventListener('input',e=>{S.c=e.target.value;upd()});
@@ -323,6 +359,7 @@ $('ph').addEventListener('change',e=>{
 function tab(t){S.tab=t;['d','f','s'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===t);$('p-'+k).hidden=k!==t});if(t==='d')gallery()}
 ['d','f','s'].forEach(k=>$('t-'+k).addEventListener('click',()=>tab(k)));
 function lang(l){
+ if(l==='en'&&ACCESS==='ar'){$('msg').textContent='رمزك للنسخة العربية فقط. للنسخة الإنجليزية اشترِ باقة «عربي وإنجليزي».';l='ar'}
  S.lang=l;$('l-ar').setAttribute('aria-pressed',l==='ar');$('l-en').setAttribute('aria-pressed',l==='en');
  form();style();if(S.tab==='d')gallery();upd();
 }
@@ -352,8 +389,20 @@ function start(saved){
  let s=saved&&saved.data?saved:null;
  if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-cv')||'null')}catch(e){}}
  if(s&&s.data&&s.data.ar)S={...S,...s};
- lang(S.lang);tab(S.tab||'d');ro.observe($('paper'));
+ boot();
 }
+function run(){lang(S.lang);tab(S.tab||'d');ro.observe($('paper'));$('l-en').innerHTML=ACCESS==='ar'?'English <span class="lock">🔒</span>':'English'}
+async function boot(){
+ const u=new URL(location.href).searchParams.get('k');
+ let saved=null;try{saved=localStorage.getItem('munassaq-cv-key')}catch(e){}
+ for(const c of [u,saved]){if(c){const a=await check(c);if(a){ACCESS=a;try{localStorage.setItem('munassaq-cv-key',norm(c))}catch(e){};break}}}
+ if(u)history.replaceState(null,'',location.pathname);
+ if(ACCESS){$('gate').hidden=true;run();return}
+ $('gate').hidden=false;$('gcode').focus();
+}
+$('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gcode').value,a=await check(v);
+ if(!a){$('gerr').textContent='الرمز غير صحيح. تأكد منه كما وصلك، أو تواصل معنا.';return}
+ ACCESS=a;try{localStorage.setItem('munassaq-cv-key',norm(v))}catch(e){};$('gate').hidden=true;run()});
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
