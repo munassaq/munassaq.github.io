@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصمم السيرة الذاتية</title>
+<meta name="claude:search" content="أداة عربية وإنجليزية لتصميم السيرة الذاتية: يختار المستخدم واحدًا من عشرين تصميمًا، ويكتب بياناته، ويغيّر اللون والخط وشكل الصورة الشخصية، ثم يحمّل سيرته ملف PDF. تشبه منشئ السير الذاتية مع معاينة حية لصفحة A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@400;500;700&family=Alexandria:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b1d21);--card:light-dark(#fff,#12292e);--ink:light-dark(#10262b,#e9efe9);--mute:light-dark(#5d6f73,#9fb2b4);--line:light-dark(#dfe3e1,#244148);--brand:#0E3B43;--acc:#F2A93B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw);flex-wrap:wrap}
+header b{font:700 22px Alexandria,Tajawal,sans-serif}
+header b i{font-style:normal;color:var(--acc)}
+header p{margin:0;opacity:.85;font-size:15px;flex:1 1 220px}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--acc);color:#10262b;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;padding:20px max(16px,3vw);max-width:1400px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:14px 8px;cursor:pointer;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.pane{padding:16px;max-height:calc(100vh - 170px);overflow:auto}
+@media(max-width:900px){.pane{max-height:none}}
+.pane[hidden]{display:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.th{border:2px solid var(--line);border-radius:10px;background:#fff;padding:0;cursor:pointer;overflow:hidden;text-align:center}
+.th[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.th .mini{width:100%;aspect-ratio:794/1123;overflow:hidden;position:relative;pointer-events:none}
+.th .mini>div{position:absolute;top:0;right:0;transform-origin:top right}
+[dir=ltr] .th .mini>div{right:auto;left:0;transform-origin:top left}
+.th span{display:block;font-size:13px;padding:6px 4px;color:#10262b;background:#f6f5f1}
+h3{margin:18px 0 8px;font-size:16px}
+h3:first-child{margin-top:0}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.item .x{float:inline-end;border:0;background:none;color:#c0392b;cursor:pointer;min-height:36px;font-size:14px}
+.add{border:1px dashed var(--mute);background:none;border-radius:10px;padding:10px;width:100%;cursor:pointer;min-height:44px;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.opts button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px}
+.chk label{display:flex;gap:6px;align-items:center;color:var(--ink);margin:4px 0;min-height:36px}
+.chk input{width:20px;height:20px}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .pv{width:64px;height:64px;border-radius:50%;background:var(--line) center/cover;flex:none}
+.stage{position:sticky;top:12px;align-self:start}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar .nm{flex:1;font-weight:700}
+.btn{background:var(--acc);color:#10262b;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;min-height:48px}
+.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.paper{width:100%;aspect-ratio:794/1123;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#fff}
+.paper>div{position:absolute;top:0;right:0;transform-origin:top right}
+.paper>div[dir=ltr]{right:auto;left:0;transform-origin:top left}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+#msg{min-height:22px;font-size:14px;margin-top:8px}
+
+/* ===== CV page ===== */
+.cv{width:794px;height:1123px;background:#fff;color:#22282a;font-family:var(--f);font-size:14px;line-height:1.55;overflow:hidden;position:relative;text-align:start}
+.cv *{box-sizing:border-box}
+.cv h1{margin:0;font-size:34px;line-height:1.15;font-weight:800}
+.cv .ti{font-size:17px;font-weight:600;color:var(--a);margin-top:4px}
+.cv h2{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--c)}
+.cv section{margin-bottom:18px}
+.cv p{margin:0}
+.cv .jb{margin-bottom:10px}
+.cv .jr{font-weight:700;font-size:15px}
+.cv .jo{color:#5b6466}
+.cv .jd{font-size:12.5px;color:var(--a);font-weight:700}
+.cv ul{margin:4px 0 0;padding-inline-start:18px}
+.cv li{margin:2px 0}
+.cv li::marker{color:var(--a)}
+.cv .ph{background:#ddd center/cover no-repeat;flex:none}
+.cv .ph.circle{border-radius:50%}.cv .ph.round{border-radius:18px}.cv .ph.none{display:none}
+.cv .ct div{margin:3px 0;overflow-wrap:anywhere}
+.cv .chips span{display:inline-block;padding:3px 10px;margin:0 0 6px;margin-inline-end:6px;border-radius:999px;font-size:12.5px}
+/* side */
+.L-side{display:grid;grid-template-columns:250px 1fr;height:100%}
+.L-side aside{background:var(--c);color:#fff;padding:40px 26px}
+.L-side aside h2{color:#fff;border-bottom:2px solid var(--a);padding-bottom:4px}
+.L-side aside .ph{width:150px;height:150px;margin:0 auto 26px;border:4px solid var(--a)}
+.L-side aside .chips span{background:rgba(255,255,255,.14);color:#fff}
+.L-side .mn{padding:46px 38px}
+.L-side .mn header{all:unset;display:block;margin-bottom:26px}
+.L-side .mn h2{border-bottom:2px solid #e8e8e8;padding-bottom:4px}
+/* band */
+.L-band .hd{background:var(--c);color:#fff;padding:40px 46px 30px;display:flex;gap:26px;align-items:center}
+.L-band .hd .ph{width:130px;height:130px;border:4px solid var(--a)}
+.L-band .hd .ct{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-top:12px;opacity:.95}
+.L-band .bd{padding:30px 46px}
+.L-band h2{display:flex;align-items:center;gap:10px}
+.L-band h2::after{content:"";flex:1;height:2px;background:var(--a)}
+.L-band .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.L-band .chips span{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+/* minimal */
+.L-min{padding:50px 50px}
+.L-min .hd{display:flex;gap:24px;align-items:center;padding-bottom:20px;border-bottom:3px solid var(--a);margin-bottom:26px}
+.L-min .hd .ph{width:110px;height:110px}
+.L-min h1{color:var(--c);font-size:38px}
+.L-min .hd .ct{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#5b6466;margin-top:10px}
+.L-min .g{display:grid;grid-template-columns:1fr 215px;gap:34px}
+.L-min h2{font-size:14px;letter-spacing:0;text-transform:none}
+.L-min .g aside h2{color:var(--a)}
+.L-min .chips span{border:1px solid var(--c);color:var(--c)}
+/* timeline */
+.L-time .hd{padding:44px 50px 28px;display:flex;gap:24px;align-items:center;background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 9%,#fff),#fff)}
+.L-time .hd .ph{width:120px;height:120px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--c)}
+.L-time h1{color:var(--c)}
+.L-time .hd .ct{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#5b6466;margin-top:10px}
+.L-time .bd{padding:6px 50px 30px}
+.L-time .tl{border-inline-start:3px solid color-mix(in srgb,var(--a) 50%,#fff);padding-inline-start:20px;margin-inline-start:6px}
+.L-time .tl .jb{position:relative}
+.L-time .tl .jb::before{content:"";position:absolute;inset-inline-start:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--a);border:3px solid #fff}
+.L-time .two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.L-time .chips span{background:var(--c);color:#fff}
+/* center */
+.L-center{padding:46px 56px;border-top:16px solid var(--c)}
+.L-center .hd{text-align:center;margin-bottom:26px}
+.L-center .hd .ph{width:126px;height:126px;margin:0 auto 14px;border:4px solid var(--a)}
+.L-center h1{color:var(--c)}
+.L-center .hd .ct{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#5b6466;margin-top:10px}
+.L-center h2{text-align:center;display:flex;align-items:center;gap:12px}
+.L-center h2::before,.L-center h2::after{content:"";flex:1;height:1px;background:var(--a)}
+.L-center .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.L-center .chips{text-align:center}
+.L-center .chips span{background:color-mix(in srgb,var(--a) 18%,#fff);color:#3b2a10}
+</style>
+</head>
+<body>
+<header>
+  <b>منسّق <i>•</i> MUNASSAQ</b>
+  <p id="hint">اختر تصميمك، واكتب بياناتك، ثم حمّل سيرتك PDF.</p>
+  <div class="lang" role="group" aria-label="لغة السيرة">
+    <button id="l-ar" aria-pressed="true">العربية</button>
+    <button id="l-en" aria-pressed="false">English</button>
+  </div>
+</header>
+<main>
+  <div class="panel">
+    <div class="tabs" role="tablist">
+      <button id="t-d" role="tab" aria-selected="true">التصميم</button>
+      <button id="t-f" role="tab" aria-selected="false">البيانات</button>
+      <button id="t-s" role="tab" aria-selected="false">اللون والخط</button>
+    </div>
+    <div class="pane" id="p-d"><div class="gal" id="gal"></div></div>
+    <div class="pane" id="p-f" hidden></div>
+    <div class="pane" id="p-s" hidden>
+      <h3>اللون الأساسي</h3><div class="sw" id="sw-c"></div>
+      <label for="c-c">لون مخصص</label><input type="color" id="c-c" style="width:64px;height:44px;border:0;background:none">
+      <h3>لون التمييز</h3><div class="sw" id="sw-a"></div>
+      <label for="c-a">لون مخصص</label><input type="color" id="c-a" style="width:64px;height:44px;border:0;background:none">
+      <h3>الخط</h3><div class="opts" id="fonts"></div>
+      <h3>الصورة الشخصية</h3>
+      <div class="photo"><div class="pv" id="pv"></div><div><label for="ph" style="margin-top:0">ارفع صورتك</label><input type="file" id="ph" accept="image/*"></div></div>
+      <h3>شكل الصورة</h3><div class="opts" id="shapes"></div>
+      <h3>الأقسام الظاهرة</h3><div class="chk" id="secs"></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="bar"><span class="nm" id="dname"></span><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="paper" id="paper"></div>
+    <div id="msg" role="status"></div>
+    <p class="note" id="sample">البيانات الظاهرة تجريبية، استبدلها ببياناتك من تبويب «البيانات».</p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAY=[['side','جانبي','Sidebar'],['band','شريط علوي','Banner'],['min','هادئ','Minimal'],['time','خط زمني','Timeline'],['center','متوازن','Centered']];
+const PAL=[['#0E3B43','#E0942A','بترولي','Petrol'],['#6B1E33','#C98B5B','عنابي','Burgundy'],['#1F4FA3','#F25C54','أزرق ملكي','Royal blue'],['#2E2E33','#3BA99C','فحمي','Charcoal']];
+const CS=['#0E3B43','#6B1E33','#1F4FA3','#2E2E33','#7A4E2D','#3E2C6B','#0F6E7A','#9B2335'];
+const AS=['#E0942A','#C98B5B','#F25C54','#3BA99C','#D4AF37','#7FD1C3','#E86A92','#8FA31E'];
+const FONTS=['Tajawal','Cairo','Almarai','IBM Plex Sans Arabic','Readex Pro'];
+const SHAPES=[['circle','دائرية','Circle'],['round','مربعة','Square'],['none','بدون صورة','No photo']];
+const SEC={ar:{summary:'نبذة مختصرة',exp:'الخبرات العملية',edu:'التعليم',skills:'المهارات',courses:'الدورات والشهادات',langs:'اللغات',contact:'التواصل'},en:{summary:'Profile',exp:'Experience',edu:'Education',skills:'Skills',courses:'Courses & certificates',langs:'Languages',contact:'Contact'}};
+const SECKEYS=['summary','exp','edu','skills','courses','langs'];
+const SAMPLE={
+ ar:{name:'نورة عبدالله',title:'أخصائية موارد بشرية',phone:'0555 123 456',email:'noura@example.com',city:'الرياض',link:'linkedin.com/in/noura',
+  summary:'أخصائية موارد بشرية بخبرة 5 سنوات في التوظيف وتطوير الموظفين، أبحث عن فرصة أساهم فيها في بناء بيئة عمل محفّزة ورفع رضا الموظفين.',
+  exp:[{role:'أخصائية موارد بشرية',org:'شركة الأفق للتقنية، الرياض',date:'2022 – حتى الآن',pts:'قدت توظيف أكثر من 60 موظفًا خلال سنتين\nصممت برنامج تهيئة للموظفين الجدد خفّض الاستقالات المبكرة 25%\nأدرت ملفات الرواتب والإجازات لـ 200 موظف'},
+       {role:'منسقة توظيف',org:'مجموعة الريادة، جدة',date:'2019 – 2022',pts:'نظّمت أكثر من 15 يومًا مفتوحًا للتوظيف\nتابعت المرشحين من المقابلة حتى التعيين'}],
+  edu:[{deg:'بكالوريوس إدارة الأعمال',school:'جامعة الملك سعود',date:'2015 – 2019'}],
+  skills:'التوظيف والمقابلات\nتطوير الموظفين\nنظام مدد وقوى\nMicrosoft Excel\nالتواصل الفعّال\nحل المشكلات',
+  courses:'شهادة SHRM-CP — 2023\nإدارة الأداء — صندوق تنمية الموارد البشرية، 2021',
+  langs:'العربية — اللغة الأم\nالإنجليزية — جيد جدًا'},
+ en:{name:'Noura Abdullah',title:'HR Specialist',phone:'+966 555 123 456',email:'noura@example.com',city:'Riyadh',link:'linkedin.com/in/noura',
+  summary:'HR specialist with 5 years of experience in recruitment and employee development, looking to help build a motivating workplace and raise employee satisfaction.',
+  exp:[{role:'HR Specialist',org:'Al Ofuq Technology, Riyadh',date:'2022 – Present',pts:'Led hiring of 60+ employees in two years\nDesigned an onboarding program that cut early resignations by 25%\nManaged payroll and leave records for 200 staff'},
+       {role:'Recruitment Coordinator',org:'Al Riyada Group, Jeddah',date:'2019 – 2022',pts:'Organized 15+ open hiring days\nFollowed candidates from interview to offer'}],
+  edu:[{deg:'BSc Business Administration',school:'King Saud University',date:'2015 – 2019'}],
+  skills:'Recruitment & interviewing\nEmployee development\nMudad & Qiwa\nMicrosoft Excel\nCommunication\nProblem solving',
+  courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021',
+  langs:'Arabic — Native\nEnglish — Very good'}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S={lang:'ar',lay:'side',c:PAL[0][0],a:PAL[0][1],font:'Tajawal',shape:'circle',photo:'',show:{summary:1,exp:1,edu:1,skills:1,courses:1,langs:1},data:clone(SAMPLE),edited:0,tab:'d'};
+
+const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function parts(st){
+ const d=st.data[st.lang],L=SEC[st.lang],sh=st.show;
+ const ph=`<div class="ph ${st.shape}" style="${st.photo?`background-image:url(${st.photo})`:''}"></div>`;
+ const ct=[d.phone,d.email,d.city,d.link].filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
+ const sec=(k,body)=>sh[k]&&body?`<section><h2>${L[k]}</h2>${body}</section>`:'';
+ const jobs=d.exp.map(j=>`<div class="jb"><div class="jr">${esc(j.role)} <span class="jo">— ${esc(j.org)}</span></div><div class="jd">${esc(j.date)}</div>${lines(j.pts).length?`<ul>${lines(j.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>`).join('');
+ const edu=d.edu.map(e=>`<div class="jb"><div class="jr">${esc(e.deg)}</div><div class="jo">${esc(e.school)}</div><div class="jd">${esc(e.date)}</div></div>`).join('');
+ const chips=lines(d.skills).map(s=>`<span>${esc(s)}</span>`).join('');
+ const list=t=>lines(t).length?`<ul>${lines(t).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'';
+ return {d,L,ph,ct,sec,jobs,edu,
+  name:`<h1>${esc(d.name)}</h1><div class="ti">${esc(d.title)}</div>`,
+  summary:sec('summary',d.summary?`<p>${esc(d.summary)}</p>`:''),
+  exp:sec('exp',jobs),eduS:sec('edu',edu),
+  skills:sec('skills',chips?`<div class="chips">${chips}</div>`:''),
+  courses:sec('courses',list(d.courses)),langs:sec('langs',list(d.langs))};
+}
+function cv(st){
+ const p=parts(st),dir=st.lang==='ar'?'rtl':'ltr';
+ let h='';
+ if(st.lay==='side')h=`<div class="L-side"><aside>${p.ph}<section><h2>${p.L.contact}</h2><div class="ct">${p.ct}</div></section>${p.skills}${p.langs}</aside><div class="mn"><header>${p.name}</header>${p.summary}${p.exp}${p.eduS}${p.courses}</div></div>`;
+ if(st.lay==='band')h=`<div class="L-band"><div class="hd">${p.ph}<div>${p.name.replace('class="ti"','class="ti" style="color:#fff;opacity:.9"')}<div class="ct">${p.ct}</div></div></div><div class="bd">${p.summary}${p.exp}<div class="two"><div>${p.eduS}${p.courses}</div><div>${p.skills}${p.langs}</div></div></div></div>`;
+ if(st.lay==='min')h=`<div class="L-min"><div class="hd">${p.ph}<div>${p.name}<div class="ct">${p.ct}</div></div></div><div class="g"><div>${p.summary}${p.exp}${p.eduS}</div><aside>${p.skills}${p.courses}${p.langs}</aside></div></div>`;
+ if(st.lay==='time')h=`<div class="L-time"><div class="hd">${p.ph}<div>${p.name}<div class="ct">${p.ct}</div></div></div><div class="bd">${p.summary}${st.show.exp&&p.jobs?`<section><h2>${p.L.exp}</h2><div class="tl">${p.jobs}</div></section>`:''}<div class="two"><div>${p.eduS}</div><div>${p.skills}</div><div>${p.courses}${p.langs}</div></div></div></div>`;
+ if(st.lay==='center')h=`<div class="L-center"><div class="hd">${p.ph}${p.name}<div class="ct">${p.ct}</div></div>${p.summary}${p.exp}<div class="two"><div>${p.eduS}${p.courses}</div><div>${p.skills}${p.langs}</div></div></div>`;
+ return `<div class="cv" dir="${dir}" style="--c:${st.c};--a:${st.a};--f:'${st.font}',Tajawal,sans-serif">${h}</div>`;
+}
+function fit(box){const w=box.clientWidth;const inner=box.firstElementChild;if(inner)inner.style.transform=`scale(${w/794})`}
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+
+function gallery(){
+ const g=$('gal');let html='';
+ LAY.forEach(l=>PAL.forEach((pl,i)=>{
+  const st={...S,lay:l[0],c:pl[0],a:pl[1]};const on=S.lay===l[0]&&S.c===pl[0]&&S.a===pl[1];
+  html+=`<button class="th" data-l="${l[0]}" data-p="${i}" aria-pressed="${on}"><div class="mini"><div ${S.lang==='en'?'dir="ltr"':''}>${cv(st)}</div></div><span>${S.lang==='ar'?l[1]+' • '+pl[2]:l[2]+' • '+pl[3]}</span></button>`;
+ }));
+ g.innerHTML=html;
+ g.querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)});
+}
+function preview(){
+ const pp=$('paper');pp.innerHTML=`<div ${S.lang==='en'?'dir="ltr"':''}>${cv(S)}</div>`;fit(pp);
+ const l=LAY.find(x=>x[0]===S.lay),pi=PAL.findIndex(p=>p[0]===S.c&&p[1]===S.a);
+ $('dname').textContent=(S.lang==='ar'?'التصميم: '+l[1]:'Design: '+l[2])+(pi>=0?' • '+PAL[pi][S.lang==='ar'?2:3]:'');
+ $('sample').hidden=!!S.edited;
+}
+let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
+
+function form(){
+ const d=S.data[S.lang],en=S.lang==='en';
+ const T=en?{p:'Personal details',n:'Full name',t:'Job title',ph:'Phone',em:'Email',ci:'City',li:'LinkedIn or website',su:'Profile',ex:'Experience',ro:'Job title',or:'Company and city',da:'Dates',pt:'Achievements (one per line)',ad:'+ Add experience',ed:'Education',dg:'Degree',sc:'University',ae:'+ Add education',sk:'Skills (one per line)',co:'Courses & certificates (one per line)',la:'Languages (one per line)',rm:'Remove'}
+  :{p:'البيانات الشخصية',n:'الاسم الكامل',t:'المسمى الوظيفي',ph:'الجوال',em:'البريد الإلكتروني',ci:'المدينة',li:'لينكدإن أو موقعك',su:'نبذة مختصرة',ex:'الخبرات العملية',ro:'المسمى الوظيفي',or:'الجهة والمدينة',da:'الفترة',pt:'الإنجازات والمهام (سطر لكل نقطة)',ad:'+ أضف خبرة',ed:'التعليم',dg:'الشهادة',sc:'الجامعة',ae:'+ أضف مؤهلًا',sk:'المهارات (سطر لكل مهارة)',co:'الدورات والشهادات (سطر لكل دورة)',la:'اللغات (سطر لكل لغة)',rm:'حذف'};
+ const f=(id,lab,val,type='text')=>`<label for="${id}">${lab}</label><input type="${type}" id="${id}" value="${esc(val)}">`;
+ const ta=(id,lab,val)=>`<label for="${id}">${lab}</label><textarea id="${id}">${esc(val)}</textarea>`;
+ $('p-f').innerHTML=`<h3>${T.p}</h3>${f('f-name',T.n,d.name)}${f('f-title',T.t,d.title)}<div class="row"><div>${f('f-phone',T.ph,d.phone,'tel')}</div><div>${f('f-city',T.ci,d.city)}</div></div>${f('f-email',T.em,d.email,'email')}${f('f-link',T.li,d.link)}
+ <h3>${T.su}</h3>${ta('f-summary',T.su,d.summary)}
+ <h3>${T.ex}</h3>${d.exp.map((j,i)=>`<div class="item"><button class="x" data-rm="exp" data-i="${i}">${T.rm}</button>${f(`e${i}-role`,T.ro,j.role)}${f(`e${i}-org`,T.or,j.org)}${f(`e${i}-date`,T.da,j.date)}${ta(`e${i}-pts`,T.pt,j.pts)}</div>`).join('')}<button class="add" data-add="exp">${T.ad}</button>
+ <h3>${T.ed}</h3>${d.edu.map((e,i)=>`<div class="item"><button class="x" data-rm="edu" data-i="${i}">${T.rm}</button>${f(`u${i}-deg`,T.dg,e.deg)}${f(`u${i}-school`,T.sc,e.school)}${f(`u${i}-date`,T.da,e.date)}</div>`).join('')}<button class="add" data-add="edu">${T.ae}</button>
+ <h3>${en?'More':'أقسام أخرى'}</h3>${ta('f-skills',T.sk,d.skills)}${ta('f-courses',T.co,d.courses)}${ta('f-langs',T.la,d.langs)}`;
+}
+$('p-f').addEventListener('input',e=>{
+ const id=e.target.id,v=e.target.value,d=S.data[S.lang];let m;
+ if(m=id.match(/^f-(\w+)$/))d[m[1]]=v;
+ else if(m=id.match(/^e(\d+)-(\w+)$/))d.exp[m[1]][m[2]]=v;
+ else if(m=id.match(/^u(\d+)-(\w+)$/))d.edu[m[1]][m[2]]=v;
+ S.edited=1;upd();
+});
+$('p-f').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=S.data[S.lang];
+ if(b.dataset.add==='exp')d.exp.push({role:'',org:'',date:'',pts:''});
+ else if(b.dataset.add==='edu')d.edu.push({deg:'',school:'',date:''});
+ else if(b.dataset.rm)d[b.dataset.rm].splice(+b.dataset.i,1);
+ else return;
+ S.edited=1;form();upd();
+});
+$('gal').addEventListener('click',e=>{
+ const b=e.target.closest('.th');if(!b)return;const pl=PAL[+b.dataset.p];
+ S.lay=b.dataset.l;S.c=pl[0];S.a=pl[1];
+ $('gal').querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ style();upd();
+ if(innerWidth<900)$('paper').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+function style(){
+ $('sw-c').innerHTML=CS.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="${c}" aria-pressed="${S.c===c}"></button>`).join('');
+ $('sw-a').innerHTML=AS.map(c=>`<button style="background:${c}" data-a="${c}" aria-label="${c}" aria-pressed="${S.a===c}"></button>`).join('');
+ $('c-c').value=S.c;$('c-a').value=S.a;
+ $('fonts').innerHTML=FONTS.map(f=>`<button data-f="${f}" style="font-family:'${f}'" aria-pressed="${S.font===f}">${f==='IBM Plex Sans Arabic'?'IBM Plex':f} أبجد</button>`).join('');
+ const en=S.lang==='en';
+ $('shapes').innerHTML=SHAPES.map(s=>`<button data-s="${s[0]}" aria-pressed="${S.shape===s[0]}">${en?s[2]:s[1]}</button>`).join('');
+ $('secs').innerHTML=SECKEYS.map(k=>`<label><input type="checkbox" id="s-${k}" ${S.show[k]?'checked':''}>${SEC[S.lang][k]}</label>`).join('');
+ $('pv').style.backgroundImage=S.photo?`url(${S.photo})`:'';
+}
+$('p-s').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.c)S.c=x.c;else if(x.a)S.a=x.a;else if(x.f)S.font=x.f;else if(x.s)S.shape=x.s;else return;
+ style();upd();
+});
+$('c-c').addEventListener('input',e=>{S.c=e.target.value;upd()});
+$('c-a').addEventListener('input',e=>{S.a=e.target.value;upd()});
+$('c-c').addEventListener('change',style);$('c-a').addEventListener('change',style);
+$('secs').addEventListener('change',e=>{S.show[e.target.id.slice(2)]=e.target.checked?1:0;upd()});
+$('ph').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;const img=new Image();
+ img.onload=()=>{const s=Math.min(img.width,img.height),cv=document.createElement('canvas');cv.width=cv.height=360;
+  cv.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,360,360);
+  S.photo=cv.toDataURL('image/jpeg',.85);if(S.shape==='none')S.shape='circle';style();upd();URL.revokeObjectURL(img.src)};
+ img.src=URL.createObjectURL(file);
+});
+function tab(t){S.tab=t;['d','f','s'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===t);$('p-'+k).hidden=k!==t});if(t==='d')gallery()}
+['d','f','s'].forEach(k=>$('t-'+k).addEventListener('click',()=>tab(k)));
+function lang(l){
+ S.lang=l;$('l-ar').setAttribute('aria-pressed',l==='ar');$('l-en').setAttribute('aria-pressed',l==='en');
+ form();style();if(S.tab==='d')gallery();upd();
+}
+$('l-ar').addEventListener('click',()=>lang('ar'));$('l-en').addEventListener('click',()=>lang('en'));
+
+let dlApi=null;
+$('dl').addEventListener('click',async()=>{
+ const msg=$('msg'),btn=$('dl');
+ if(!window.html2canvas||!window.jspdf){msg.textContent='جارٍ تحميل أداة PDF، حاول بعد لحظات.';return}
+ btn.disabled=true;msg.textContent='جارٍ تجهيز الملف…';
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';host.innerHTML=cv(S);document.body.appendChild(host);
+ try{
+  await document.fonts.ready;
+  const canvas=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#fff',useCORS:true});
+  const pdf=new jspdf.jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']});
+  pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,794,1123);
+  const name=(S.data[S.lang].name||'cv').replace(/[^\p{L}\p{N}]+/gu,'-')+'.pdf';
+  const blob=pdf.output('blob');
+  if(dlApi){await dlApi.save({filename:name,data:blob});msg.textContent='تم تجهيز الملف.'}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='تم تحميل الملف.'}
+ }catch(err){msg.textContent='لم يكتمل التحميل. حاول مرة أخرى.'}
+ finally{host.remove();btn.disabled=false}
+});
+
+function save(){try{localStorage.setItem('munassaq-cv',JSON.stringify(S))}catch(e){}}
+function start(saved){
+ let s=saved&&saved.data?saved:null;
+ if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-cv')||'null')}catch(e){}}
+ if(s&&s.data&&s.data.ar)S={...S,...s};
+ lang(S.lang);tab(S.tab||'d');ro.observe($('paper'));
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>

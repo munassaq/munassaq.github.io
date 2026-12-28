@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصمم بطاقات التهنئة</title>
+<meta name="claude:search" content="أداة عربية لتصميم بطاقات التهنئة: يختار المستخدم المناسبة مثل العيد ورمضان والزواج والمولود والتخرج، ثم تصميمًا من عشرات الزخارف والألوان، ويكتب تهنئته بنفسه ويغيّر الخط والمقاس، وفي الخطوة الأخيرة يحفظ البطاقة ملف PDF. تشبه صانع بطاقات المعايدة والدعوات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@500;700;800&family=Alexandria:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b1d21);--card:light-dark(#fff,#12292e);--ink:light-dark(#10262b,#e9efe9);--mute:light-dark(#5d6f73,#9fb2b4);--line:light-dark(#dfe3e1,#244148);--brand:#0E3B43;--acc:#F2A93B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);flex-wrap:wrap}
+header b{font:700 22px Alexandria,Tajawal,sans-serif}header b i{font-style:normal;color:var(--acc)}
+header p{margin:0;opacity:.85;font-size:15px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px max(16px,3vw);background:var(--card);border-bottom:1px solid var(--line)}
+.steps button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;font-weight:700;color:var(--mute)}
+.steps button[aria-current=step]{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps button.done{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:22px;padding:20px max(16px,3vw);max-width:1400px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{margin:0 0 4px;font-size:22px}.panel .sub{margin:0 0 14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.oc{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 10px;cursor:pointer;font-weight:700;min-height:64px}
+.oc[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.th{border:2px solid var(--line);border-radius:10px;padding:0;cursor:pointer;overflow:hidden;background:none}
+.th[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.mini{width:100%;position:relative;overflow:hidden;pointer-events:none}
+.mini>div,.paper>div{position:absolute;top:0;right:0;transform-origin:top right}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.filt button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.opts button[aria-pressed=true],.filt button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:48px;height:48px;border-radius:12px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h3{margin:18px 0 8px;font-size:16px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.btn{background:var(--acc);color:#10262b;border:0;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;min-height:48px}
+.btn.s{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.stage{position:sticky;top:12px;align-self:start}
+.paper{width:100%;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0;text-align:center}
+.final{display:grid;gap:12px;justify-items:start}
+#msg{min-height:22px;font-size:15px}
+.fnt button{font-size:18px}
+/* card */
+.card{width:1080px;position:relative;overflow:hidden;background:var(--b);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card svg.o{position:absolute;inset:0;width:100%;height:100%}
+.card .tx{position:relative;z-index:1;padding:0 150px;display:flex;flex-direction:column;align-items:center;gap:34px;width:100%}
+.card .to{font:500 40px var(--fb);opacity:.85}
+.card .hl{font:700 calc(var(--hs)*1px)/1.15 var(--fh);color:var(--c)}
+.card .ms{font:500 44px/1.7 var(--fb);white-space:pre-line;max-width:780px}
+.card .fr{font:700 40px var(--fb);color:var(--a)}
+.card .dv{width:180px;height:4px;background:var(--a);border-radius:2px}
+</style>
+</head>
+<body>
+<header><b>منسّق <i>•</i> MUNASSAQ</b><p>صمّم بطاقة تهنئتك بنفسك، ثم احفظها PDF.</p></header>
+<nav class="steps" id="steps" aria-label="خطوات التصميم">
+  <button data-s="0">المناسبة</button><button data-s="1">التصميم</button><button data-s="2">نص التهنئة</button><button data-s="3">الخط واللون</button><button data-s="4">الحفظ PDF</button>
+</nav>
+<main>
+  <div class="panel" id="panel"></div>
+  <div class="stage"><div class="paper" id="paper"></div><p class="cap" id="cap"></p></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OCC=[
+ ['eid','عيد','عيدكم مبارك','كل عام وأنتم بخير\nأعاده الله علينا وعليكم باليمن والبركات',['lantern','star','arch','frame']],
+ ['ramadan','رمضان','رمضان كريم','تقبّل الله منا ومنكم صالح الأعمال\nوبلّغنا وإياكم ليلة القدر',['lantern','arch','star','najdi']],
+ ['wedding','زواج','ألف مبروك','بارك الله لكما وبارك عليكما\nوجمع بينكما في خير',['floral','frame','arch','minimal']],
+ ['baby','مولود','مبارك المولود','بورك لكم في الموهوب، وشكرتم الواهب\nوبلغ أشدّه، ورُزقتم برّه',['floral','waves','confetti','minimal']],
+ ['grad','تخرج','مبروك التخرج','فخورون بك\nوإلى مزيد من النجاح والتميّز',['grad','confetti','frame','minimal']],
+ ['promo','ترقية ونجاح','ألف مبروك','تستاهل كل خير\nوإلى الأمام دائمًا',['frame','minimal','waves','confetti']],
+ ['bday','عيد ميلاد','عيد ميلاد سعيد','عسى أيامك كلها فرح\nوكل عام وأنت بخير',['confetti','waves','floral','minimal']],
+ ['thanks','شكر','شكرًا لك','على كل ما قدّمته\nلك منّا كل التقدير والامتنان',['minimal','floral','frame','waves']],
+ ['national','اليوم الوطني','دام عزّك يا وطن','فخر وانتماء\nكل عام ووطننا بخير',['najdi','star','frame','waves']],
+ ['custom','تهنئة أخرى','اكتب عنوانك','اكتب تهنئتك هنا كما تحب',['frame','floral','star','minimal']]];
+const ORN=[['star','نجمة إسلامية'],['arch','قوس'],['najdi','نقش نجدي'],['lantern','فوانيس وهلال'],['floral','ورد'],['frame','إطار فاخر'],['confetti','احتفال'],['grad','قبعة تخرج'],['waves','أمواج ناعمة'],['minimal','بسيط']];
+const PAL=[['عاجي وذهبي','#FBF6EC','#7A5C2E','#C9A24A','#3A2C14'],['بترولي','#0E3B43','#F7F3EA','#F2A93B','#FFFFFF'],['زمردي','#0F4D3A','#F4E7C5','#D4AF37','#FFFFFF'],['وردي','#FCE8EC','#B03A5B','#E8A0B4','#5A1A2C'],['ليلي فضي','#14213D','#FFFFFF','#9FB7E8','#E8EEF9'],['أبيض','#FFFFFF','#1F2A2C','#E0942A','#2B3335'],['ملكي','#3B1F4F','#F3E9FF','#D9B26F','#FFFFFF'],['مشمشي','#FFE9D6','#9C4A1A','#F08A4B','#4A2410'],['سماوي','#E4F3F8','#0F5A73','#F2A93B','#123E4D'],['عنابي','#5C1A2B','#FBEFE6','#E3B26B','#FFFFFF']];
+const FH=[['Aref Ruqaa','رقعة'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['Lalezar','عريض'],['Marhey','يدوي'],['El Messiri','المسيري'],['Cairo','القاهرة'],['Tajawal','تجوال']];
+const FB=[['Tajawal','تجوال'],['Amiri','نسخ'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Marhey','يدوي']];
+const SIZE=[['p','طولي (منشور)',1350],['s','مربع',1080],['st','قصة سناب وإنستقرام',1920]];
+
+/* ornaments: return svg inner (w=1080,h) */
+const star=(x,y,r,f)=>{let p='';for(let i=0;i<16;i++){const a=Math.PI*i/8,rr=i%2?r*.55:r;p+=`${(x+rr*Math.sin(a)).toFixed(1)},${(y-rr*Math.cos(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}"/>`};
+const O={
+ star:(h,c,a)=>{let s=`<defs><pattern id="pt" width="90" height="90" patternUnits="userSpaceOnUse">${star(45,45,30,a)}<circle cx="45" cy="45" r="8" fill="${c}" opacity=".6"/></pattern></defs><rect x="0" y="0" width="1080" height="${h}" fill="url(#pt)" opacity=".35"/>`;return s+`<rect x="70" y="70" width="940" height="${h-140}" rx="24" fill="var(--b)" stroke="${a}" stroke-width="6"/><rect x="92" y="92" width="896" height="${h-184}" rx="16" fill="none" stroke="${a}" stroke-width="2"/>`},
+ arch:(h,c,a)=>`<path d="M120 ${h-90} V420 Q120 120 540 100 Q960 120 960 420 V${h-90}Z" fill="none" stroke="${a}" stroke-width="6"/><path d="M150 ${h-120} V430 Q150 160 540 140 Q930 160 930 430 V${h-120}Z" fill="none" stroke="${a}" stroke-width="2"/>${star(540,100,34,a)}<rect x="60" y="${h-90}" width="960" height="6" fill="${a}"/>`,
+ najdi:(h,c,a)=>{let t='';for(let x=0;x<1080;x+=60){t+=`<path d="M${x} 0 L${x+30} 70 L${x+60} 0Z" fill="${a}"/><path d="M${x} ${h} L${x+30} ${h-70} L${x+60} ${h}Z" fill="${a}"/><path d="M${x+15} 0 L${x+30} 35 L${x+45} 0Z" fill="${c}" opacity=".7"/><path d="M${x+15} ${h} L${x+30} ${h-35} L${x+45} ${h}Z" fill="${c}" opacity=".7"/>`}return t+`<rect y="96" width="1080" height="8" fill="${a}" opacity=".6"/><rect y="${h-104}" width="1080" height="8" fill="${a}" opacity=".6"/>`},
+ lantern:(h,c,a)=>{const L=(x,len,s)=>`<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="${a}" stroke-width="3"/><g transform="translate(${x} ${len}) scale(${s})"><path d="M-20 0 H20 L28 18 H-28Z" fill="${a}"/><path d="M-30 18 Q-40 80 -22 120 H22 Q40 80 30 18Z" fill="${a}" opacity=".9"/><path d="M-14 30 Q-20 75 -10 108 H10 Q20 75 14 30Z" fill="${c}" opacity=".55"/><path d="M-22 120 H22 L12 138 H-12Z" fill="${a}"/></g>`;return L(190,160,1.3)+L(320,90,1)+L(760,110,1)+L(890,190,1.4)+`<path d="M560 70 a70 70 0 1 0 60 105 a56 56 0 1 1 -60 -105Z" fill="${a}"/>`+star(640,95,14,a)+`<path d="M0 ${h-70} Q270 ${h-130} 540 ${h-70} T1080 ${h-70} V${h} H0Z" fill="${a}" opacity=".25"/>`},
+ floral:(h,c,a)=>{const F=(x,y,s,r)=>{let p='';for(let i=0;i<6;i++)p+=`<ellipse cx="0" cy="-34" rx="20" ry="36" fill="${a}" opacity=".85" transform="rotate(${i*60})"/>`;return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${p}<circle r="16" fill="${c}"/></g>`};const Lf=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 Q40 -30 90 0 Q40 30 0 0Z" fill="${c}" opacity=".35"/>`;
+  return Lf(150,140,20)+Lf(90,250,70)+F(110,110,1.6,0)+F(250,70,1,20)+F(70,260,.9,10)+Lf(930,h-140,200)+Lf(990,h-250,250)+F(970,h-110,1.6,15)+F(830,h-70,1,30)+F(1010,h-260,.9,0)},
+ frame:(h,c,a)=>{const D=(x,y)=>`<rect x="${x-16}" y="${y-16}" width="32" height="32" fill="${a}" transform="rotate(45 ${x} ${y})"/>`;return `<rect x="50" y="50" width="980" height="${h-100}" fill="none" stroke="${a}" stroke-width="10"/><rect x="80" y="80" width="920" height="${h-160}" fill="none" stroke="${a}" stroke-width="2"/>`+D(50,50)+D(1030,50)+D(50,h-50)+D(1030,h-50)+`<path d="M440 80 Q540 150 640 80" fill="none" stroke="${a}" stroke-width="4"/><path d="M440 ${h-80} Q540 ${h-150} 640 ${h-80}" fill="none" stroke="${a}" stroke-width="4"/>`},
+ confetti:(h,c,a)=>{let s='',k=7;const r=()=>(k=(k*9301+49297)%233280)/233280;for(let i=0;i<70;i++){const x=r()*1080,y=r()<.5?r()*300:h-r()*300,col=[a,c,'#E86A92','#3BA99C'][i%4];s+=i%3?`<circle cx="${x}" cy="${y}" r="${6+r()*10}" fill="${col}" opacity=".8"/>`:`<rect x="${x}" y="${y}" width="14" height="30" rx="4" fill="${col}" transform="rotate(${r()*180} ${x} ${y})" opacity=".85"/>`}return s},
+ grad:(h,c,a)=>`<g transform="translate(540 230)"><path d="M-190 0 L0 -80 L190 0 L0 80Z" fill="${c}"/><path d="M-110 40 V110 Q0 160 110 110 V40 L0 80Z" fill="${c}" opacity=".85"/><line x1="150" y1="16" x2="150" y2="120" stroke="${a}" stroke-width="6"/><circle cx="150" cy="128" r="14" fill="${a}"/></g>`+O.confetti(h,c,a).split('<').filter((x,i)=>i%2).slice(0,0).join('')+`<rect x="0" y="${h-40}" width="1080" height="40" fill="${a}"/>`,
+ waves:(h,c,a)=>`<path d="M0 0 H1080 V120 Q810 200 540 130 T0 150Z" fill="${a}" opacity=".35"/><path d="M0 0 H1080 V70 Q800 140 540 80 T0 90Z" fill="${a}" opacity=".6"/><path d="M0 ${h} H1080 V${h-140} Q810 ${h-220} 540 ${h-150} T0 ${h-160}Z" fill="${a}" opacity=".35"/><path d="M0 ${h} H1080 V${h-80} Q800 ${h-150} 540 ${h-90} T0 ${h-100}Z" fill="${a}" opacity=".6"/>`,
+ minimal:(h,c,a)=>`<rect x="80" y="80" width="920" height="${h-160}" fill="none" stroke="${a}" stroke-width="2"/><circle cx="540" cy="80" r="10" fill="${a}"/><circle cx="540" cy="${h-80}" r="10" fill="${a}"/>`};
+
+let S={occ:'eid',orn:'lantern',pal:1,size:'p',fh:'Aref Ruqaa',fb:'Tajawal',hs:120,to:'إلى: عائلتي الغالية',hl:OCC[0][2],ms:OCC[0][3],fr:'من: أحمد وعائلته',step:0,filt:'occ',edited:0};
+const H=()=>SIZE.find(s=>s[0]===S.size)[2];
+function card(st){
+ const h=SIZE.find(s=>s[0]===st.size)[2],p=PAL[st.pal];
+ return `<div class="card" style="height:${h}px;--b:${p[1]};--c:${p[2]};--a:${p[3]};--t:${p[4]};--fh:'${st.fh}',Amiri,serif;--fb:'${st.fb}',Tajawal,sans-serif;--hs:${st.hs}"><svg class="o" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${O[st.orn](h,p[2],p[3])}</svg><div class="tx" style="${st.orn==='grad'?'padding-top:260px':''}">${st.to?`<div class="to">${esc(st.to)}</div>`:''}<div class="hl">${esc(st.hl)}</div><div class="dv"></div><div class="ms">${esc(st.ms)}</div>${st.fr?`<div class="fr">${esc(st.fr)}</div>`:''}</div></div>`;
+}
+function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.clientWidth,h=+i.dataset.h;i.style.transform=`scale(${w/1080})`;box.style.height=(h*w/1080)+'px'}
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`;fit(pp);
+ $('cap').textContent=`${ORN.find(o=>o[0]===S.orn)[1]} • ${PAL[S.pal][0]}`}
+let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
+
+const V=[
+()=>`<h2>ما المناسبة؟</h2><p class="sub">اختر المناسبة، وسنقترح لك التصاميم والنص المناسب لها. وتستطيع تغيير كل شيء بعد ذلك.</p><div class="grid">${OCC.map(o=>`<button class="oc" data-occ="${o[0]}" aria-pressed="${S.occ===o[0]}">${o[1]}</button>`).join('')}</div>`,
+()=>{const oc=OCC.find(o=>o[0]===S.occ),list=S.filt==='occ'?oc[4]:ORN.map(o=>o[0]);let th='';
+ list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,orn:on,pal:i,size:'s'};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
+ return `<h2>اختر التصميم</h2><p class="sub">${list.length*PAL.length} تصميمًا. اضغط على أي تصميم لتراه بالحجم الكامل.</p><div class="filt"><button data-filt="occ" aria-pressed="${S.filt==='occ'}">المقترح لـ${oc[1]}</button><button data-filt="all" aria-pressed="${S.filt==='all'}">كل الزخارف (${ORN.length*PAL.length})</button></div><div class="grid">${th}</div>`},
+()=>`<h2>اكتب تهنئتك</h2><p class="sub">اكتب ما تريد بالضبط. اترك أي خانة فارغة لإخفائها.</p>
+ <label for="i-to">إلى</label><input type="text" id="i-to" value="${esc(S.to)}">
+ <label for="i-hl">العنوان</label><input type="text" id="i-hl" value="${esc(S.hl)}">
+ <label for="i-ms">نص التهنئة</label><textarea id="i-ms">${esc(S.ms)}</textarea>
+ <label for="i-fr">من</label><input type="text" id="i-fr" value="${esc(S.fr)}">`,
+()=>`<h2>الخط واللون والمقاس</h2>
+ <h3>خط العنوان</h3><div class="opts fnt">${FH.map(f=>`<button data-fh="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fh===f[0]}">${f[1]}</button>`).join('')}</div>
+ <label for="i-hs">حجم العنوان</label><input type="range" id="i-hs" min="70" max="190" value="${S.hs}">
+ <h3>خط النص</h3><div class="opts fnt">${FB.map(f=>`<button data-fb="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fb===f[0]}">${f[1]}</button>`).join('')}</div>
+ <h3>الألوان</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[1]} 55%,${p[3]} 55%)"></button>`).join('')}</div>
+ <h3>الزخرفة</h3><div class="opts">${ORN.map(o=>`<button data-orn="${o[0]}" aria-pressed="${S.orn===o[0]}">${o[1]}</button>`).join('')}</div>
+ <h3>المقاس</h3><div class="opts">${SIZE.map(s=>`<button data-size="${s[0]}" aria-pressed="${S.size===s[0]}">${s[1]}</button>`).join('')}</div>`,
+()=>`<div class="final"><h2>بطاقتك جاهزة</h2><p class="sub">راجع البطاقة في المعاينة. إذا أردت تعديلًا، ارجع إلى أي خطوة من الأعلى. وحين تنتهي، احفظها PDF.</p><button class="btn" id="dl">حفظ البطاقة PDF</button><div id="msg" role="status"></div></div>`];
+function view(){
+ $('panel').innerHTML=V[S.step]()+`<div class="nav">${S.step?'<button class="btn s" id="back">السابق</button>':'<span></span>'}${S.step<4?'<button class="btn" id="next">التالي</button>':''}</div>`;
+ document.querySelectorAll('#steps button').forEach(b=>{const i=+b.dataset.s;b.toggleAttribute('aria-current',false);if(i===S.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<S.step)});
+ $('panel').querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)});
+}
+function go(i){S.step=Math.max(0,Math.min(4,i));view();save();if(innerWidth<900)scrollTo({top:0})}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});
+$('panel').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='next')return go(S.step+1);if(b.id==='back')return go(S.step-1);if(b.id==='dl')return pdf();
+ if(d.occ){const o=OCC.find(x=>x[0]===d.occ);S.occ=d.occ;if(!S.edited){S.hl=o[2];S.ms=o[3]}S.orn=o[4][0];S.filt='occ'}
+ else if(d.filt)S.filt=d.filt;
+ else if(d.orn&&d.pal!==undefined){S.orn=d.orn;S.pal=+d.pal}
+ else if(d.orn)S.orn=d.orn;else if(d.pal!==undefined)S.pal=+d.pal;
+ else if(d.fh)S.fh=d.fh;else if(d.fb)S.fb=d.fb;else if(d.size)S.size=d.size;else return;
+ const y=$('panel').scrollTop;view();upd();
+});
+$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;const k=id.slice(2);S[k]=k==='hs'?+e.target.value:e.target.value;if(k!=='hs')S.edited=1;upd()});
+
+let dlApi=null;
+async function pdf(){
+ const msg=$('msg'),btn=$('dl');
+ if(!window.html2canvas||!window.jspdf){msg.textContent='أداة الحفظ ما زالت تتحمّل، حاول بعد لحظات.';return}
+ btn.disabled=true;msg.textContent='جارٍ تجهيز البطاقة…';
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0';host.innerHTML=card(S);document.body.appendChild(host);
+ try{await document.fonts.ready;const h=H();
+  const cv=await html2canvas(host.firstElementChild,{scale:1.5,backgroundColor:null});
+  const doc=new jspdf.jsPDF({unit:'px',format:[1080,h],orientation:h>=1080?'portrait':'landscape',hotfixes:['px_scaling']});
+  doc.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,1080,h);
+  const blob=doc.output('blob'),name='بطاقة-'+OCC.find(o=>o[0]===S.occ)[1].replace(/\s+/g,'-')+'.pdf';
+  if(dlApi){await dlApi.save({filename:name,data:blob});msg.textContent='تم تجهيز الملف.'}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='تم حفظ البطاقة.'}
+ }catch(err){msg.textContent='لم يكتمل الحفظ، حاول مرة أخرى.'}
+ finally{host.remove();btn.disabled=false}
+}
+function save(){try{localStorage.setItem('munassaq-card',JSON.stringify(S))}catch(e){}}
+function start(saved){
+ let s=saved&&saved.occ?saved:null;if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-card')||'null')}catch(e){}}
+ if(s&&s.occ&&O[s.orn])S={...S,...s};
+ view();preview();ro.observe($('paper'));
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>
