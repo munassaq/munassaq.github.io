@@ -82,8 +82,9 @@ textarea{min-height:80px;resize:vertical}
 .cv .jr{font-weight:700;font-size:15px}
 .cv .jo{color:#5b6466}
 .cv .jd{font-size:12.5px;color:var(--a);font-weight:700}
-.cv ul{margin:4px 0 0;padding-inline-start:18px}
-.cv li{margin:2px 0}
+.cv ul{margin:4px 0 0;padding:0;list-style:none}
+.cv li{margin:2px 0;position:relative;padding-inline-start:16px}
+.cv li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--a)}
 .cv li::marker{color:var(--a)}
 .cv .ph{background:#ddd center/cover no-repeat;flex:none}
 .cv .ph.circle{border-radius:50%}.cv .ph.round{border-radius:18px}.cv .ph.none{display:none}
