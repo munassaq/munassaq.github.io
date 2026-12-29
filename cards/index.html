@@ -74,6 +74,8 @@ h3{margin:18px 0 8px;font-size:16px}
 .pk a span{color:var(--acc);font-weight:800;white-space:nowrap}
 input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
 #gate .x{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:10px;min-height:44px}
+.wm{position:absolute;inset:0;z-index:9;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27180%27%3E%3Cg%20transform%3D%27rotate%28-30%20130%2090%29%27%3E%3Ctext%20x%3D%27130%27%20y%3D%2798%27%20text-anchor%3D%27middle%27%20font-family%3D%27Tajawal%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27800%27%20fill%3D%27rgba%28120%2C120%2C120%2C.38%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.25%29%27%20stroke-width%3D%271%27%3E%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%E2%80%A2%20%D9%85%D9%86%D8%B3%D9%91%D9%82%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:200px 140px}
+.tri{font-size:14px;color:var(--mute);margin:8px 0 0}
 /* card */
 .card{width:1080px;position:relative;overflow:hidden;background:var(--b);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .card svg.o{position:absolute;inset:0;width:100%;height:100%}
@@ -158,20 +160,21 @@ function card(st){
 }
 function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.clientWidth,h=+i.dataset.h;i.style.transform=`scale(${w/1080})`;box.style.height=(h*w/1080)+'px'}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
-function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`;fit(pp);
+function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);
  $('cap').textContent=`${ORN.find(o=>o[0]===S.orn)[1]} • ${PAL[S.pal][0]}`}
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
 
 const PK=[['بطاقة واحدة',7,'1040260772'],['5 بطاقات ⭐ الأكثر طلبًا',19,'142370595'],['10 بطاقات',34,'1473791747'],['25 بطاقة',55,'1937999117']];
 const pkHTML=()=>`<div class="pk">${PK.map(k=>`<a href="https://salla.sa/munassaq1/?product_id=${k[2]}" class="${k[1]===19?'hot':''}">${k[0]}<span>${k[1]} ر.س</span></a>`).join('')}</div>`;
 const lockHTML=t=>`<div class="lock"><b>🔒 ${t}</b>اشترِ باقتك، فيصلك رابط ورمز يفتحان التعديل والحفظ، وتجد تصميمك الذي اخترته كما هو.</div>`;
-const RO=()=>ACC?'':' readonly';
+const TMAX=3;const trials=()=>{try{return +localStorage.getItem('munassaq-card-trials')||0}catch(e){return 0}};
+const RO=()=>ACC||trials()<TMAX?'':' readonly';
 const V=[
 ()=>`<h2>ما المناسبة؟</h2><p class="sub">اختر المناسبة، وسنقترح لك التصاميم والنص المناسب لها. وتستطيع تغيير كل شيء بعد ذلك.</p><div class="grid">${OCC.map(o=>`<button class="oc" data-occ="${o[0]}" aria-pressed="${S.occ===o[0]}">${o[1]}</button>`).join('')}</div>`,
 ()=>{const oc=OCC.find(o=>o[0]===S.occ),list=S.filt==='occ'?oc[4]:ORN.map(o=>o[0]);let th='';
  list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,orn:on,pal:i,size:'s'};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
  return `<h2>اختر التصميم</h2><p class="sub">${list.length*PAL.length} تصميمًا. اضغط على أي تصميم لتراه بالحجم الكامل.</p><div class="filt"><button data-filt="occ" aria-pressed="${S.filt==='occ'}">المقترح لـ${oc[1]}</button><button data-filt="all" aria-pressed="${S.filt==='all'}">كل الزخارف (${ORN.length*PAL.length})</button></div><div class="grid">${th}</div>`},
-()=>`<h2>اكتب تهنئتك</h2><p class="sub">اكتب ما تريد بالضبط. اترك أي خانة فارغة لإخفائها.</p>${ACC?'':lockHTML('كتابة نصك واسمك متاحة بعد الشراء')}
+()=>`<h2>اكتب تهنئتك</h2><p class="sub">اكتب ما تريد بالضبط. اترك أي خانة فارغة لإخفائها.</p>${ACC?'':trials()<TMAX?`<div class="lock"><b>✍️ جرّب الكتابة: ${TMAX-trials()} من ${TMAX} تجارب مجانية</b>البطاقة في المعاينة عليها علامة «معاينة». بعد الشراء تُحذف العلامة، وتكتب بلا حدود، وتحفظها PDF.</div>`:lockHTML('انتهت تجاربك المجانية للكتابة')}
  <label for="i-to">إلى</label><input type="text" id="i-to" value="${esc(S.to)}"${RO()}>
  <label for="i-hl">العنوان</label><input type="text" id="i-hl" value="${esc(S.hl)}"${RO()}>
  <label for="i-ms">نص التهنئة</label><textarea id="i-ms"${RO()}>${esc(S.ms)}</textarea>
@@ -208,7 +211,7 @@ $('panel').addEventListener('click',e=>{
  else if(d.fh)S.fh=d.fh;else if(d.fb)S.fb=d.fb;else if(d.size)S.size=d.size;else return;
  const y=$('panel').scrollTop;view();upd();
 });
-$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;if(!ACC&&id!=='i-hs')return;const k=id.slice(2);S[k]=k==='hs'?+e.target.value:e.target.value;if(k!=='hs')S.edited=1;upd()});
+$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;if(!ACC&&id!=='i-hs'&&trials()>=TMAX)return;const k=id.slice(2);S[k]=k==='hs'?+e.target.value:e.target.value;if(k!=='hs')S.edited=1;upd()});
 
 let dlApi=null;
 async function pdf(){
@@ -250,6 +253,7 @@ $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gcode'
  if(!a&&({'133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'})[await sha(norm(v))]){location.replace('../cv/?k='+encodeURIComponent(v));return}
  if(!a){$('gerr').textContent='الرمز غير صحيح. تأكد منه كما وصلك، أو تواصل معنا.';return}
  ACC=a;try{localStorage.setItem('munassaq-cards-key',norm(v))}catch(e){};$('gate').hidden=true;run()});
+$('panel').addEventListener('change',e=>{if(ACC||!/^i-(to|hl|ms|fr)$/.test(e.target.id))return;try{localStorage.setItem('munassaq-card-trials',trials()+1)}catch(x){}if(trials()>=TMAX&&S.step===2)view()});
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
