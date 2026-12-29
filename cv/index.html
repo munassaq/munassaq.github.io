@@ -152,10 +152,23 @@ textarea{min-height:80px;resize:vertical}
 .L-center .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .L-center .chips{text-align:center}
 .L-center .chips span{background:var(--a18);color:#3b2a10}
+#pvbar{background:#F2A93B;color:#10262b;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 16px;font-weight:700;text-align:center}
+#pvbar[hidden]{display:none}
+#pvbar a,#pvbar button{background:#0E3B43;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+#pvbar button{background:transparent;color:#10262b;border:2px solid #0E3B43}
+.lockb{background:var(--bg);border:2px dashed var(--acc);border-radius:14px;padding:14px;margin:6px 0 12px}
+.lockb b{display:block;font-size:17px;margin-bottom:4px}
+#buy{display:grid;gap:10px;margin:12px 0}
+#buy[hidden]{display:none}
+#buy a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);font-weight:700;min-height:56px}
+#buy a span{color:var(--acc);font-weight:800;white-space:nowrap}
+#buy button{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px}
+#p-f input[readonly],#p-f textarea[readonly]{opacity:.6;cursor:not-allowed}
+#gate .x{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:10px;min-height:44px}
 </style>
 </head>
 <body>
-<div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم السيرة الذاتية</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode" style="text-align:start">رمز الدخول</label><input id="gcode" autocomplete="off" autocapitalize="characters" placeholder="CV-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p></form></div>
+<div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم السيرة الذاتية</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode" style="text-align:start">رمز الدخول</label><input id="gcode" autocomplete="off" autocapitalize="characters" placeholder="CV-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p><button type="button" class="x" id="gclose">رجوع إلى المعاينة</button></form></div>
 <header>
   <b>منسّق <i>•</i> MUNASSAQ</b>
   <p id="hint">اختر تصميمك، واكتب بياناتك، ثم حمّل سيرتك PDF.</p>
@@ -164,6 +177,7 @@ textarea{min-height:80px;resize:vertical}
     <button id="l-en" aria-pressed="false">English</button>
   </div>
 </header>
+<div id="pvbar" hidden>👀 أنت في وضع المعاينة: تصفّح كل التصاميم والألوان مجانًا، وكتابة بياناتك والتحميل بعد الشراء.<a href="https://salla.sa/munassaq1/?product_id=1218916523">اشترِ الآن</a><button type="button" id="havecode">عندي رمز دخول</button></div>
 <main>
   <div class="panel">
     <div class="tabs" role="tablist">
@@ -188,6 +202,7 @@ textarea{min-height:80px;resize:vertical}
   </div>
   <div class="stage">
     <div class="bar"><span class="nm" id="dname"></span><button class="btn" id="dl">تحميل PDF</button></div>
+    <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل سيرتك PDF، اختر باقتك:</b><a href="https://salla.sa/munassaq1/?product_id=1218916523">سيرة ذاتية — عربي<span>19 ر.س</span></a><a href="https://salla.sa/munassaq1/?product_id=523617039">سيرة ذاتية — عربي وإنجليزي<span>29 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div class="paper" id="paper"></div>
     <div id="msg" role="status"></div>
     <p class="note" id="sample">البيانات الظاهرة تجريبية، استبدلها ببياناتك من تبويب «البيانات».</p>
@@ -299,23 +314,24 @@ function form(){
  const d=S.data[S.lang],en=S.lang==='en';
  const T=en?{p:'Personal details',n:'Full name',t:'Job title',ph:'Phone',em:'Email',ci:'City',li:'LinkedIn or website',su:'Profile',ex:'Experience',ro:'Job title',or:'Company and city',da:'Dates',pt:'Achievements (one per line)',ad:'+ Add experience',ed:'Education',dg:'Degree',sc:'University',ae:'+ Add education',sk:'Skills (one per line)',co:'Courses & certificates (one per line)',la:'Languages (one per line)',rm:'Remove'}
   :{p:'البيانات الشخصية',n:'الاسم الكامل',t:'المسمى الوظيفي',ph:'الجوال',em:'البريد الإلكتروني',ci:'المدينة',li:'لينكدإن أو موقعك',su:'نبذة مختصرة',ex:'الخبرات العملية',ro:'المسمى الوظيفي',or:'الجهة والمدينة',da:'الفترة',pt:'الإنجازات والمهام (سطر لكل نقطة)',ad:'+ أضف خبرة',ed:'التعليم',dg:'الشهادة',sc:'الجامعة',ae:'+ أضف مؤهلًا',sk:'المهارات (سطر لكل مهارة)',co:'الدورات والشهادات (سطر لكل دورة)',la:'اللغات (سطر لكل لغة)',rm:'حذف'};
- const f=(id,lab,val,type='text')=>`<label for="${id}">${lab}</label><input type="${type}" id="${id}" value="${esc(val)}">`;
- const ta=(id,lab,val)=>`<label for="${id}">${lab}</label><textarea id="${id}">${esc(val)}</textarea>`;
- $('p-f').innerHTML=`<h3>${T.p}</h3>${f('f-name',T.n,d.name)}${f('f-title',T.t,d.title)}<div class="row"><div>${f('f-phone',T.ph,d.phone,'tel')}</div><div>${f('f-city',T.ci,d.city)}</div></div>${f('f-email',T.em,d.email,'email')}${f('f-link',T.li,d.link)}
+ const R=ACCESS?'':' readonly';
+ const f=(id,lab,val,type='text')=>`<label for="${id}">${lab}</label><input type="${type}" id="${id}" value="${esc(val)}"${R}>`;
+ const ta=(id,lab,val)=>`<label for="${id}">${lab}</label><textarea id="${id}"${R}>${esc(val)}</textarea>`;
+ $('p-f').innerHTML=(ACCESS?'':`<div class="lockb"><b>🔒 كتابة بياناتك متاحة بعد الشراء</b>اشترِ، فيصلك رابط ورمز يفتحان التعديل والتحميل، وتجد التصميم والألوان التي اخترتها كما هي.</div>`)+`<h3>${T.p}</h3>${f('f-name',T.n,d.name)}${f('f-title',T.t,d.title)}<div class="row"><div>${f('f-phone',T.ph,d.phone,'tel')}</div><div>${f('f-city',T.ci,d.city)}</div></div>${f('f-email',T.em,d.email,'email')}${f('f-link',T.li,d.link)}
  <h3>${T.su}</h3>${ta('f-summary',T.su,d.summary)}
  <h3>${T.ex}</h3>${d.exp.map((j,i)=>`<div class="item"><button class="x" data-rm="exp" data-i="${i}">${T.rm}</button>${f(`e${i}-role`,T.ro,j.role)}${f(`e${i}-org`,T.or,j.org)}${f(`e${i}-date`,T.da,j.date)}${ta(`e${i}-pts`,T.pt,j.pts)}</div>`).join('')}<button class="add" data-add="exp">${T.ad}</button>
  <h3>${T.ed}</h3>${d.edu.map((e,i)=>`<div class="item"><button class="x" data-rm="edu" data-i="${i}">${T.rm}</button>${f(`u${i}-deg`,T.dg,e.deg)}${f(`u${i}-school`,T.sc,e.school)}${f(`u${i}-date`,T.da,e.date)}</div>`).join('')}<button class="add" data-add="edu">${T.ae}</button>
  <h3>${en?'More':'أقسام أخرى'}</h3>${ta('f-skills',T.sk,d.skills)}${ta('f-courses',T.co,d.courses)}${ta('f-langs',T.la,d.langs)}`;
 }
 $('p-f').addEventListener('input',e=>{
- const id=e.target.id,v=e.target.value,d=S.data[S.lang];let m;
+ if(!ACCESS)return;const id=e.target.id,v=e.target.value,d=S.data[S.lang];let m;
  if(m=id.match(/^f-(\w+)$/))d[m[1]]=v;
  else if(m=id.match(/^e(\d+)-(\w+)$/))d.exp[m[1]][m[2]]=v;
  else if(m=id.match(/^u(\d+)-(\w+)$/))d.edu[m[1]][m[2]]=v;
  S.edited=1;upd();
 });
 $('p-f').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=S.data[S.lang];
+ const b=e.target.closest('button');if(!b||!ACCESS)return;const d=S.data[S.lang];
  if(b.dataset.add==='exp')d.exp.push({role:'',org:'',date:'',pts:''});
  else if(b.dataset.add==='edu')d.edu.push({deg:'',school:'',date:''});
  else if(b.dataset.rm)d[b.dataset.rm].splice(+b.dataset.i,1);
@@ -349,7 +365,9 @@ $('c-c').addEventListener('input',e=>{S.c=e.target.value;upd()});
 $('c-a').addEventListener('input',e=>{S.a=e.target.value;upd()});
 $('c-c').addEventListener('change',style);$('c-a').addEventListener('change',style);
 $('secs').addEventListener('change',e=>{S.show[e.target.id.slice(2)]=e.target.checked?1:0;upd()});
+$('ph').addEventListener('click',e=>{if(!ACCESS){e.preventDefault();$('buy').hidden=false;$('buy').scrollIntoView({block:'center'})}});
 $('ph').addEventListener('change',e=>{
+ if(!ACCESS){e.target.value='';$('buy').hidden=false;$('buy').scrollIntoView({block:'center'});return}
  const file=e.target.files[0];if(!file)return;const img=new Image();
  img.onload=()=>{const s=Math.min(img.width,img.height),cv=document.createElement('canvas');cv.width=cv.height=360;
   cv.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,360,360);
@@ -367,6 +385,7 @@ $('l-ar').addEventListener('click',()=>lang('ar'));$('l-en').addEventListener('c
 
 let dlApi=null;
 $('dl').addEventListener('click',async()=>{
+ if(!ACCESS){$('buy').hidden=false;$('buy').scrollIntoView({block:'center'});return}
  const msg=$('msg'),btn=$('dl');
  if(!window.html2canvas||!window.jspdf){msg.textContent='جارٍ تحميل أداة PDF، حاول بعد لحظات.';return}
  btn.disabled=true;msg.textContent='جارٍ تجهيز الملف…';
@@ -391,15 +410,17 @@ function start(saved){
  if(s&&s.data&&s.data.ar)S={...S,...s};
  boot();
 }
-function run(){lang(S.lang);tab(S.tab||'d');ro.observe($('paper'));$('l-en').innerHTML=ACCESS==='ar'?'English <span class="lock">🔒</span>':'English'}
+let RAN=0;function run(){$('pvbar').hidden=!!ACCESS;$('buy').hidden=true;$('dl').textContent=ACCESS?'تحميل PDF':'🔒 تحميل PDF';
+ lang(S.lang);tab(S.tab||'d');if(!RAN){RAN=1;ro.observe($('paper'))}$('l-en').innerHTML=ACCESS==='ar'?'English <span class="lock">🔒</span>':'English'}
+function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
+$('havecode').addEventListener('click',openGate);$('code2').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 async function boot(){
  const u=new URL(location.href).searchParams.get('k');
  let saved=null;try{saved=localStorage.getItem('munassaq-cv-key')}catch(e){}
  const OTHER={'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':1,'7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':5,'0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':10,'1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':25};if(u&&OTHER[await sha(norm(u))]){location.replace('../cards/?k='+encodeURIComponent(u));return}
  for(const c of [u,saved]){if(c){const a=await check(c);if(a){ACCESS=a;try{localStorage.setItem('munassaq-cv-key',norm(c))}catch(e){};break}}}
  if(u)history.replaceState(null,'',location.pathname);
- if(ACCESS){$('gate').hidden=true;run();return}
- $('gate').hidden=false;$('gcode').focus();
+ $('gate').hidden=true;run();
 }
 $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gcode').value,a=await check(v);
  if(!a&&({'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':1,'7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':5,'0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':10,'1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':25})[await sha(norm(v))]){location.replace('../cards/?k='+encodeURIComponent(v));return}
