@@ -30,6 +30,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:22px;p
 .th[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 .mini,.paper{width:100%;aspect-ratio:9/5;position:relative;overflow:hidden}
 .mini{pointer-events:none}
+.mini.v,.paper.v{aspect-ratio:5/9}
+.grid.v{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+#pair{display:grid;gap:10px}#pair.v{grid-template-columns:1fr 1fr}
+.cap{margin:0 0 6px}
+.opts.prof button{display:inline-flex;align-items:center;gap:6px}
+.bc.v{width:600px;height:1080px}
+.bc.v .nm{font-size:56px}.bc.v .ti{font-size:32px}.bc.v .co{font-size:28px}.bc.v .ct{font-size:26px}
 .mini>div,.paper>div{position:absolute;top:0;left:0;transform-origin:top left}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
@@ -87,7 +94,7 @@ h3{margin:18px 0 8px;font-size:16px}
 </head>
 <body>
 <div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم بطاقة العمل</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode">رمز الدخول</label><input type="text" id="gcode" autocomplete="off" autocapitalize="characters" placeholder="BC-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p><button type="button" class="x" id="gclose">رجوع إلى المعاينة</button></form></div>
-<header><b>منسّق <i>•</i> MUNASSAQ</b><p>صمّم بطاقة عملك بوجهين: عربي وإنجليزي، واحفظها PDF جاهزة للطباعة.</p></header>
+<header><b>منسّق <i>•</i> MUNASSAQ</b><p>أكثر من 500 تصميم أفقي وطولي لكل المهن، بوجهين عربي وإنجليزي، واحفظها PDF جاهزة للطباعة.</p></header>
 <div id="pv" hidden>👀 أنت في وضع المعاينة: تصفّح كل التصاميم مجانًا، وكتابة بياناتك والتحميل بعد الشراء.<a id="buylink" href="https://salla.sa/munassaq1/?product_id=2145012358">اشترِ الآن</a><button type="button" id="havecode">عندي رمز دخول</button></div>
 <main>
   <div class="panel">
@@ -104,10 +111,8 @@ h3{margin:18px 0 8px;font-size:16px}
     <div class="bar"><b id="dname"></b><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل بطاقتك PDF:</b><a id="buylink2" href="https://salla.sa/munassaq1/?product_id=2145012358">بطاقة عمل بتصميمك — وجهان عربي وإنجليزي<span>15 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div id="msg" role="status"></div>
-    <p class="cap">الوجه الأمامي (عربي)</p>
-    <div class="paper" id="front"></div>
-    <p class="cap" id="backcap">الوجه الخلفي</p>
-    <div class="paper" id="back"></div>
+    <div id="pair"><div><p class="cap">الوجه الأمامي (عربي)</p><div class="paper" id="front"></div></div>
+    <div><p class="cap" id="backcap">الوجه الخلفي</p><div class="paper" id="back"></div></div></div>
   </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -130,13 +135,71 @@ const PAL=[
  ['رملي','#EFE6D6','#4A3B28','#9C6B3C','#4A3B28','#8B6B45'],
  ['بنفسجي','#FFFFFF','#2E2340','#B38BFA','#4A2C7A','#4A2C7A'],
  ['زيتوني','#F6F5EE','#2F3324','#8A9A3B','#3E4A22','#3E4A22'],
- ['وردي هادئ','#FFF7F8','#4A2A31','#D9708A','#8A2F48','#B5546E']];
+ ['وردي هادئ','#FFF7F8','#4A2A31','#D9708A','#8A2F48','#B5546E'],
+ ['كحلي وفضي','#FFFFFF','#1C2433','#A7B4C8','#0F1A2E','#0F1A2E'],
+ ['تركوازي','#FFFFFF','#173338','#17A2A2','#0B5560','#0B5560'],
+ ['أزرق طبي','#F5FAFF','#1C3550','#2BB3E6','#0B4F8A','#0B4F8A'],
+ ['أخضر طبي','#F6FBF8','#1D3B2E','#2EB872','#11603F','#11603F'],
+ ['رمادي داكن','#26292D','#E4E6E8','#F2A93B','#FFFFFF','#1A1C1F'],
+ ['خمري ذهبي','#2A0E14','#F2E3D0','#D9B26F','#F7E9C9','#1C080D'],
+ ['برتقالي','#FFFFFF','#33261C','#F07B1C','#3A2A1E','#3A2A1E'],
+ ['قهوة','#F3EBE1','#3D2B1F','#B07A47','#3D2B1F','#5B3E2B']];
 const FONTS=[['Tajawal','تجوال'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['IBM Plex Sans Arabic','بلكس']];
-const LAY=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي']];
-const SAMPLE={ar:{name:'سارة محمد',title:'مديرة تسويق',company:'شركة الأفق للتقنية',city:'الرياض، المملكة العربية السعودية'},
- en:{name:'Sara Mohammed',title:'Marketing Manager',company:'Al-Ofuq Technology',city:'Riyadh, Saudi Arabia'},
- phone:'+966 55 123 4567',email:'sara@example.com',web:'www.example.com'};
-let S={lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web};
+const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة']];
+const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة']];
+const LAYS=()=>S.orient==='v'?LAYV:LAYH;
+const allLay=()=>[...LAYH,...LAYV];
+/* professions: id, name, ar title, en title, ar company, en company, icon */
+const IC={
+ scales:'<path d="M50 14V84M32 86H68M18 30H82"/><circle cx="50" cy="14" r="4"/><path d="M18 30L8 56M18 30L28 56M82 30L72 56M82 30L92 56"/><path d="M6 56Q18 70 30 56ZM70 56Q82 70 94 56Z"/>',
+ gear:(()=>{let p='';for(let i=0;i<8;i++){const a=i*Math.PI/4;const x=50+36*Math.cos(a),y=50+36*Math.sin(a);p+=`<rect x="${(x-7).toFixed(1)}" y="${(y-7).toFixed(1)}" width="14" height="14" rx="2" transform="rotate(${i*45} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return p+'<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="11"/>'})(),
+ compass:'<circle cx="50" cy="16" r="6"/><path d="M47 21L28 86M53 21L72 86M34 62H66"/><path d="M20 90H80"/>',
+ cross:'<path d="M39 14H61V39H86V61H61V86H39V61H14V39H39Z"/>',
+ tooth:'<path d="M30 18Q16 18 19 40Q22 56 28 76Q32 88 38 76L44 60Q50 54 56 60L62 76Q68 88 72 76Q78 56 81 40Q84 18 70 18Q60 18 50 25Q40 18 30 18Z"/>',
+ capsule:'<g transform="rotate(-45 50 50)"><rect x="16" y="34" width="68" height="32" rx="16"/><path d="M50 34V66"/></g>',
+ heart:'<path d="M50 84Q14 60 14 36Q14 18 32 18Q44 18 50 30Q56 18 68 18Q86 18 86 36Q86 60 50 84Z"/><path d="M22 48H38L44 38L52 60L58 48H78"/>',
+ rings:'<circle cx="38" cy="60" r="22"/><circle cx="62" cy="60" r="22"/><path d="M62 38L55 28L62 18L69 28Z"/>',
+ book:'<path d="M50 28Q34 18 12 22V78Q34 74 50 82Q66 74 88 78V22Q66 18 50 28Z"/><path d="M50 28V82"/>',
+ chart:'<path d="M12 86H88"/><rect x="20" y="56" width="13" height="30"/><rect x="43" y="38" width="13" height="48"/><rect x="66" y="20" width="13" height="66"/>',
+ code:'<path d="M34 28L12 50L34 72M66 28L88 50L66 72M57 20L43 80"/>',
+ pen:'<path d="M50 10L74 44L61 86H39L26 44Z"/><path d="M50 10V52"/><circle cx="50" cy="56" r="5"/>',
+ camera:'<rect x="10" y="30" width="80" height="52" rx="8"/><circle cx="50" cy="56" r="16"/><path d="M34 30L40 18H60L66 30"/>',
+ brief:'<rect x="10" y="32" width="80" height="52" rx="6"/><path d="M37 32V20H63V32M10 54H90"/>',
+ dumbbell:'<path d="M30 50H70"/><rect x="17" y="32" width="13" height="36" rx="3"/><rect x="70" y="32" width="13" height="36" rx="3"/><path d="M10 42V58M90 42V58"/>',
+ bolt:'<path d="M58 8L24 56H48L42 92L76 44H52Z"/>',
+ hat:'<path d="M10 70H90V80H10Z"/><path d="M20 70Q20 28 50 28Q80 28 80 70"/><path d="M43 29V54H57V29"/>',
+ bag:'<path d="M20 34H80L73 88H27Z"/><path d="M37 34V27Q37 12 50 12Q63 12 63 27V34"/>',
+ house:'<path d="M12 50L50 18L88 50"/><path d="M22 42V84H78V42"/><rect x="41" y="58" width="18" height="26"/>',
+ mic:'<rect x="36" y="10" width="28" height="48" rx="14"/><path d="M24 46Q24 72 50 72Q76 72 76 46M50 72V88M36 88H64"/>',
+ plane:'<path d="M50 8Q56 8 56 18V40L88 58V66L56 56V76L66 84V90L50 85L34 90V84L44 76V56L12 66V58L44 40V18Q44 8 50 8Z"/>'};
+const PROF=[
+ ['general','عام','',''],
+ ['law','محامي','scales','المحامي والمستشار القانوني','Lawyer & Legal Consultant','مكتب العدل للمحاماة','Al-Adl Law Firm'],
+ ['mazoon','مأذون شرعي','rings','مأذون شرعي لعقود الأنكحة','Licensed Marriage Officiant','عقود الأنكحة','Marriage Contracts'],
+ ['doctor','طبيب','cross','طبيب استشاري','Consultant Physician','عيادات الشفاء','Al-Shifa Clinics'],
+ ['dentist','طبيب أسنان','tooth','طبيب أسنان','Dentist','مركز الابتسامة لطب الأسنان','Smile Dental Center'],
+ ['pharma','صيدلي','capsule','صيدلي','Pharmacist','صيدلية الدواء','Al-Dawaa Pharmacy'],
+ ['nurse','تمريض','heart','أخصائي تمريض','Nursing Specialist','مستشفى الرعاية','Care Hospital'],
+ ['engineer','مهندس','gear','مهندس مدني','Civil Engineer','مكتب البناء للاستشارات الهندسية','Al-Binaa Engineering'],
+ ['architect','مهندس معماري','compass','مهندس معماري','Architect','استوديو العمارة','Architecture Studio'],
+ ['teacher','معلم ومدرب','book','معلم ومدرب معتمد','Certified Teacher & Trainer','أكاديمية المعرفة','Knowledge Academy'],
+ ['accountant','محاسب','chart','محاسب قانوني','Certified Accountant','مكتب الثقة للمحاسبة','Al-Thiqa Accounting'],
+ ['developer','مطوّر برمجيات','code','مطوّر برمجيات','Software Developer','شركة الحلول الرقمية','Digital Solutions'],
+ ['designer','مصمم','pen','مصمم جرافيك','Graphic Designer','استوديو الإبداع','Creative Studio'],
+ ['photo','مصور','camera','مصور محترف','Professional Photographer','عدسة للتصوير','Lens Photography'],
+ ['business','رجل أعمال','brief','رائد أعمال','Entrepreneur','مجموعة الأفق','Al-Ofuq Group'],
+ ['realestate','عقاري','house','وسيط عقاري','Real Estate Agent','مكتب الدار العقاري','Al-Dar Real Estate'],
+ ['contractor','مقاول','hat','مقاول عام','General Contractor','مؤسسة الإعمار للمقاولات','Al-Iemar Contracting'],
+ ['tech','فني','bolt','فني كهرباء','Electrician','مؤسسة النور للخدمات الفنية','Al-Noor Technical Services'],
+ ['coach','مدرب لياقة','dumbbell','مدرب لياقة','Fitness Coach','نادي القوة','Power Gym'],
+ ['shop','صاحب متجر','bag','صاحب متجر','Store Owner','متجر الأناقة','Elegance Store'],
+ ['media','إعلامي','mic','إعلامي ومقدم برامج','Media Presenter','قناة الحوار','Al-Hiwar Channel'],
+ ['travel','سفر وسياحة','plane','مستشار سفر وسياحة','Travel Consultant','وكالة الرحلات','Journeys Travel']];
+const PR=id=>PROF.find(p=>p[0]===id)||PROF[0];
+const SAMPLE={ar:{name:'محمد عبدالله',title:'مدير تسويق',company:'شركة الأفق للتقنية',city:'الرياض، المملكة العربية السعودية'},
+ en:{name:'Mohammed Abdullah',title:'Marketing Manager',company:'Al-Ofuq Technology',city:'Riyadh, Saudi Arabia'},
+ phone:'+966 55 123 4567',email:'name@example.com',web:'www.example.com'};
+let S={orient:'h',lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',prof:'general',edited:0,ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web};
 
 const KEYS={'5b8110207b46944293cc8e131a88a79aed2fc5af535e3e2cff8a60079efd711f':1};
 const OTHER={'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':'cards','7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':'cards','0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':'cards','1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':'cards','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'cv','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'cv'};
@@ -147,99 +210,150 @@ async function check(c){const h=await sha(norm(c));return KEYS[h]?{h}:null}
 
 /* ---------- card renderer ---------- */
 const ICON={phone:'☎',email:'@',web:'⌂',city:'⚲'};
-function logoHTML(st,side,size){const d=side==='ar'?st.ar:st.en;
+function iconSVG(id,size,col){return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg>`}
+function logoHTML(st,side,size,col){const d=side==='en'?st.en:st.ar,pr=PR(st.prof),c=col||'var(--a)';
  if(st.logo)return `<div class="lg" style="width:${size}px;height:${size}px"><img src="${st.logo}" alt=""></div>`;
- const ch=(d.company||d.name||'م').trim().charAt(0);return `<div class="lg" style="width:${size}px;height:${size}px"><span class="mono" style="font-size:${size*.62}px">${esc(ch)}</span></div>`}
+ if(pr[2])return `<div class="lg" style="width:${size}px;height:${size}px">${iconSVG(pr[2],size*.82,c)}</div>`;
+ const ch=(d.company||d.name||'م').trim().charAt(0);return `<div class="lg" style="width:${size}px;height:${size}px"><span class="mono" style="font-size:${size*.62}px;color:${c}">${esc(ch)}</span></div>`}
 function who(d){return `<div class="nm">${esc(d.name)}</div><div class="ti">${esc(d.title)}</div>${d.company?`<div class="co">${esc(d.company)}</div>`:''}`}
-function contacts(st,d){const it=[['phone',st.phone],['email',st.email],['web',st.web],['city',d.city]].filter(x=>String(x[1]||'').trim());
- return `<div class="ct">${it.map(([k,v])=>`<div><i>${ICON[k]}</i>${k==='city'?esc(v):`<span>${esc(v)}</span>`}</div>`).join('')}</div>`}
-function bc(st,side){
- const p=PAL[st.pal],[,b,t,a,h,pn]=p,d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
- const vars=`--b:${b};--t:${t};--a:${a};--h:${h};--f:'${st.font}',Tajawal,sans-serif`;
- if(side==='logo'){const d2=st.ar;return `<div class="bc" dir="rtl" style="${vars};--b:${pn};display:grid;place-items:center;text-align:center">
-  <svg class="o" viewBox="0 0 1080 600"><rect x="30" y="30" width="1020" height="540" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/></svg>
-  <div style="position:relative;display:grid;justify-items:center;gap:18px">${logoHTML(st,'ar',220).replace('class="mono"','class="mono" style="color:'+a+'"')}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
- const isR=dir==='rtl',S0=isR?'right':'left',E0=isR?'left':'right';
+function contacts(st,d,inline){const it=[['phone',st.phone],['email',st.email],['web',st.web],['city',d.city]].filter(x=>String(x[1]||'').trim());
+ return `<div class="ct"${inline?' style="display:contents"':''}>${it.map(([k,v])=>`<div><i>${ICON[k]}</i>${k==='city'?esc(v):`<span>${esc(v)}</span>`}</div>`).join('')}</div>`}
+const mir=(isR,x,w=1080)=>isR?x:w-x;
+function bc(st,side){return st.orient==='v'?bcV(st,side):bcH(st,side)}
+function vars(st){const [,b,t,a,h]=PAL[st.pal];return `--b:${b};--t:${t};--a:${a};--h:${h};--f:'${st.font}',Tajawal,sans-serif`}
+function logoSide(st,W,H){const [,,,a,,pn]=PAL[st.pal],d2=st.ar;
+ return `<div class="bc" dir="rtl" style="${vars(st)};--b:${pn};width:${W}px;height:${H}px;display:grid;place-items:center;text-align:center">
+  <svg class="o" viewBox="0 0 ${W} ${H}"><rect x="30" y="30" width="${W-60}" height="${H-60}" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/></svg>
+  <div style="position:relative;display:grid;justify-items:center;gap:18px;padding:0 50px">${logoHTML(st,'ar',220,a)}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
+function bcH(st,side){
+ if(side==='logo')return logoSide(st,1080,600);
+ const [,b,t,a,h,pn]=PAL[st.pal],d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
+ const isR=dir==='rtl',S0=isR?'right':'left',E0=isR?'left':'right',m=x=>mir(isR,x);
+ const info=(top,w)=>`<div class="ab" style="${S0}:70px;top:${top}px;width:${w}px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;
  let bg='',body='';
  switch(L){
  case 'split':bg=`<rect x="${isR?0:700}" y="0" width="380" height="600" fill="${pn}"/><rect x="${isR?380:692}" y="0" width="8" height="600" fill="${a}"/>`;
-  body=`<div class="ab" style="${E0}:0;top:0;width:380px;height:600px;display:grid;place-items:center">${logoHTML(st,side,200).replace('class="mono"','class="mono" style="color:'+a+'"')}</div>
-  <div class="ab" style="${S0}:70px;top:70px;width:560px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;break;
+  body=`<div class="ab" style="${E0}:0;top:0;width:380px;height:600px;display:grid;place-items:center">${logoHTML(st,side,200,a)}</div>`+info(70,560);break;
  case 'band':bg=`<rect width="1080" height="250" fill="${pn}"/><rect y="250" width="1080" height="8" fill="${a}"/>`;
-  body=`<div class="ab" style="${S0}:70px;top:46px;width:760px;--h:#fff;--a:${a}">${who(d).replace('class="co"','class="co" style="color:#fff"')}</div>
-  <div class="ab" style="${E0}:60px;top:35px">${logoHTML(st,side,180).replace('class="mono"','class="mono" style="color:'+a+'"')}</div>
-  <div class="ab" style="${S0}:70px;top:300px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:10px">${contacts(st,d).replace('class="ct"','class="ct" style="display:contents"')}</div>`;break;
+  body=`<div class="ab" style="${S0}:70px;top:46px;width:760px;--h:#fff">${who(d).replace('class="co"','class="co" style="color:#fff"')}</div>
+  <div class="ab" style="${E0}:60px;top:35px">${logoHTML(st,side,180,a)}</div>
+  <div class="ab" style="${S0}:70px;top:300px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:10px">${contacts(st,d,1)}</div>`;break;
  case 'center':bg=`<rect x="0" y="560" width="1080" height="40" fill="${pn}"/><rect x="0" y="552" width="1080" height="8" fill="${a}"/>`;
-  body=`<div class="ab" style="left:0;right:0;top:50px;display:grid;justify-items:center;text-align:center">${logoHTML(st,side,120)}${who(d)}<div class="ln" style="margin:18px auto"></div></div>
-  <div class="ab" style="left:60px;right:60px;top:410px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px">${contacts(st,d).replace('class="ct"','class="ct" style="display:contents"')}</div>`;break;
+  body=`<div class="ab" style="left:0;right:0;top:40px;display:grid;justify-items:center;text-align:center">${logoHTML(st,side,120)}${who(d)}<div class="ln" style="margin:18px auto"></div></div>
+  <div class="ab" style="left:60px;right:60px;top:420px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px">${contacts(st,d,1)}</div>`;break;
  case 'corner':bg=isR?`<path d="M0 600 V200 L420 600Z" fill="${pn}"/><path d="M0 200 V176 L444 600 H420Z" fill="${a}"/>`:`<path d="M1080 600 V200 L660 600Z" fill="${pn}"/><path d="M1080 200 V176 L636 600 H660Z" fill="${a}"/>`;
-  body=`<div class="ab" style="${E0}:60px;top:50px">${logoHTML(st,side,170)}</div>
-  <div class="ab" style="${S0}:70px;top:70px;width:600px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;
-  if(!isR)body=body.replace(`left:50px;top:50px`,`left:50px;top:50px`);break;
+  body=`<div class="ab" style="${E0}:60px;top:50px">${logoHTML(st,side,170)}</div>`+info(70,600);break;
  case 'frame':bg=`<rect x="28" y="28" width="1024" height="544" fill="none" stroke="${a}" stroke-width="6"/><rect x="46" y="46" width="988" height="508" fill="none" stroke="${a}" stroke-width="1.5"/>${[[28,28],[1052,28],[28,572],[1052,572]].map(([x,y])=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" fill="${a}" transform="rotate(45 ${x} ${y})"/>`).join('')}`;
-  body=`<div class="ab" style="${S0}:90px;top:90px;width:600px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>
-  <div class="ab" style="${E0}:90px;top:200px">${logoHTML(st,side,200)}</div>`;break;
+  body=`<div class="ab" style="${S0}:90px;top:90px;width:600px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div><div class="ab" style="${E0}:90px;top:200px">${logoHTML(st,side,200)}</div>`;break;
  case 'najdi':{let tr='';for(let x=0;x<1080;x+=54)tr+=`<path d="M${x} 600 L${x+27} 540 L${x+54} 600Z" fill="${a}"/><path d="M${x+13} 600 L${x+27} 570 L${x+41} 600Z" fill="${pn}" opacity=".8"/>`;
   bg=tr+`<rect y="526" width="1080" height="5" fill="${a}"/><rect width="1080" height="16" fill="${pn}"/>`;
-  body=`<div class="ab" style="${S0}:70px;top:60px;width:620px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>
-  <div class="ab" style="${E0}:70px;top:130px">${logoHTML(st,side,200)}</div>`;break}
+  body=info(60,620)+`<div class="ab" style="${E0}:70px;top:130px">${logoHTML(st,side,200)}</div>`;break}
  case 'minimal':bg=`<rect x="${isR?1054:0}" y="0" width="26" height="600" fill="${a}"/>`;
-  body=`<div class="ab" style="${S0}:90px;top:80px;width:880px">${who(d)}</div>
-  <div class="ab" style="${S0}:90px;bottom:60px;width:900px;display:flex;flex-wrap:wrap;gap:12px 36px">${contacts(st,d).replace('class="ct"','class="ct" style="display:contents"')}</div>
+  body=`<div class="ab" style="${S0}:90px;top:80px;width:800px">${who(d)}</div>
+  <div class="ab" style="${S0}:90px;bottom:60px;width:900px;display:flex;flex-wrap:wrap;gap:12px 36px">${contacts(st,d,1)}</div>
   <div class="ab" style="${E0}:70px;top:70px">${logoHTML(st,side,130)}</div>`;break;
  case 'dots':{let s='';for(let x=10;x<1080;x+=34)for(let y=10;y<600;y+=34){const dd=isR?x:1080-x;if(dd<300)s+=`<circle cx="${x}" cy="${y}" r="${(7-dd/50).toFixed(1)}" fill="${a}" opacity=".55"/>`}
-  bg=s;body=`<div class="ab" style="${S0}:70px;top:70px;width:620px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>
-  <div class="ab" style="${E0}:90px;top:200px">${logoHTML(st,side,180)}</div>`;break}
+  bg=s;body=info(70,620)+`<div class="ab" style="${E0}:90px;top:200px">${logoHTML(st,side,180)}</div>`;break}
  case 'wave':bg=`<path d="M0 470 Q270 400 540 470 T1080 460 V600 H0Z" fill="${pn}"/><path d="M0 455 Q270 385 540 455 T1080 445" fill="none" stroke="${a}" stroke-width="6"/>`;
-  body=`<div class="ab" style="${S0}:70px;top:50px;width:640px">${who(d)}</div>
-  <div class="ab" style="${S0}:70px;top:250px;width:640px">${contacts(st,d)}</div>
+  body=`<div class="ab" style="${S0}:70px;top:50px;width:640px">${who(d)}</div><div class="ab" style="${S0}:70px;top:250px;width:640px">${contacts(st,d)}</div>
   <div class="ab" style="${E0}:70px;top:60px">${logoHTML(st,side,170)}</div>`;break;
  case 'geo':{const id='g'+Math.random().toString(36).slice(2,7);
   bg=`<defs><pattern id="${id}" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0 L60 30 L30 60 L0 30Z" fill="none" stroke="${a}" stroke-width="2"/></pattern></defs><rect x="${isR?0:720}" width="360" height="600" fill="${pn}"/><rect x="${isR?0:720}" width="360" height="600" fill="url(#${id})" opacity=".45"/>`;
-  body=`<div class="ab" style="${E0}:0;top:0;width:360px;height:600px;display:grid;place-items:center">${logoHTML(st,side,180).replace('class="mono"','class="mono" style="color:'+a+'"')}</div>
-  <div class="ab" style="${S0}:70px;top:70px;width:580px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;break}
+  body=`<div class="ab" style="${E0}:0;top:0;width:360px;height:600px;display:grid;place-items:center">${logoHTML(st,side,180,a)}</div>`+info(70,580);break}
+ case 'stripe':{const P=(xs)=>xs.map(([x,y])=>`${m(x)},${y}`).join(' ');
+  bg=`<polygon points="${P([[0,0],[330,0],[190,600],[0,600]])}" fill="${pn}"/><polygon points="${P([[330,0],[350,0],[210,600],[190,600]])}" fill="${a}"/>`;
+  body=`<div class="ab" style="${E0}:30px;top:200px">${logoHTML(st,side,160,a)}</div>`+info(70,600);break}
+ case 'arch':bg=`<path d="M${m(40)} 600 V230 Q${m(40)} 60 ${m(200)} 60 Q${m(360)} 60 ${m(360)} 230 V600Z" fill="${pn}"/><path d="M${m(20)} 600 V230 Q${m(20)} 40 ${m(200)} 40 Q${m(380)} 40 ${m(380)} 230 V600" fill="none" stroke="${a}" stroke-width="4"/>`;
+  body=`<div class="ab" style="${E0}:${120}px;top:240px">${logoHTML(st,side,160,a)}</div>`+info(70,580);break;
+ case 'half':bg=`<circle cx="${m(60)}" cy="300" r="330" fill="${pn}"/><circle cx="${m(60)}" cy="300" r="352" fill="none" stroke="${a}" stroke-width="6"/>`;
+  body=`<div class="ab" style="${E0}:70px;top:210px">${logoHTML(st,side,180,a)}</div>`+`<div class="ab" style="${S0}:70px;top:70px;width:560px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;break;
+ case 'lines':{let s='';for(let x=0;x<1080;x+=18)s+=`<line x1="${x}" y1="0" x2="${x}" y2="600" stroke="${a}" stroke-width="2" opacity=".18"/>`;
+  bg=s+`<rect x="50" y="50" width="980" height="500" rx="18" fill="${b}"/><rect x="50" y="50" width="980" height="500" rx="18" fill="none" stroke="${a}" stroke-width="2"/>`;
+  body=`<div class="ab" style="${S0}:100px;top:95px;width:580px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div><div class="ab" style="${E0}:110px;top:200px">${logoHTML(st,side,180)}</div>`;break}
+ case 'badge':bg=`<rect y="0" width="1080" height="110" fill="${pn}"/><circle cx="540" cy="110" r="96" fill="${b}" stroke="${a}" stroke-width="8"/><rect y="580" width="1080" height="20" fill="${pn}"/>`;
+  body=`<div class="ab" style="left:440px;top:20px;width:200px;height:180px;display:grid;place-items:center">${logoHTML(st,side,130)}</div>
+  <div class="ab" style="left:0;right:0;top:225px;text-align:center">${who(d)}</div>
+  <div class="ab" style="left:60px;right:60px;top:450px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px">${contacts(st,d,1)}</div>`;break;
+ case 'ribbon':bg=`<rect width="1080" height="18" fill="${pn}"/><rect y="18" width="1080" height="6" fill="${a}"/><path d="M${m(150)} 0 V200 L${m(210)} 170 L${m(270)} 200 V0Z" fill="${pn}"/><path d="M${m(150)} 0 V200 L${m(210)} 170 L${m(270)} 200 V0" fill="none" stroke="${a}" stroke-width="4"/>`;
+  body=`<div class="ab" style="${E0}:${isR?160:160}px;top:30px;width:100px;height:130px;display:grid;place-items:center">${logoHTML(st,side,90,a)}</div>`+info(80,620);break;
  }
- return `<div class="bc" dir="${dir}" style="${vars}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${body}</div>`;
+ return `<div class="bc" dir="${dir}" style="${vars(st)}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${body}</div>`;
+}
+/* vertical 600x1080 */
+function bcV(st,side){
+ if(side==='logo')return logoSide(st,600,1080);
+ const [,b,t,a,h,pn]=PAL[st.pal],d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay,isR=dir==='rtl';
+ const C=(top,extra='')=>`<div class="ab" style="left:40px;right:40px;top:${top}px;text-align:center;${extra}">${who(d)}<div class="ln" style="margin:20px auto"></div></div>`;
+ const K=(top,extra='')=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center;${extra}"><div class="ct" style="display:inline-grid">${contacts(st,d).replace(/^<div class="ct">|<\/div>$/g,'')}</div></div>`;
+ const LG=(top,size,col)=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center">${logoHTML(st,side,size,col)}</div>`;
+ let bg='',body='';
+ switch(L){
+ case 'vtop':bg=`<rect width="600" height="380" fill="${pn}"/><rect y="380" width="600" height="8" fill="${a}"/>`;body=LG(80,220,a)+C(430)+K(720);break;
+ case 'vbottom':bg=`<rect y="740" width="600" height="340" fill="${pn}"/><rect y="732" width="600" height="8" fill="${a}"/>`;body=LG(90,170)+C(310)+K(790,'color:#fff');break;
+ case 'vframe':bg=`<rect x="26" y="26" width="548" height="1028" fill="none" stroke="${a}" stroke-width="6"/><rect x="44" y="44" width="512" height="992" fill="none" stroke="${a}" stroke-width="1.5"/>${[[26,26],[574,26],[26,1054],[574,1054]].map(([x,y])=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" fill="${a}" transform="rotate(45 ${x} ${y})"/>`).join('')}`;body=LG(120,190)+C(360)+K(660);break;
+ case 'vnajdi':{let tr='';for(let x=0;x<600;x+=50)tr+=`<path d="M${x} 0 L${x+25} 56 L${x+50} 0Z" fill="${a}"/><path d="M${x} 1080 L${x+25} 1024 L${x+50} 1080Z" fill="${a}"/><path d="M${x+12} 0 L${x+25} 28 L${x+38} 0Z" fill="${pn}"/><path d="M${x+12} 1080 L${x+25} 1052 L${x+38} 1080Z" fill="${pn}"/>`;
+  bg=tr+`<rect y="72" width="600" height="5" fill="${a}"/><rect y="1003" width="600" height="5" fill="${a}"/>`;body=LG(140,190)+C(380)+K(680);break}
+ case 'vside':bg=`<rect x="${isR?560:0}" width="40" height="1080" fill="${pn}"/><rect x="${isR?552:40}" width="8" height="1080" fill="${a}"/>`;
+  body=`<div class="ab" style="${isR?'right':'left'}:90px;top:90px">${logoHTML(st,side,150)}</div><div class="ab" style="${isR?'right':'left'}:90px;top:300px;width:440px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;break;
+ case 'vwave':bg=`<path d="M0 0 H600 V300 Q450 380 300 320 T0 330Z" fill="${pn}"/><path d="M0 352 Q150 344 300 342 T600 320" fill="none" stroke="${a}" stroke-width="6"/>`;body=LG(70,190,a)+C(420)+K(720);break;
+ case 'varch':bg=`<path d="M90 1000 V330 Q90 90 300 70 Q510 90 510 330 V1000Z" fill="none" stroke="${a}" stroke-width="5"/><path d="M115 1000 V335 Q115 115 300 96 Q485 115 485 335 V1000" fill="none" stroke="${a}" stroke-width="1.5"/><rect x="60" y="1000" width="480" height="6" fill="${a}"/>`;body=LG(160,170)+C(380,'left:120px;right:120px')+K(680);break;
+ case 'vgeo':{const id='v'+Math.random().toString(36).slice(2,7);bg=`<defs><pattern id="${id}" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0 L50 25 L25 50 L0 25Z" fill="none" stroke="${a}" stroke-width="2"/></pattern></defs><rect width="600" height="400" fill="${pn}"/><rect width="600" height="400" fill="url(#${id})" opacity=".45"/><rect y="400" width="600" height="6" fill="${a}"/>`;body=LG(90,210,a)+C(450)+K(730);break}
+ case 'vminimal':bg=`<rect width="600" height="16" fill="${a}"/><rect y="1064" width="600" height="16" fill="${a}"/>`;body=LG(120,140)+C(320)+K(640);break;
+ case 'vcircle':bg=`<circle cx="300" cy="60" r="330" fill="${pn}"/><circle cx="300" cy="60" r="350" fill="none" stroke="${a}" stroke-width="6"/>`;body=LG(90,190,a)+C(440)+K(730);break;
+ }
+ return `<div class="bc v" dir="${dir}" style="${vars(st)}"><svg class="o" viewBox="0 0 600 1080">${bg}</svg>${body}</div>`;
 }
 
 /* ---------- ui ---------- */
-function fit(box){const i=box.firstElementChild;if(i&&i.classList.contains('bc')===false&&i.firstElementChild){}if(!i)return;i.style.transform=`scale(${box.clientWidth/1080})`}
+const BW=()=>S.orient==='v'?600:1080;
+function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.classList.contains('v')?600:1080;i.style.transform=`scale(${box.clientWidth/w})`}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 const WM=()=>ACC?'':'<i class="wm"></i>';
-function preview(){
+function preview(){const v=S.orient==='v';
+ ['front','back'].forEach(k=>$(k).classList.toggle('v',v));$('pair').classList.toggle('v',v);
  $('front').innerHTML=`<div>${bc(S,'ar')}</div>`+WM();$('back').innerHTML=`<div>${bc(S,S.back)}</div>`+WM();
  fit($('front'));fit($('back'));
  $('backcap').textContent=S.back==='en'?'الوجه الخلفي (إنجليزي)':'الوجه الخلفي (الشعار)';
- $('dname').textContent=LAY.find(l=>l[0]===S.lay)[1]+' • '+PAL[S.pal][0];
+ const l=allLay().find(l=>l[0]===S.lay);$('dname').textContent=(l?l[1]:'')+' • '+PAL[S.pal][0];
 }
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
-function gallery(){let h='';LAY.forEach(l=>PAL.forEach((p,i)=>{h+=`<button class="th" data-l="${l[0]}" data-p="${i}" aria-pressed="${S.lay===l[0]&&S.pal===i}" aria-label="${l[1]} ${p[0]}"><div class="mini"><div>${bc({...S,lay:l[0],pal:i},'ar')}</div></div></button>`}));
- $('p-d').innerHTML=`<p style="margin:0 0 12px;color:var(--mute)">${LAY.length*PAL.length} تصميمًا. اضغط على أي تصميم لتراه بالحجم الكامل.</p><div class="grid">${h}</div>`;
- $('p-d').querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target;io.unobserve(b);
+ const m=b.querySelector('.mini');m.innerHTML=`<div>${bc({...S,lay:b.dataset.l,pal:+b.dataset.p},'ar')}</div>`;fit(m);ro.observe(m)}),{rootMargin:'300px'});
+function setProf(id){const p=PR(id);S.prof=id;if(!S.edited&&p[3]){S.ar.title=p[3];S.en.title=p[4];S.ar.company=p[5];S.en.company=p[6]}
+ else if(!S.edited){S.ar.title=SAMPLE.ar.title;S.en.title=SAMPLE.en.title;S.ar.company=SAMPLE.ar.company;S.en.company=SAMPLE.en.company}}
+function gallery(){const v=S.orient==='v',L=LAYS();let h='';
+ L.forEach(l=>PAL.forEach((p,i)=>{h+=`<button class="th${v?' v':''}" data-l="${l[0]}" data-p="${i}" aria-pressed="${S.lay===l[0]&&S.pal===i}" aria-label="${l[1]} ${p[0]}"><div class="mini${v?' v':''}"></div></button>`}));
+ $('p-d').innerHTML=`<h3 style="margin-top:0">الاتجاه</h3><div class="opts"><button data-or="h" aria-pressed="${!v}">أفقية (${LAYH.length*PAL.length})</button><button data-or="v" aria-pressed="${v}">طولية (${LAYV.length*PAL.length})</button></div>
+ <h3>المهنة</h3><div class="opts prof">${PROF.map(p=>`<button data-prof="${p[0]}" aria-pressed="${S.prof===p[0]}">${p[2]?iconSVG(p[2],22,'currentColor'):''}${p[1]}</button>`).join('')}</div>
+ <p style="margin:14px 0 12px;color:var(--mute)">${L.length*PAL.length} تصميمًا ${v?'طوليًا':'أفقيًا'}، بشعار مهنة «${PR(S.prof)[1]}». المجموع ${(LAYH.length+LAYV.length)*PAL.length} تصميمًا لكل مهنة.</p><div class="grid${v?' v':''}">${h}</div>`;
+ $('p-d').querySelectorAll('.th').forEach(b=>io.observe(b))}
 const FREE=['a-name','a-title','e-name','e-title'];
 function form(){
  const R=id=>ACC||FREE.includes(id)?'':' readonly';
  const f=(id,lab,val,cls='',type='text')=>`<label for="${id}">${lab}${!ACC&&FREE.includes(id)?' ✍️ جرّبه':''}</label><input type="${type}" id="${id}" class="${cls}" value="${esc(val)}"${R(id)}>`;
  $('p-f').innerHTML=(ACC?'':`<div class="lock"><b>✍️ جرّب كتابة اسمك ومسمّاك الوظيفي مجانًا</b>وبقية البيانات والشعار والتحميل PDF بعد الشراء. على البطاقة في المعاينة علامة «معاينة»، وتُحذف بعد الشراء.</div>`)+
- `<h3>الوجه العربي</h3>${f('a-name','الاسم',S.ar.name)}${f('a-title','المسمى الوظيفي',S.ar.title)}${f('a-company','الشركة أو النشاط (اختياري)',S.ar.company)}${f('a-city','المدينة أو العنوان (اختياري)',S.ar.city)}
+ `<h3>الوجه العربي</h3>${f('a-name','الاسم',S.ar.name)}${f('a-title','المسمى الوظيفي',S.ar.title)}${f('a-company','الشركة أو المكتب (اختياري)',S.ar.company)}${f('a-city','المدينة أو العنوان (اختياري)',S.ar.city)}
  <h3>English side</h3>${f('e-name','Name',S.en.name,'ltr')}${f('e-title','Job title',S.en.title,'ltr')}${f('e-company','Company (optional)',S.en.company,'ltr')}${f('e-city','City (optional)',S.en.city,'ltr')}
  <h3>التواصل (يظهر في الوجهين)</h3>${f('c-phone','الجوال',S.phone,'ltr','tel')}${f('c-email','البريد الإلكتروني',S.email,'ltr','email')}${f('c-web','الموقع أو الحساب (اختياري)',S.web,'ltr')}
  <h3>الشعار (اختياري)</h3><div class="logo"><div class="pv" style="background-image:${S.logo?`url(${S.logo})`:'none'}"></div><div><input type="file" id="lg" accept="image/*">${S.logo?'<button type="button" class="btn" id="rmlogo" style="background:var(--bg);margin-top:8px;min-height:40px;padding:6px 14px">حذف الشعار</button>':''}</div></div>
- <p style="font-size:14px;color:var(--mute)">بدون شعار، يظهر أول حرف من اسم الشركة أو اسمك.</p>`}
+ <p style="font-size:14px;color:var(--mute)">بدون شعار، يظهر رمز مهنتك، أو أول حرف من اسم شركتك.</p>`}
 function style(){
  $('p-s').innerHTML=`<h3>الألوان</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[5]} 50%,${p[3]} 50%)"></button>`).join('')}</div>
  <h3>الخط</h3><div class="opts">${FONTS.map(f=>`<button data-font="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.font===f[0]}">${f[1]}</button>`).join('')}</div>
- <h3>الشكل</h3><div class="opts">${LAY.map(l=>`<button data-lay="${l[0]}" aria-pressed="${S.lay===l[0]}">${l[1]}</button>`).join('')}</div>
+ <h3>الشكل</h3><div class="opts">${LAYS().map(l=>`<button data-lay="${l[0]}" aria-pressed="${S.lay===l[0]}">${l[1]}</button>`).join('')}</div>
  <h3>الوجه الخلفي</h3><div class="opts"><button data-back="en" aria-pressed="${S.back==='en'}">بياناتي بالإنجليزية</button><button data-back="logo" aria-pressed="${S.back==='logo'}">الشعار واسم الشركة</button></div>`}
 function tab(t){S.tab=t;['d','f','s'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===t);$('p-'+k).hidden=k!==t});if(t==='d')gallery();if(t==='f')form();if(t==='s')style();save()}
 ['d','f','s'].forEach(k=>$('t-'+k).addEventListener('click',()=>tab(k)));
-$('p-d').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;S.lay=b.dataset.l;S.pal=+b.dataset.p;
+$('p-d').addEventListener('click',e=>{const o=e.target.closest('[data-or]'),pf=e.target.closest('[data-prof]');
+ if(o){if(S.orient!==o.dataset.or){S.orient=o.dataset.or;S.lay=LAYS()[0][0]}gallery();upd();return}
+ if(pf){setProf(pf.dataset.prof);gallery();upd();return}
+ const b=e.target.closest('.th');if(!b)return;S.lay=b.dataset.l;S.pal=+b.dataset.p;
  $('p-d').querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();
  if(innerWidth<900)$('front').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
 $('p-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.pal!==undefined)S.pal=+d.pal;else if(d.font)S.font=d.font;else if(d.lay)S.lay=d.lay;else if(d.back)S.back=d.back;else return;style();upd()});
 $('p-f').addEventListener('input',e=>{const id=e.target.id;if(!id||id==='lg')return;if(!ACC&&!FREE.includes(id))return;
- const [g,k]=id.split('-'),v=e.target.value;if(g==='a')S.ar[k]=v;else if(g==='e')S.en[k]=v;else if(g==='c')S[k]=v;upd()});
+ const [g,k]=id.split('-'),v=e.target.value;if(g==='a')S.ar[k]=v;else if(g==='e')S.en[k]=v;else if(g==='c')S[k]=v;if(k==='title'||k==='company')S.edited=1;upd()});
 function needBuy(){$('buy').hidden=false;$('buy').scrollIntoView({block:'center',behavior:'smooth'})}
 $('p-f').addEventListener('click',e=>{if(e.target.id==='lg'&&!ACC){e.preventDefault();needBuy()}if(e.target.id==='rmlogo'){S.logo='';form();upd()}});
 $('p-f').addEventListener('change',e=>{if(e.target.id!=='lg'||!ACC)return;const file=e.target.files[0];if(!file)return;const img=new Image();
@@ -255,14 +369,15 @@ $('dl').addEventListener('click',async()=>{
  btn.disabled=true;msg.textContent='جارٍ تجهيز البطاقة…';
  const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0';document.body.appendChild(host);
  try{await document.fonts.ready;
-  const doc=new jspdf.jsPDF({unit:'mm',format:[90,50],orientation:'landscape'});
+  const v=S.orient==='v',fmt=v?[50,90]:[90,50],ori=v?'portrait':'landscape',PW=v?50:90,PH=v?90:50;
+  const doc=new jspdf.jsPDF({unit:'mm',format:fmt,orientation:ori});
   for(const [i,side] of [['0','ar'],['1',S.back]]){host.innerHTML=bc(S,side);
    const cv=await html2canvas(host.firstElementChild,{scale:2.5,backgroundColor:null});
-   if(i==='1')doc.addPage([90,50],'landscape');doc.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,90,50)}
+   if(i==='1')doc.addPage(fmt,ori);doc.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,PW,PH)}
   const blob=doc.output('blob'),name='بطاقة-عمل-'+(S.ar.name||'منسق').replace(/[^\p{L}\p{N}]+/gu,'-')+'.pdf';
   if(dlApi){await dlApi.save({filename:name,data:blob})}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
-  msg.textContent='تم حفظ البطاقة ✅ تجدها في التنزيلات. الملف بمقاس 9×5 سم، صفحتان: الوجه الأمامي والخلفي.'
+  msg.textContent='تم حفظ البطاقة ✅ تجدها في التنزيلات. الملف بمقاس '+(S.orient==='v'?'5×9':'9×5')+' سم، صفحتان: الوجه الأمامي والخلفي.'
  }catch(err){msg.textContent='لم يكتمل الحفظ، حاول مرة أخرى.'}
  finally{host.remove();btn.disabled=false}
 });
@@ -285,7 +400,7 @@ $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gcode'
  if(!a){$('gerr').textContent='الرمز غير صحيح. تأكد منه كما وصلك، أو تواصل معنا.';return}
  ACC=a;try{localStorage.setItem('munassaq-bc-key',norm(v))}catch(x){};$('gate').hidden=true;run()});
 function start(saved){let s=saved&&saved.ar?saved:null;if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-bc')||'null')}catch(e){}}
- if(s&&s.ar&&s.en&&PAL[s.pal]&&LAY.some(l=>l[0]===s.lay))S={...S,...s};boot()}
+ if(s&&s.ar&&s.en&&PAL[s.pal]&&allLay().some(l=>l[0]===s.lay)){S={...S,...s};if(!(S.orient==='v'?LAYV:LAYH).some(l=>l[0]===S.lay))S.lay=LAYS()[0][0]}boot()}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
