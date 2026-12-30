@@ -46,6 +46,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:22px;p
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 input[type=text],input[type=tel],input[type=email]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--acc)}
+#orq button{min-height:40px;padding:6px 12px}
 input[readonly]{opacity:.6;cursor:not-allowed}
 .ltr{direction:ltr;text-align:left}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -94,7 +96,7 @@ h3{margin:18px 0 8px;font-size:16px}
 </head>
 <body>
 <div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم بطاقة العمل</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode">رمز الدخول</label><input type="text" id="gcode" autocomplete="off" autocapitalize="characters" placeholder="BC-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p><button type="button" class="x" id="gclose">رجوع إلى المعاينة</button></form></div>
-<header><b>منسّق <i>•</i> MUNASSAQ</b><p>أكثر من 500 تصميم أفقي وطولي لكل المهن، بوجهين عربي وإنجليزي، واحفظها PDF جاهزة للطباعة.</p></header>
+<header><b>منسّق <i>•</i> MUNASSAQ</b><p>أكثر من 600 تصميم أفقي وطولي لكل المهن، بوجهين عربي وإنجليزي، واحفظها PDF جاهزة للطباعة.</p></header>
 <div id="pv" hidden>👀 أنت في وضع المعاينة: تصفّح كل التصاميم مجانًا، وكتابة بياناتك والتحميل بعد الشراء.<a id="buylink" href="https://salla.sa/munassaq1/?product_id=2145012358">اشترِ الآن</a><button type="button" id="havecode">عندي رمز دخول</button></div>
 <main>
   <div class="panel">
@@ -108,7 +110,7 @@ h3{margin:18px 0 8px;font-size:16px}
     <div id="p-s" hidden></div>
   </div>
   <div class="stage">
-    <div class="bar"><b id="dname"></b><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="bar"><div class="opts" id="orq"><button data-or="h">▭ أفقية</button><button data-or="v">▯ طولية</button></div><b id="dname"></b><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل بطاقتك PDF:</b><a id="buylink2" href="https://salla.sa/munassaq1/?product_id=2145012358">بطاقة عمل بتصميمك — وجهان عربي وإنجليزي<span>15 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div id="msg" role="status"></div>
     <div id="pair"><div><p class="cap">الوجه الأمامي (عربي)</p><div class="paper" id="front"></div></div>
@@ -145,8 +147,8 @@ const PAL=[
  ['برتقالي','#FFFFFF','#33261C','#F07B1C','#3A2A1E','#3A2A1E'],
  ['قهوة','#F3EBE1','#3D2B1F','#B07A47','#3D2B1F','#5B3E2B']];
 const FONTS=[['Tajawal','تجوال'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['IBM Plex Sans Arabic','بلكس']];
-const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة']];
-const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة']];
+const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة'],['gradient','تدرّج عصري'],['blob','دوائر ناعمة'],['glass','بطاقة عائمة'],['bold','عنوان عريض']];
+const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة'],['vgradient','تدرّج عصري'],['vblob','دوائر ناعمة']];
 const LAYS=()=>S.orient==='v'?LAYV:LAYH;
 const allLay=()=>[...LAYH,...LAYV];
 /* professions: id, name, ar title, en title, ar company, en company, icon */
@@ -171,6 +173,10 @@ const IC={
  bag:'<path d="M20 34H80L73 88H27Z"/><path d="M37 34V27Q37 12 50 12Q63 12 63 27V34"/>',
  house:'<path d="M12 50L50 18L88 50"/><path d="M22 42V84H78V42"/><rect x="41" y="58" width="18" height="26"/>',
  mic:'<rect x="36" y="10" width="28" height="48" rx="14"/><path d="M24 46Q24 72 50 72Q76 72 76 46M50 72V88M36 88H64"/>',
+ fork:'<path d="M30 10V40Q30 50 38 52V90M22 10V38Q22 50 30 52M38 10V38"/><path d="M68 90V60Q56 56 56 34Q56 12 70 10V90"/>',
+ cup:'<path d="M16 36H70V58Q70 80 43 80Q16 80 16 58Z"/><path d="M70 42H78Q88 42 88 52Q88 62 78 62H70"/><path d="M10 90H76"/><path d="M33 10Q27 18 33 26M47 10Q41 18 47 26"/>',
+ scissors:'<circle cx="28" cy="74" r="12"/><circle cx="72" cy="74" r="12"/><path d="M36 64L76 12M64 64L24 12"/>',
+ cake:'<rect x="14" y="48" width="72" height="38" rx="4"/><path d="M14 62Q23 71 32 62Q41 71 50 62Q59 71 68 62Q77 71 86 62"/><path d="M50 48V30"/><path d="M50 16Q57 23 50 30Q43 23 50 16Z"/>',
  plane:'<path d="M50 8Q56 8 56 18V40L88 58V66L56 56V76L66 84V90L50 85L34 90V84L44 76V56L12 66V58L44 40V18Q44 8 50 8Z"/>'};
 const PROF=[
  ['general','عام','',''],
@@ -194,12 +200,16 @@ const PROF=[
  ['coach','مدرب لياقة','dumbbell','مدرب لياقة','Fitness Coach','نادي القوة','Power Gym'],
  ['shop','صاحب متجر','bag','صاحب متجر','Store Owner','متجر الأناقة','Elegance Store'],
  ['media','إعلامي','mic','إعلامي ومقدم برامج','Media Presenter','قناة الحوار','Al-Hiwar Channel'],
- ['travel','سفر وسياحة','plane','مستشار سفر وسياحة','Travel Consultant','وكالة الرحلات','Journeys Travel']];
+ ['travel','سفر وسياحة','plane','مستشار سفر وسياحة','Travel Consultant','وكالة الرحلات','Journeys Travel'],
+ ['restaurant','مطعم','fork','مدير المطعم','Restaurant Manager','مطعم المذاق','Al-Mathaq Restaurant'],
+ ['cafe','كافيه','cup','مالك المقهى','Café Owner','كافيه البن','Al-Bunn Café'],
+ ['bakery','حلويات ومخبز','cake','شيف حلويات','Pastry Chef','حلويات السكّر','Sukkar Sweets'],
+ ['salon','صالون وحلاقة','scissors','مصفف شعر','Hair Stylist','صالون الأناقة','Elegance Salon']];
 const PR=id=>PROF.find(p=>p[0]===id)||PROF[0];
 const SAMPLE={ar:{name:'محمد عبدالله',title:'مدير تسويق',company:'شركة الأفق للتقنية',city:'الرياض، المملكة العربية السعودية'},
  en:{name:'Mohammed Abdullah',title:'Marketing Manager',company:'Al-Ofuq Technology',city:'Riyadh, Saudi Arabia'},
  phone:'+966 55 123 4567',email:'name@example.com',web:'www.example.com'};
-let S={orient:'h',lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',prof:'general',edited:0,ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web};
+let S={showLogo:1,lgop:100,lgsz:100,bgLogo:'none',bgop:12,bgsz:80,orient:'h',lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',prof:'general',edited:0,ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web};
 
 const KEYS={'5b8110207b46944293cc8e131a88a79aed2fc5af535e3e2cff8a60079efd711f':1};
 const OTHER={'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':'cards','7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':'cards','0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':'cards','1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':'cards','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'cv','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'cv'};
@@ -211,10 +221,15 @@ async function check(c){const h=await sha(norm(c));return KEYS[h]?{h}:null}
 /* ---------- card renderer ---------- */
 const ICON={phone:'☎',email:'@',web:'⌂',city:'⚲'};
 function iconSVG(id,size,col){return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg>`}
-function logoHTML(st,side,size,col){const d=side==='en'?st.en:st.ar,pr=PR(st.prof),c=col||'var(--a)';
- if(st.logo)return `<div class="lg" style="width:${size}px;height:${size}px"><img src="${st.logo}" alt=""></div>`;
- if(pr[2])return `<div class="lg" style="width:${size}px;height:${size}px">${iconSVG(pr[2],size*.82,c)}</div>`;
- const ch=(d.company||d.name||'م').trim().charAt(0);return `<div class="lg" style="width:${size}px;height:${size}px"><span class="mono" style="font-size:${size*.62}px;color:${c}">${esc(ch)}</span></div>`}
+function markHTML(st,side,size,col,op){const d=side==='en'?st.en:st.ar,pr=PR(st.prof),c=col||'var(--a)',o=`opacity:${op}`;
+ if(st.logo)return `<div class="lg" style="width:${size}px;height:${size}px;${o}"><img src="${st.logo}" alt=""></div>`;
+ if(pr[2])return `<div class="lg" style="width:${size}px;height:${size}px;${o}">${iconSVG(pr[2],size*.82,c)}</div>`;
+ const ch=(d.company||d.name||'م').trim().charAt(0);return `<div class="lg" style="width:${size}px;height:${size}px;${o}"><span class="mono" style="font-size:${size*.62}px;color:${c}">${esc(ch)}</span></div>`}
+function logoHTML(st,side,size,col){if(st.showLogo===0)return '';const z=Math.round(size*(st.lgsz||100)/100);
+ return `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;overflow:visible">${markHTML(st,side,z,col,(st.lgop??100)/100)}</div>`}
+function bgLogo(st,side,W,H){if(!st.bgLogo||st.bgLogo==='none')return '';const a=PAL[st.pal][3],z=Math.round(Math.min(W,H)*(st.bgsz||80)/100),op=(st.bgop||12)/100,isR=side!=='en';
+ const pos=st.bgLogo==='corner'?`${isR?'left':'right'}:${-z*.18}px;bottom:${-z*.18}px`:`left:${(W-z)/2}px;top:${(H-z)/2}px`;
+ return `<div class="ab" style="${pos};width:${z}px;height:${z}px;display:grid;place-items:center;pointer-events:none">${markHTML(st,side,z,a,op)}</div>`}
 function who(d){return `<div class="nm">${esc(d.name)}</div><div class="ti">${esc(d.title)}</div>${d.company?`<div class="co">${esc(d.company)}</div>`:''}`}
 function contacts(st,d,inline){const it=[['phone',st.phone],['email',st.email],['web',st.web],['city',d.city]].filter(x=>String(x[1]||'').trim());
  return `<div class="ct"${inline?' style="display:contents"':''}>${it.map(([k,v])=>`<div><i>${ICON[k]}</i>${k==='city'?esc(v):`<span>${esc(v)}</span>`}</div>`).join('')}</div>`}
@@ -224,13 +239,13 @@ function vars(st){const [,b,t,a,h]=PAL[st.pal];return `--b:${b};--t:${t};--a:${a
 function logoSide(st,W,H){const [,,,a,,pn]=PAL[st.pal],d2=st.ar;
  return `<div class="bc" dir="rtl" style="${vars(st)};--b:${pn};width:${W}px;height:${H}px;display:grid;place-items:center;text-align:center">
   <svg class="o" viewBox="0 0 ${W} ${H}"><rect x="30" y="30" width="${W-60}" height="${H-60}" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/></svg>
-  <div style="position:relative;display:grid;justify-items:center;gap:18px;padding:0 50px">${logoHTML(st,'ar',220,a)}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
+  <div style="position:relative;display:grid;justify-items:center;gap:18px;padding:0 50px">${markHTML(st,'ar',220,a,1)}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
 function bcH(st,side){
  if(side==='logo')return logoSide(st,1080,600);
  const [,b,t,a,h,pn]=PAL[st.pal],d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
  const isR=dir==='rtl',S0=isR?'right':'left',E0=isR?'left':'right',m=x=>mir(isR,x);
  const info=(top,w)=>`<div class="ab" style="${S0}:70px;top:${top}px;width:${w}px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;
- let bg='',body='';
+ let bg='',body='',ov='';const uid='u'+Math.random().toString(36).slice(2,7);
  switch(L){
  case 'split':bg=`<rect x="${isR?0:700}" y="0" width="380" height="600" fill="${pn}"/><rect x="${isR?380:692}" y="0" width="8" height="600" fill="${a}"/>`;
   body=`<div class="ab" style="${E0}:0;top:0;width:380px;height:600px;display:grid;place-items:center">${logoHTML(st,side,200,a)}</div>`+info(70,560);break;
@@ -276,8 +291,18 @@ function bcH(st,side){
   <div class="ab" style="left:60px;right:60px;top:450px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px">${contacts(st,d,1)}</div>`;break;
  case 'ribbon':bg=`<rect width="1080" height="18" fill="${pn}"/><rect y="18" width="1080" height="6" fill="${a}"/><path d="M${m(150)} 0 V200 L${m(210)} 170 L${m(270)} 200 V0Z" fill="${pn}"/><path d="M${m(150)} 0 V200 L${m(210)} 170 L${m(270)} 200 V0" fill="none" stroke="${a}" stroke-width="4"/>`;
   body=`<div class="ab" style="${E0}:${isR?160:160}px;top:30px;width:100px;height:130px;display:grid;place-items:center">${logoHTML(st,side,90,a)}</div>`+info(80,620);break;
+ case 'gradient':ov=`;--t:#fff;--h:#fff;--a:#fff;--b:${pn}`;
+  bg=`<defs><linearGradient id="${uid}" x1="${isR?1:0}" y1="0" x2="${isR?0:1}" y2="1"><stop offset="0" stop-color="${pn}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="1080" height="600" fill="url(#${uid})"/><circle cx="${m(80)}" cy="520" r="260" fill="#fff" opacity=".07"/><circle cx="${m(160)}" cy="80" r="150" fill="#fff" opacity=".06"/>`;
+  body=`<div class="ab" style="${E0}:80px;top:200px">${logoHTML(st,side,180,'#fff')}</div>`+info(70,620);break;
+ case 'blob':bg=`<circle cx="${m(110)}" cy="540" r="250" fill="${a}" opacity=".22"/><circle cx="${m(40)}" cy="90" r="170" fill="${pn}" opacity=".9"/><circle cx="${m(250)}" cy="610" r="130" fill="${pn}" opacity=".55"/><circle cx="${m(300)}" cy="140" r="40" fill="${a}" opacity=".5"/>`;
+  body=`<div class="ab" style="${E0}:40px;top:30px;width:190px;height:150px;display:grid;place-items:center">${logoHTML(st,side,120,'#fff')}</div>`+info(70,620);break;
+ case 'glass':bg=`<defs><filter id="${uid}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".35"/></filter></defs><rect width="1080" height="600" fill="${pn}"/><circle cx="${m(150)}" cy="120" r="200" fill="${a}" opacity=".35"/><rect x="70" y="60" width="940" height="480" rx="30" fill="${b}" filter="url(#${uid})"/><rect x="${isR?990:70}" y="60" width="20" height="480" fill="${a}"/>`;
+  body=`<div class="ab" style="${S0}:120px;top:100px;width:560px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div><div class="ab" style="${E0}:130px;top:200px">${logoHTML(st,side,180)}</div>`;break;
+ case 'bold':bg=`<rect x="${isR?380:0}" y="0" width="700" height="290" fill="${pn}"/><rect x="${isR?380:0}" y="290" width="700" height="10" fill="${a}"/>`;
+  body=`<div class="ab" style="${S0}:70px;top:55px;width:600px;--h:#fff">${who(d).replace('class="co"','class="co" style="color:#fff"')}</div>
+  <div class="ab" style="${S0}:70px;top:340px;width:620px">${contacts(st,d)}</div><div class="ab" style="${E0}:80px;top:200px">${logoHTML(st,side,190)}</div>`;break;
  }
- return `<div class="bc" dir="${dir}" style="${vars(st)}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${body}</div>`;
+ return `<div class="bc" dir="${dir}" style="${vars(st)}${ov}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${bgLogo(st,side,1080,600)}${body}</div>`;
 }
 /* vertical 600x1080 */
 function bcV(st,side){
@@ -286,7 +311,7 @@ function bcV(st,side){
  const C=(top,extra='')=>`<div class="ab" style="left:40px;right:40px;top:${top}px;text-align:center;${extra}">${who(d)}<div class="ln" style="margin:20px auto"></div></div>`;
  const K=(top,extra='')=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center;${extra}"><div class="ct" style="display:inline-grid">${contacts(st,d).replace(/^<div class="ct">|<\/div>$/g,'')}</div></div>`;
  const LG=(top,size,col)=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center">${logoHTML(st,side,size,col)}</div>`;
- let bg='',body='';
+ let bg='',body='',ov='';const uid='w'+Math.random().toString(36).slice(2,7);
  switch(L){
  case 'vtop':bg=`<rect width="600" height="380" fill="${pn}"/><rect y="380" width="600" height="8" fill="${a}"/>`;body=LG(80,220,a)+C(430)+K(720);break;
  case 'vbottom':bg=`<rect y="740" width="600" height="340" fill="${pn}"/><rect y="732" width="600" height="8" fill="${a}"/>`;body=LG(90,170)+C(310)+K(790,'color:#fff');break;
@@ -300,8 +325,10 @@ function bcV(st,side){
  case 'vgeo':{const id='v'+Math.random().toString(36).slice(2,7);bg=`<defs><pattern id="${id}" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0 L50 25 L25 50 L0 25Z" fill="none" stroke="${a}" stroke-width="2"/></pattern></defs><rect width="600" height="400" fill="${pn}"/><rect width="600" height="400" fill="url(#${id})" opacity=".45"/><rect y="400" width="600" height="6" fill="${a}"/>`;body=LG(90,210,a)+C(450)+K(730);break}
  case 'vminimal':bg=`<rect width="600" height="16" fill="${a}"/><rect y="1064" width="600" height="16" fill="${a}"/>`;body=LG(120,140)+C(320)+K(640);break;
  case 'vcircle':bg=`<circle cx="300" cy="60" r="330" fill="${pn}"/><circle cx="300" cy="60" r="350" fill="none" stroke="${a}" stroke-width="6"/>`;body=LG(90,190,a)+C(440)+K(730);break;
+ case 'vgradient':ov=`;--t:#fff;--h:#fff;--a:#fff;--b:${pn}`;bg=`<defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pn}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="600" height="1080" fill="url(#${uid})"/><circle cx="520" cy="980" r="260" fill="#fff" opacity=".07"/><circle cx="60" cy="120" r="160" fill="#fff" opacity=".06"/>`;body=LG(110,190,'#fff')+C(380)+K(680);break;
+ case 'vblob':bg=`<circle cx="520" cy="60" r="230" fill="${pn}" opacity=".9"/><circle cx="80" cy="1040" r="240" fill="${a}" opacity=".22"/><circle cx="380" cy="1100" r="140" fill="${pn}" opacity=".5"/><circle cx="130" cy="140" r="36" fill="${a}" opacity=".5"/>`;body=LG(130,170)+C(380)+K(680);break;
  }
- return `<div class="bc v" dir="${dir}" style="${vars(st)}"><svg class="o" viewBox="0 0 600 1080">${bg}</svg>${body}</div>`;
+ return `<div class="bc v" dir="${dir}" style="${vars(st)}${ov}"><svg class="o" viewBox="0 0 600 1080">${bg}</svg>${bgLogo(st,side,600,1080)}${body}</div>`;
 }
 
 /* ---------- ui ---------- */
@@ -309,7 +336,8 @@ const BW=()=>S.orient==='v'?600:1080;
 function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.classList.contains('v')?600:1080;i.style.transform=`scale(${box.clientWidth/w})`}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 const WM=()=>ACC?'':'<i class="wm"></i>';
-function preview(){const v=S.orient==='v';
+$('orq').addEventListener('click',e=>{const o=e.target.closest('[data-or]');if(!o||S.orient===o.dataset.or)return;S.orient=o.dataset.or;S.lay=LAYS()[0][0];if(S.tab==='d')gallery();if(S.tab==='s')style();upd()});
+function preview(){const v=S.orient==='v';$('orq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.or===S.orient));
  ['front','back'].forEach(k=>$(k).classList.toggle('v',v));$('pair').classList.toggle('v',v);
  $('front').innerHTML=`<div>${bc(S,'ar')}</div>`+WM();$('back').innerHTML=`<div>${bc(S,S.back)}</div>`+WM();
  fit($('front'));fit($('back'));
@@ -341,7 +369,14 @@ function style(){
  $('p-s').innerHTML=`<h3>الألوان</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[5]} 50%,${p[3]} 50%)"></button>`).join('')}</div>
  <h3>الخط</h3><div class="opts">${FONTS.map(f=>`<button data-font="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.font===f[0]}">${f[1]}</button>`).join('')}</div>
  <h3>الشكل</h3><div class="opts">${LAYS().map(l=>`<button data-lay="${l[0]}" aria-pressed="${S.lay===l[0]}">${l[1]}</button>`).join('')}</div>
- <h3>الوجه الخلفي</h3><div class="opts"><button data-back="en" aria-pressed="${S.back==='en'}">بياناتي بالإنجليزية</button><button data-back="logo" aria-pressed="${S.back==='logo'}">الشعار واسم الشركة</button></div>`}
+ <h3>الوجه الخلفي</h3><div class="opts"><button data-back="en" aria-pressed="${S.back==='en'}">بياناتي بالإنجليزية</button><button data-back="logo" aria-pressed="${S.back==='logo'}">الشعار واسم الشركة</button></div>
+ <h3>الشعار في البطاقة</h3><div class="opts"><button data-show="1" aria-pressed="${S.showLogo!==0}">ظاهر</button><button data-show="0" aria-pressed="${S.showLogo===0}">مخفي</button></div>
+ <label for="r-lgop">وضوح الشعار: ${S.lgop}%</label><input type="range" id="r-lgop" min="15" max="100" value="${S.lgop}">
+ <label for="r-lgsz">حجم الشعار: ${S.lgsz}%</label><input type="range" id="r-lgsz" min="50" max="150" value="${S.lgsz}">
+ <h3>الشعار كخلفية للبطاقة</h3><div class="opts"><button data-bgl="none" aria-pressed="${S.bgLogo==='none'}">بدون</button><button data-bgl="center" aria-pressed="${S.bgLogo==='center'}">في المنتصف</button><button data-bgl="corner" aria-pressed="${S.bgLogo==='corner'}">في الزاوية</button></div>
+ ${S.bgLogo!=='none'?`<label for="r-bgop">وضوح الخلفية: ${S.bgop}%</label><input type="range" id="r-bgop" min="3" max="60" value="${S.bgop}">
+ <label for="r-bgsz">حجم الخلفية: ${S.bgsz}%</label><input type="range" id="r-bgsz" min="30" max="160" value="${S.bgsz}">`:''}
+ <p style="font-size:14px;color:var(--mute)">يظهر شعارك الذي ترفعه من «البيانات»، أو رمز مهنتك إن لم ترفع شعارًا.</p>`}
 function tab(t){S.tab=t;['d','f','s'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===t);$('p-'+k).hidden=k!==t});if(t==='d')gallery();if(t==='f')form();if(t==='s')style();save()}
 ['d','f','s'].forEach(k=>$('t-'+k).addEventListener('click',()=>tab(k)));
 $('p-d').addEventListener('click',e=>{const o=e.target.closest('[data-or]'),pf=e.target.closest('[data-prof]');
@@ -351,7 +386,8 @@ $('p-d').addEventListener('click',e=>{const o=e.target.closest('[data-or]'),pf=e
  $('p-d').querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();
  if(innerWidth<900)$('front').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
 $('p-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.pal!==undefined)S.pal=+d.pal;else if(d.font)S.font=d.font;else if(d.lay)S.lay=d.lay;else if(d.back)S.back=d.back;else return;style();upd()});
+ if(d.pal!==undefined)S.pal=+d.pal;else if(d.font)S.font=d.font;else if(d.lay)S.lay=d.lay;else if(d.back)S.back=d.back;else if(d.show)S.showLogo=+d.show;else if(d.bgl)S.bgLogo=d.bgl;else return;style();upd()});
+$('p-s').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('r-'))return;const k=id.slice(2);S[k]=+e.target.value;const l=e.target.previousElementSibling;if(l)l.textContent=l.textContent.replace(/\d+%/,S[k]+'%');upd()});
 $('p-f').addEventListener('input',e=>{const id=e.target.id;if(!id||id==='lg')return;if(!ACC&&!FREE.includes(id))return;
  const [g,k]=id.split('-'),v=e.target.value;if(g==='a')S.ar[k]=v;else if(g==='e')S.en[k]=v;else if(g==='c')S[k]=v;if(k==='title'||k==='company')S.edited=1;upd()});
 function needBuy(){$('buy').hidden=false;$('buy').scrollIntoView({block:'center',behavior:'smooth'})}
