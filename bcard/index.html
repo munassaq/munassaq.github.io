@@ -112,7 +112,7 @@ h3{margin:18px 0 8px;font-size:16px}
     <div id="p-s" hidden></div>
   </div>
   <div class="stage">
-    <div class="bar"><div class="opts" id="orq"><button data-or="h">▭ أفقية</button><button data-or="v">▯ طولية</button></div><b id="dname"></b><button class="btn s" id="edbtn" type="button">✏️ عدّل على مزاجك</button><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="bar"><div class="opts" id="orq"><button data-or="h">▭ أفقية</button><button data-or="v">▯ طولية</button></div><b id="dname"></b><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل بطاقتك PDF:</b><a id="buylink2" href="https://mnssq.com/?product_id=2145012358">بطاقة عمل بتصميمك — وجهان عربي وإنجليزي<span>15 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div id="msg" role="status"></div>
     <div id="pair"><div><p class="cap">الوجه الأمامي (عربي)</p><div class="paper" id="front"></div></div>
@@ -423,7 +423,8 @@ $('dl').addEventListener('click',async()=>{
 
 function save(){try{localStorage.setItem('munassaq-bc',JSON.stringify(S))}catch(e){}}
 const EK=side=>'b|'+S.orient+'|'+(side==='logo'?'logo':S.lay)+'|'+side;
-MED.init({tool:'bcard',btn:$('edbtn'),canAdd:()=>!!ACC,onBuy:()=>{MED.toggle(false);needBuy()},colors:()=>{const p=PAL[S.pal];return [p[4],p[3],p[2],p[5]]},textSize:40});
+{const f0=form,s0=style;form=function(){f0();$('p-f').insertAdjacentHTML('beforeend',MED.cta('بعد كتابة بياناتك: لمسة أخيرة على مزاجك'))};style=function(){s0();$('p-s').insertAdjacentHTML('beforeend',MED.cta())}}
+MED.init({tool:'bcard',canAdd:()=>!!ACC,onBuy:()=>{MED.toggle(false);needBuy()},colors:()=>{const p=PAL[S.pal];return [p[4],p[3],p[2],p[5]]},textSize:40});
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
 $('havecode').addEventListener('click',openGate);$('code2').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 let RAN=0;

@@ -203,7 +203,7 @@ textarea{min-height:80px;resize:vertical}
     </div>
   </div>
   <div class="stage">
-    <div class="bar"><span class="nm" id="dname"></span><button class="btn s" id="edbtn" type="button">✏️ عدّل على مزاجك</button><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="bar"><span class="nm" id="dname"></span><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل سيرتك PDF، اختر باقتك:</b><a href="https://mnssq.com/?product_id=1218916523">سيرة ذاتية — عربي<span>19 ر.س</span></a><a href="https://mnssq.com/?product_id=523617039">سيرة ذاتية — عربي وإنجليزي<span>29 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div class="paper" id="paper"></div>
     <div id="msg" role="status"></div>
@@ -416,7 +416,8 @@ function start(saved){
 let RAN=0;function run(){$('pvbar').hidden=!!ACCESS;$('buy').hidden=true;$('dl').textContent=ACCESS?'تحميل PDF':'🔒 تحميل PDF';
  lang(S.lang);tab(S.tab||'d');if(!RAN){RAN=1;ro.observe($('paper'))}$('l-en').innerHTML=ACCESS==='ar'?'English <span class="lock">🔒</span>':'English'}
 const EK=()=>'v|'+S.lay+'|'+S.lang;
-MED.init({tool:'cv',btn:$('edbtn'),canAdd:()=>!!ACCESS,onBuy:()=>{MED.toggle(false);$('buy').hidden=false;$('buy').scrollIntoView({block:'center'})},colors:()=>[S.c,S.a],textSize:24});
+{const f0=form;form=function(){f0();$('p-f').insertAdjacentHTML('beforeend',MED.cta('بعد كتابة بياناتك: لمسة أخيرة على مزاجك'))}}
+MED.init({tool:'cv',canAdd:()=>!!ACCESS,onBuy:()=>{MED.toggle(false);$('buy').hidden=false;$('buy').scrollIntoView({block:'center'})},colors:()=>[S.c,S.a],textSize:24});$('p-s').insertAdjacentHTML('beforeend',MED.cta());
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
 $('havecode').addEventListener('click',openGate);$('code2').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 async function boot(){

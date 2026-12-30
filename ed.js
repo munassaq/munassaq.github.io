@@ -36,7 +36,12 @@ const CSS=`
 #med input[type=color]{width:44px;height:38px;border:0;padding:0;background:none}
 #med .shp button{min-width:54px;font-size:20px}
 #med .lock{background:#fff4e0;border:1px solid #f0c27a;border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0}
-body.med-pad{padding-bottom:48vh}`;
+body.med-pad{padding-bottom:48vh}
+.medcta{margin:22px 0 8px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#eef4ff,#fff7ea);border:2px dashed #1a73e8;text-align:center;font-family:Tajawal,sans-serif}
+.medcta b{display:block;font-size:18px;color:#0f2f5c}
+.medcta p{margin:6px 0 12px;font-size:14px;color:#4a5a5e;line-height:1.6}
+.medcta button{font:inherit;font-weight:800;font-size:17px;min-height:50px;padding:10px 26px;border:0;border-radius:12px;background:#1a73e8;color:#fff;cursor:pointer}
+.medcta button[aria-pressed=true]{background:#0b8043}`;
 const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
 
 const COLORS=['#000000','#ffffff','#C9A24A','#B8860B','#0E3B43','#1F4FA3','#6B1E33','#C62828','#E0942A','#2E7D32','#00897B','#8E24AA','#D81B60','#5D4037','#757575'];
@@ -183,14 +188,15 @@ function up(){if(!drag)return;drag=null;save();refresh()}
 addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
 
 const MED={FONTS,
- init(opt){O={...O,...opt};load();panel();if(O.btn)O.btn.addEventListener('click',()=>MED.toggle(!on))},
+ init(opt){O={...O,...opt};load();panel();if(O.btn)O.btn.addEventListener('click',()=>MED.toggle(!on));document.addEventListener('click',e=>{if(e.target.closest('[data-medbtn]'))MED.toggle(!on)})},
+ cta(t){return `<div class="medcta"><b>✨ ${t||'لمسة أخيرة على مزاجك'}</b><p>حرّك أي نص بإصبعك، وكبّره أو صغّره، وغيّر خطه ولونه، وأضف نصوصًا وأشكالًا كما تحب.</p><button type="button" data-medbtn aria-pressed="${on}">${on?'✓ إنهاء التعديل':'✏️ عدّل على مزاجك'}</button></div>`},
  mount(list){roots=list.filter(x=>x[0]);roots.forEach(([r,k])=>{apply(r,k,true);if(!r._mbound){r._mbound=1;r.addEventListener('pointerdown',down)}});
   if(sel&&!roots.some(r=>r[1]===sel.k))sel=null;mark();if(on)ui()},
  remount(){roots.forEach(([r,k])=>apply(r,k,true));mark()},
  apply(root,key){apply(root,key,false);root.querySelectorAll('.med-sel').forEach(e=>e.classList.remove('med-sel'))},
  toggle(v){on=v;panel().hidden=!on;document.body.classList.toggle('med-pad',on);roots.forEach(([r])=>r.classList.toggle('med-on',on));
   if(!on){sel=null;mark()}else{ui();const r=roots[0];if(r&&r[0].scrollIntoView)r[0].closest('.paper,[id]')?.scrollIntoView({block:'start',behavior:'smooth'})}
-  if(O.btn){O.btn.setAttribute('aria-pressed',on);O.btn.textContent=on?'✓ إنهاء التعديل':'✏️ عدّل على مزاجك'}},
+  [O.btn,...document.querySelectorAll('[data-medbtn]')].forEach(b=>{if(!b)return;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ إنهاء التعديل':'✏️ عدّل على مزاجك'})},
  get on(){return on}};
 window.MED=MED;
 })();
