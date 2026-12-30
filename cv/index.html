@@ -257,7 +257,7 @@ const SAMPLE={
   skills:'Recruitment & interviewing\nEmployee development\nMudad & Qiwa\nMicrosoft Excel\nCommunication\nProblem solving',
   courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021',
   langs:'Arabic — Native\nEnglish — Very good'}};
-const KEYS={'133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'};
+const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':'bi','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'};
 let ACCESS=null;
 const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s_]+/g,'').replace(/[–—]/g,'-');
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}

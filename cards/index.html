@@ -145,7 +145,7 @@ const O={
  dots:(h,c,a)=>{let s='';for(let x=40;x<1080;x+=56)for(let y=40;y<h;y+=56){const d=Math.min(y,h-y);if(d<220)s+=`<circle cx="${x}" cy="${y}" r="${(7-d/40).toFixed(1)}" fill="${a}" opacity=".6"/>`}return s},
  minimal:(h,c,a)=>`<rect x="80" y="80" width="920" height="${h-160}" fill="none" stroke="${a}" stroke-width="2"/><circle cx="540" cy="80" r="10" fill="${a}"/><circle cx="540" cy="${h-80}" r="10" fill="${a}"/>`};
 
-const KEYS={'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':1,'7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':5,'0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':10,'1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':25};
+const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':9999,'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':1,'7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':5,'0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':10,'1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':25};
 let ACC=null;
 const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s_]+/g,'').replace(/[–—]/g,'-');
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
