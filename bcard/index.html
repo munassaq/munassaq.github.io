@@ -54,6 +54,8 @@ input[readonly]{opacity:.6;cursor:not-allowed}
 h3{margin:18px 0 8px;font-size:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{background:var(--acc);color:#10262b;border:0;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;min-height:48px}
+.btn.s{background:#fff;color:#1f2a2c;border:1px solid #c9d3d4}
+.btn.s[aria-pressed=true]{background:#1a73e8;color:#fff;border-color:#1a73e8}
 .stage{position:sticky;top:12px;align-self:start;display:grid;gap:10px}
 .stage .paper{border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.22)}
 .cap{font-size:14px;color:var(--mute);margin:0;text-align:center}
@@ -110,13 +112,14 @@ h3{margin:18px 0 8px;font-size:16px}
     <div id="p-s" hidden></div>
   </div>
   <div class="stage">
-    <div class="bar"><div class="opts" id="orq"><button data-or="h">▭ أفقية</button><button data-or="v">▯ طولية</button></div><b id="dname"></b><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="bar"><div class="opts" id="orq"><button data-or="h">▭ أفقية</button><button data-or="v">▯ طولية</button></div><b id="dname"></b><button class="btn s" id="edbtn" type="button">✏️ عدّل على مزاجك</button><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل بطاقتك PDF:</b><a id="buylink2" href="https://mnssq.com/?product_id=2145012358">بطاقة عمل بتصميمك — وجهان عربي وإنجليزي<span>15 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div id="msg" role="status"></div>
     <div id="pair"><div><p class="cap">الوجه الأمامي (عربي)</p><div class="paper" id="front"></div></div>
     <div><p class="cap" id="backcap">الوجه الخلفي</p><div class="paper" id="back"></div></div></div>
   </div>
 </main>
+<script src="../ed.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -146,7 +149,7 @@ const PAL=[
  ['خمري ذهبي','#2A0E14','#F2E3D0','#D9B26F','#F7E9C9','#1C080D'],
  ['برتقالي','#FFFFFF','#33261C','#F07B1C','#3A2A1E','#3A2A1E'],
  ['قهوة','#F3EBE1','#3D2B1F','#B07A47','#3D2B1F','#5B3E2B']];
-const FONTS=[['Tajawal','تجوال'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['IBM Plex Sans Arabic','بلكس']];
+const FONTS=MED.FONTS;
 const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة'],['gradient','تدرّج عصري'],['blob','دوائر ناعمة'],['glass','بطاقة عائمة'],['bold','عنوان عريض']];
 const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة'],['vgradient','تدرّج عصري'],['vblob','دوائر ناعمة']];
 const LAYS=()=>S.orient==='v'?LAYV:LAYH;
@@ -340,7 +343,7 @@ $('orq').addEventListener('click',e=>{const o=e.target.closest('[data-or]');if(!
 function preview(){const v=S.orient==='v';$('orq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.or===S.orient));
  ['front','back'].forEach(k=>$(k).classList.toggle('v',v));$('pair').classList.toggle('v',v);
  $('front').innerHTML=`<div>${bc(S,'ar')}</div>`+WM();$('back').innerHTML=`<div>${bc(S,S.back)}</div>`+WM();
- fit($('front'));fit($('back'));
+ fit($('front'));fit($('back'));MED.mount([[$('front').firstElementChild.firstElementChild,EK('ar')],[$('back').firstElementChild.firstElementChild,EK(S.back)]]);
  $('backcap').textContent=S.back==='en'?'الوجه الخلفي (إنجليزي)':'الوجه الخلفي (الشعار)';
  const l=allLay().find(l=>l[0]===S.lay);$('dname').textContent=(l?l[1]:'')+' • '+PAL[S.pal][0];
 }
@@ -407,7 +410,7 @@ $('dl').addEventListener('click',async()=>{
  try{await document.fonts.ready;
   const v=S.orient==='v',fmt=v?[50,90]:[90,50],ori=v?'portrait':'landscape',PW=v?50:90,PH=v?90:50;
   const doc=new jspdf.jsPDF({unit:'mm',format:fmt,orientation:ori});
-  for(const [i,side] of [['0','ar'],['1',S.back]]){host.innerHTML=bc(S,side);
+  for(const [i,side] of [['0','ar'],['1',S.back]]){host.innerHTML=bc(S,side);MED.apply(host.firstElementChild,EK(side));
    const cv=await html2canvas(host.firstElementChild,{scale:2.5,backgroundColor:null});
    if(i==='1')doc.addPage(fmt,ori);doc.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,PW,PH)}
   const blob=doc.output('blob'),name='بطاقة-عمل-'+(S.ar.name||'منسق').replace(/[^\p{L}\p{N}]+/gu,'-')+'.pdf';
@@ -419,6 +422,8 @@ $('dl').addEventListener('click',async()=>{
 });
 
 function save(){try{localStorage.setItem('munassaq-bc',JSON.stringify(S))}catch(e){}}
+const EK=side=>'b|'+S.orient+'|'+(side==='logo'?'logo':S.lay)+'|'+side;
+MED.init({tool:'bcard',btn:$('edbtn'),canAdd:()=>!!ACC,onBuy:()=>{MED.toggle(false);needBuy()},colors:()=>{const p=PAL[S.pal];return [p[4],p[3],p[2],p[5]]},textSize:40});
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
 $('havecode').addEventListener('click',openGate);$('code2').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 let RAN=0;

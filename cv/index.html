@@ -64,6 +64,7 @@ textarea{min-height:80px;resize:vertical}
 .bar .nm{flex:1;font-weight:700}
 .btn{background:var(--acc);color:#10262b;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;min-height:48px}
 .btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.s[aria-pressed=true]{background:#1a73e8;color:#fff;border-color:#1a73e8}
 .paper{width:100%;aspect-ratio:794/1123;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#fff}
 .paper>div{position:absolute;top:0;right:0;transform-origin:top right}
 .paper>div[dir=ltr]{right:auto;left:0;transform-origin:top left}
@@ -202,13 +203,14 @@ textarea{min-height:80px;resize:vertical}
     </div>
   </div>
   <div class="stage">
-    <div class="bar"><span class="nm" id="dname"></span><button class="btn" id="dl">تحميل PDF</button></div>
+    <div class="bar"><span class="nm" id="dname"></span><button class="btn s" id="edbtn" type="button">✏️ عدّل على مزاجك</button><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل سيرتك PDF، اختر باقتك:</b><a href="https://mnssq.com/?product_id=1218916523">سيرة ذاتية — عربي<span>19 ر.س</span></a><a href="https://mnssq.com/?product_id=523617039">سيرة ذاتية — عربي وإنجليزي<span>29 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div class="paper" id="paper"></div>
     <div id="msg" role="status"></div>
     <p class="note" id="sample">البيانات الظاهرة تجريبية، استبدلها ببياناتك من تبويب «البيانات».</p>
   </div>
 </main>
+<script src="../ed.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -219,7 +221,7 @@ const LAY=[['side','جانبي','Sidebar'],['band','شريط علوي','Banner']
 const PAL=[['#0E3B43','#E0942A','بترولي','Petrol'],['#6B1E33','#C98B5B','عنابي','Burgundy'],['#1F4FA3','#F25C54','أزرق ملكي','Royal blue'],['#2E2E33','#3BA99C','فحمي','Charcoal'],['#0F4D3A','#D4AF37','زمردي','Emerald'],['#3E2C6B','#E8A0B4','بنفسجي','Violet'],['#7A4E2D','#E3B26B','بني دافئ','Warm brown'],['#14213D','#8FB8FF','كحلي','Navy']];
 const CS=['#0E3B43','#6B1E33','#1F4FA3','#2E2E33','#7A4E2D','#3E2C6B','#0F6E7A','#9B2335','#0F4D3A','#14213D','#4A5D23','#5C1A2B'];
 const AS=['#E0942A','#C98B5B','#F25C54','#3BA99C','#D4AF37','#7FD1C3','#E86A92','#8FA31E','#8FB8FF','#E3B26B','#B06BD9','#1F8A70'];
-const FONTS=['Tajawal','Cairo','Almarai','IBM Plex Sans Arabic','Readex Pro','Changa','El Messiri','Noto Kufi Arabic'];
+const FONTS=MED.FONTS.map(f=>f[0]);
 const ORN=[['none','بدون','None'],['frame','إطار مزدوج','Double frame'],['star','نجوم إسلامية','Islamic stars'],['najdi','نقش نجدي','Najdi pattern'],['corner','زخرفة الزاوية','Corner rosette'],['dots','نقاط','Dots'],['waves','أمواج','Waves'],['line','خط ذهبي','Gold line']];
 const star=(x,y,r,f,o)=>{let p='';for(let i=0;i<16;i++){const g=Math.PI*i/8,rr=i%2?r*.55:r;p+=`${(x+rr*Math.sin(g)).toFixed(1)},${(y-rr*Math.cos(g)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}" opacity="${o}"/>`};
 function orn(k,c,a,rtl){
@@ -304,7 +306,7 @@ function gallery(){
  g.querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)});
 }
 function preview(){
- const pp=$('paper');pp.innerHTML=`<div ${S.lang==='en'?'dir="ltr"':''}>${cv(S)}</div>`+(ACCESS?'':'<i class="wm"></i>');fit(pp);
+ const pp=$('paper');pp.innerHTML=`<div ${S.lang==='en'?'dir="ltr"':''}>${cv(S)}</div>`+(ACCESS?'':'<i class="wm"></i>');fit(pp);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
  const l=LAY.find(x=>x[0]===S.lay),pi=PAL.findIndex(p=>p[0]===S.c&&p[1]===S.a);
  $('dname').textContent=(S.lang==='ar'?'التصميم: '+l[1]:'Design: '+l[2])+(pi>=0?' • '+PAL[pi][S.lang==='ar'?2:3]:'');
  $('sample').hidden=!!S.edited;
@@ -350,7 +352,7 @@ function style(){
  $('sw-c').innerHTML=CS.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="${c}" aria-pressed="${S.c===c}"></button>`).join('');
  $('sw-a').innerHTML=AS.map(c=>`<button style="background:${c}" data-a="${c}" aria-label="${c}" aria-pressed="${S.a===c}"></button>`).join('');
  $('c-c').value=S.c;$('c-a').value=S.a;
- $('fonts').innerHTML=FONTS.map(f=>`<button data-f="${f}" style="font-family:'${f}'" aria-pressed="${S.font===f}">${f==='IBM Plex Sans Arabic'?'IBM Plex':f} أبجد</button>`).join('');
+ $('fonts').innerHTML=MED.FONTS.map(([f,n])=>`<button data-f="${f}" style="font-family:'${f}'" aria-pressed="${S.font===f}">${n}</button>`).join('');
  const en=S.lang==='en';
  $('orns').innerHTML=ORN.map(o=>`<button data-o="${o[0]}" aria-pressed="${(S.orn||'none')===o[0]}">${en?o[2]:o[1]}</button>`).join('');
  $('shapes').innerHTML=SHAPES.map(s=>`<button data-s="${s[0]}" aria-pressed="${S.shape===s[0]}">${en?s[2]:s[1]}</button>`).join('');
@@ -390,7 +392,7 @@ $('dl').addEventListener('click',async()=>{
  const msg=$('msg'),btn=$('dl');
  if(!window.html2canvas||!window.jspdf){msg.textContent='جارٍ تحميل أداة PDF، حاول بعد لحظات.';return}
  btn.disabled=true;msg.textContent='جارٍ تجهيز الملف…';
- const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';host.innerHTML=cv(S);document.body.appendChild(host);
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';host.innerHTML=cv(S);document.body.appendChild(host);MED.apply(host.firstElementChild,EK());
  try{
   await document.fonts.ready;
   const canvas=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#fff',useCORS:true});
@@ -413,6 +415,8 @@ function start(saved){
 }
 let RAN=0;function run(){$('pvbar').hidden=!!ACCESS;$('buy').hidden=true;$('dl').textContent=ACCESS?'تحميل PDF':'🔒 تحميل PDF';
  lang(S.lang);tab(S.tab||'d');if(!RAN){RAN=1;ro.observe($('paper'))}$('l-en').innerHTML=ACCESS==='ar'?'English <span class="lock">🔒</span>':'English'}
+const EK=()=>'v|'+S.lay+'|'+S.lang;
+MED.init({tool:'cv',btn:$('edbtn'),canAdd:()=>!!ACCESS,onBuy:()=>{MED.toggle(false);$('buy').hidden=false;$('buy').scrollIntoView({block:'center'})},colors:()=>[S.c,S.a],textSize:24});
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
 $('havecode').addEventListener('click',openGate);$('code2').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 async function boot(){

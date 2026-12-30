@@ -48,6 +48,7 @@ h3{margin:18px 0 8px;font-size:16px}
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
 .btn{background:var(--acc);color:#10262b;border:0;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;min-height:48px}
 .btn.s{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.s[aria-pressed=true]{background:#1a73e8;color:#fff;border-color:#1a73e8}
 .stage{position:sticky;top:12px;align-self:start}
 .paper{width:100%;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .cap{font-size:14px;color:var(--mute);margin:10px 0 0;text-align:center}
@@ -96,8 +97,9 @@ input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
 </nav>
 <main>
   <div class="panel" id="panel"></div>
-  <div class="stage"><div class="paper" id="paper"></div><p class="cap" id="cap"></p></div>
+  <div class="stage"><div class="paper" id="paper"></div><p class="cap" id="cap"></p><button class="btn s" id="edbtn" type="button" style="display:block;margin:10px auto 0">✏️ عدّل على مزاجك</button></div>
 </main>
+<script src="../ed.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -117,8 +119,8 @@ const OCC=[
  ['custom','تهنئة أخرى','اكتب عنوانك','اكتب تهنئتك هنا كما تحب',['frame','corners','mandala','floral','geo','star','dots','minimal']]];
 const ORN=[['mandala','وردة زخرفية'],['corners','زوايا ذهبية'],['hearts','قلوب'],['balloons','بالونات'],['geo','شبكة هندسية'],['dots','نقاط ناعمة'],['star','نجمة إسلامية'],['arch','قوس'],['najdi','نقش نجدي'],['lantern','فوانيس وهلال'],['floral','ورد'],['frame','إطار فاخر'],['confetti','احتفال'],['grad','قبعة تخرج'],['waves','أمواج ناعمة'],['minimal','بسيط']];
 const PAL=[['عاجي وذهبي','#FBF6EC','#7A5C2E','#C9A24A','#3A2C14'],['بترولي','#0E3B43','#F7F3EA','#F2A93B','#FFFFFF'],['زمردي','#0F4D3A','#F4E7C5','#D4AF37','#FFFFFF'],['وردي','#FCE8EC','#B03A5B','#E8A0B4','#5A1A2C'],['ليلي فضي','#14213D','#FFFFFF','#9FB7E8','#E8EEF9'],['أبيض','#FFFFFF','#1F2A2C','#E0942A','#2B3335'],['ملكي','#3B1F4F','#F3E9FF','#D9B26F','#FFFFFF'],['مشمشي','#FFE9D6','#9C4A1A','#F08A4B','#4A2410'],['سماوي','#E4F3F8','#0F5A73','#F2A93B','#123E4D'],['عنابي','#5C1A2B','#FBEFE6','#E3B26B','#FFFFFF'],['ذهبي على أسود','#141414','#F3E3B5','#D4AF37','#F5F0E6'],['رملي','#F1E4CF','#6B4A2B','#B8863B','#4A3420'],['زيتوني','#3F4A2A','#F4EFDC','#C9B458','#FFFFFF'],['لافندر','#EEE7F7','#5A3E85','#C49BE0','#3A2857']];
-const FH=[['Aref Ruqaa','رقعة'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['Lalezar','عريض'],['Marhey','يدوي'],['El Messiri','المسيري'],['Rakkas','ركّاس'],['Lemonada','ليموناضة'],['Kufam','كوفام'],['Changa','شانجا'],['Cairo','القاهرة'],['Tajawal','تجوال']];
-const FB=[['Tajawal','تجوال'],['Amiri','نسخ'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Marhey','يدوي'],['Mada','مدى'],['Changa','شانجا']];
+const FH=MED.FONTS,FH0=[['Aref Ruqaa','رقعة'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['Lalezar','عريض'],['Marhey','يدوي'],['El Messiri','المسيري'],['Rakkas','ركّاس'],['Lemonada','ليموناضة'],['Kufam','كوفام'],['Changa','شانجا'],['Cairo','القاهرة'],['Tajawal','تجوال']];
+const FB=MED.FONTS,FB0=[['Tajawal','تجوال'],['Amiri','نسخ'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Marhey','يدوي'],['Mada','مدى'],['Changa','شانجا']];
 const SIZE=[['p','طولي (منشور)',1350],['s','مربع',1080],['st','قصة سناب وإنستقرام',1920]];
 
 /* ornaments: return svg inner (w=1080,h) */
@@ -160,7 +162,7 @@ function card(st){
 }
 function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.clientWidth,h=+i.dataset.h;i.style.transform=`scale(${w/1080})`;box.style.height=(h*w/1080)+'px'}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
-function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);
+function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
  $('cap').textContent=`${ORN.find(o=>o[0]===S.orn)[1]} • ${PAL[S.pal][0]}`}
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
 
@@ -220,7 +222,7 @@ async function pdf(){
  if(isNew&&u.length>=ACC.n){msg.textContent='استخدمت كل بطاقات باقتك. لتصميم بطاقات أكثر اشترِ باقة جديدة من متجر منسّق.';return}
  if(!window.html2canvas||!window.jspdf){msg.textContent='أداة الحفظ ما زالت تتحمّل، حاول بعد لحظات.';return}
  btn.disabled=true;msg.textContent='جارٍ تجهيز البطاقة…';
- const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0';host.innerHTML=card(S);document.body.appendChild(host);
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0';host.innerHTML=card(S);document.body.appendChild(host);MED.apply(host.firstElementChild,EK());
  try{await document.fonts.ready;const h=H();
   const cv=await html2canvas(host.firstElementChild,{scale:1.5,backgroundColor:null});
   const doc=new jspdf.jsPDF({unit:'px',format:[1080,h],orientation:h>=1080?'portrait':'landscape',hotfixes:['px_scaling']});
@@ -240,6 +242,8 @@ function start(saved){
  boot();
 }
 let RAN=0;function run(){$('pv').hidden=!!ACC;if(RAN){view();preview();return}RAN=1;view();preview();ro.observe($('paper'))}
+const EK=()=>'c|'+S.orn+'|'+S.size;
+MED.init({tool:'cards',btn:$('edbtn'),canAdd:()=>!!ACC,onBuy:()=>{MED.toggle(false);go(4)},colors:()=>{const p=PAL[S.pal];return [p[4],p[3],p[2],p[1]]},textSize:56});
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
 $('havecode').addEventListener('click',openGate);$('gclose').addEventListener('click',()=>{$('gate').hidden=true});
 async function boot(){
