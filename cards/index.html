@@ -88,9 +88,9 @@ input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
 </style>
 </head>
 <body>
-<div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم بطاقات التهنئة</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode">رمز الدخول</label><input type="text" id="gcode" autocomplete="off" autocapitalize="characters" placeholder="C5-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://salla.sa/munassaq1">متجر منسّق</a></p><button type="button" class="x" id="gclose">رجوع إلى المعاينة</button></form></div>
+<div id="gate" hidden><form class="box" id="gf"><b class="lg">منسّق <i>•</i> MUNASSAQ</b><h1>مصمم بطاقات التهنئة</h1><p>اكتب رمز الدخول الذي وصلك بعد الشراء من متجر منسّق.</p><label for="gcode">رمز الدخول</label><input type="text" id="gcode" autocomplete="off" autocapitalize="characters" placeholder="C5-XXXX-XXXX"><div class="err" id="gerr" role="alert"></div><button class="btn" style="width:100%">ادخل وابدأ التصميم</button><p style="margin-top:16px;font-size:14px">ليس لديك رمز؟ اشترِ من <a href="https://mnssq.com">متجر منسّق</a></p><button type="button" class="x" id="gclose">رجوع إلى المعاينة</button></form></div>
 <header><b>منسّق <i>•</i> MUNASSAQ</b><p>صمّم بطاقة تهنئتك بنفسك، ثم احفظها PDF.</p></header>
-<div id="pv" hidden>👀 أنت في وضع المعاينة: تصفّح كل التصاميم مجانًا، والكتابة والحفظ بعد الشراء.<a href="https://salla.sa/munassaq1/?product_id=142370595">اشترِ الآن</a><button type="button" id="havecode">عندي رمز دخول</button></div>
+<div id="pv" hidden>👀 أنت في وضع المعاينة: تصفّح كل التصاميم مجانًا، والكتابة والحفظ بعد الشراء.<a href="https://mnssq.com/?product_id=142370595">اشترِ الآن</a><button type="button" id="havecode">عندي رمز دخول</button></div>
 <nav class="steps" id="steps" aria-label="خطوات التصميم">
   <button data-s="0">المناسبة</button><button data-s="1">التصميم</button><button data-s="2">نص التهنئة</button><button data-s="3">الخط واللون</button><button data-s="4">الحفظ PDF</button>
 </nav>
@@ -165,7 +165,7 @@ function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
 
 const PK=[['بطاقة واحدة',7,'1040260772'],['5 بطاقات ⭐ الأكثر طلبًا',19,'142370595'],['10 بطاقات',34,'1473791747'],['25 بطاقة',55,'1937999117']];
-const pkHTML=()=>`<div class="pk">${PK.map(k=>`<a href="https://salla.sa/munassaq1/?product_id=${k[2]}" class="${k[1]===19?'hot':''}">${k[0]}<span>${k[1]} ر.س</span></a>`).join('')}</div>`;
+const pkHTML=()=>`<div class="pk">${PK.map(k=>`<a href="https://mnssq.com/?product_id=${k[2]}" class="${k[1]===19?'hot':''}">${k[0]}<span>${k[1]} ر.س</span></a>`).join('')}</div>`;
 const lockHTML=t=>`<div class="lock"><b>🔒 ${t}</b>اشترِ باقتك، فيصلك رابط ورمز يفتحان التعديل والحفظ، وتجد تصميمك الذي اخترته كما هو.</div>`;
 const TMAX=3;const trials=()=>{try{return +localStorage.getItem('munassaq-card-trials')||0}catch(e){return 0}};
 const RO=()=>ACC||trials()<TMAX?'':' readonly';
