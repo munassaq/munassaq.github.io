@@ -443,8 +443,8 @@ function orn(k,c,a,rtl){
 const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const mix=(h,p)=>{const c=hex(h);return '#'+c.map(v=>Math.round(v*p+255*(1-p)).toString(16).padStart(2,'0')).join('')};
 const SHAPES=[['circle','دائرية','Circle'],['round','مربعة','Square'],['none','بدون صورة','No photo']];
-const SEC={ar:{summary:'نبذة مختصرة',exp:'الخبرات العملية',edu:'التعليم',skills:'المهارات',courses:'الدورات والشهادات',langs:'اللغات',contact:'التواصل'},en:{summary:'Profile',exp:'Experience',edu:'Education',skills:'Skills',courses:'Courses & certificates',langs:'Languages',contact:'Contact'}};
-const SECKEYS=['summary','exp','edu','skills','courses','langs'];
+const SEC={ar:{summary:'نبذة مختصرة',exp:'الخبرات العملية',edu:'التعليم',skills:'المهارات',certs:'الشهادات المهنية',courses:'الدورات التدريبية',langs:'اللغات',contact:'التواصل'},en:{summary:'Profile',exp:'Experience',edu:'Education',skills:'Skills',certs:'Professional certifications',courses:'Training courses',langs:'Languages',contact:'Contact'}};
+const SECKEYS=['summary','exp','edu','skills','certs','courses','langs'];
 const SAMPLE={
  ar:{name:'نورة عبدالله',title:'أخصائية موارد بشرية أولى',phone:'0555 123 456',email:'noura@example.com',city:'الرياض',link:'linkedin.com/in/noura',
   summary:'أخصائية موارد بشرية بخبرة 6 سنوات في التوظيف وتطوير الموظفين وإدارة الأداء، في قطاعي التقنية والتجزئة. أجيد بناء برامج التهيئة وقياس رضا الموظفين، وأبحث عن فرصة أساهم فيها في بناء بيئة عمل محفّزة وتحقيق أهداف المنشأة.',
@@ -453,7 +453,8 @@ const SAMPLE={
        {role:'متدربة موارد بشرية',org:'شركة النخبة المالية، الرياض',date:'2019 (6 أشهر)',pts:'شاركت في تحديث الأوصاف الوظيفية لـ 40 وظيفة\nساعدت في تنظيم برامج تدريب الموظفين الجدد'}],
   edu:[{deg:'بكالوريوس إدارة الأعمال — مرتبة الشرف الثانية',school:'جامعة الملك سعود',date:'2015 – 2019'},{deg:'دبلوم الموارد البشرية',school:'معهد الإدارة العامة',date:'2020'}],
   skills:'التوظيف والمقابلات\nتطوير الموظفين\nإدارة الأداء\nنظام مدد وقوى\nنظام العمل السعودي\nMicrosoft Excel\nالتواصل الفعّال\nحل المشكلات\nالعمل ضمن فريق',
-  courses:'شهادة SHRM-CP — 2023\nإدارة الأداء — صندوق تنمية الموارد البشرية، 2021\nالتحليل الإحصائي لبيانات الموظفين — دورات، 2022',
+  certs:'شهادة SHRM-CP — جمعية إدارة الموارد البشرية، 2023\nشهادة CIPD المستوى الثالث — 2021',
+  courses:'إدارة الأداء — صندوق تنمية الموارد البشرية، 2021\nالتحليل الإحصائي لبيانات الموظفين — دروب، 2022',
   langs:'العربية — اللغة الأم\nالإنجليزية — جيد جدًا\nالفرنسية — مبتدئ'},
  en:{name:'Noura Abdullah',title:'Senior HR Specialist',phone:'+966 555 123 456',email:'noura@example.com',city:'Riyadh',link:'linkedin.com/in/noura',
   summary:'HR specialist with 6 years of experience in recruitment, employee development and performance management across the technology and retail sectors. Skilled at building onboarding programs and measuring employee satisfaction, looking to help build a motivating workplace and reach company goals.',
@@ -462,7 +463,8 @@ const SAMPLE={
        {role:'HR Intern',org:'Al Nukhba Finance, Riyadh',date:'2019 (6 months)',pts:'Helped update job descriptions for 40 roles\nSupported onboarding training for new hires'}],
   edu:[{deg:'BSc Business Administration — Second-class honors',school:'King Saud University',date:'2015 – 2019'},{deg:'Diploma in Human Resources',school:'Institute of Public Administration',date:'2020'}],
   skills:'Recruitment & interviewing\nEmployee development\nPerformance management\nMudad & Qiwa\nSaudi Labor Law\nMicrosoft Excel\nCommunication\nProblem solving\nTeamwork',
-  courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021\nHR data analytics — Doroob, 2022',
+  certs:'SHRM-CP — Society for Human Resource Management, 2023\nCIPD Level 3 — 2021',
+  courses:'Performance management — HRDF, 2021\nHR data analytics — Doroob, 2022',
   langs:'Arabic — Native\nEnglish — Very good\nFrench — Beginner'}};
 const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':'bi','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'};
 let ACCESS=null;
@@ -470,14 +472,14 @@ const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function check(code){const k=KEYS[await sha(norm(code))];return k||null}
 const clone=o=>JSON.parse(JSON.stringify(o));
-let S={lang:'ar',lay:'side',orn:'none',c:PAL[0][0],a:PAL[0][1],font:'Tajawal',shape:'circle',photo:'',show:{summary:1,exp:1,edu:1,skills:1,courses:1,langs:1},data:clone(SAMPLE),edited:0,tab:'d'};
+let S={lang:'ar',lay:'side',orn:'none',c:PAL[0][0],a:PAL[0][1],font:'Tajawal',shape:'circle',photo:'',show:{summary:1,exp:1,edu:1,skills:1,certs:1,courses:1,langs:1},data:clone(SAMPLE),edited:0,tab:'d'};
 
 const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
 function parts(st){
  const d=st.data[st.lang],L=SEC[st.lang],sh=st.show;
  const ph=`<div class="ph ${st.shape}" style="${st.photo?`background-image:url(${st.photo})`:''}"></div>`;
  const ct=[d.phone,d.email,d.city,d.link].filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
- const sec=(k,body)=>sh[k]&&body?`<section><h2>${L[k]}</h2>${body}</section>`:'';
+ const sec=(k,body)=>sh[k]!==0&&body?`<section><h2>${L[k]}</h2>${body}</section>`:'';
  const jobs=d.exp.map(j=>`<div class="jb"><div class="jr">${esc(j.role)} <span class="jo">— ${esc(j.org)}</span></div><div class="jd">${esc(j.date)}</div>${lines(j.pts).length?`<ul>${lines(j.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>`).join('');
  const edu=d.edu.map(e=>`<div class="jb"><div class="jr">${esc(e.deg)}</div><div class="jo">${esc(e.school)}</div><div class="jd">${esc(e.date)}</div></div>`).join('');
  const chips=lines(d.skills).map(s=>`<span>${esc(s)}</span>`).join('');
@@ -487,7 +489,7 @@ function parts(st){
   summary:sec('summary',d.summary?`<p>${esc(d.summary)}</p>`:''),
   exp:sec('exp',jobs),eduS:sec('edu',edu),
   skills:sec('skills',chips?`<div class="chips">${chips}</div>`:''),
-  courses:sec('courses',list(d.courses)),langs:sec('langs',list(d.langs))};
+  courses:sec('certs',list(d.certs))+sec('courses',list(d.courses)),langs:sec('langs',list(d.langs))};
 }
 function cv(st){
  const p=parts(st),dir=st.lang==='ar'?'rtl':'ltr';
@@ -563,8 +565,8 @@ let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();sa
 
 function form(){
  const d=S.data[S.lang],en=S.lang==='en';
- const T=en?{p:'Personal details',n:'Full name',t:'Job title',ph:'Phone',em:'Email',ci:'City',li:'LinkedIn or website',su:'Profile',ex:'Experience',ro:'Job title',or:'Company and city',da:'Dates',pt:'Achievements (one per line)',ad:'+ Add experience',ed:'Education',dg:'Degree',sc:'University',ae:'+ Add education',sk:'Skills (one per line)',co:'Courses & certificates (one per line)',la:'Languages (one per line)',rm:'Remove'}
-  :{p:'البيانات الشخصية',n:'الاسم الكامل',t:'المسمى الوظيفي',ph:'الجوال',em:'البريد الإلكتروني',ci:'المدينة',li:'لينكدإن أو موقعك',su:'نبذة مختصرة',ex:'الخبرات العملية',ro:'المسمى الوظيفي',or:'الجهة والمدينة',da:'الفترة',pt:'الإنجازات والمهام (سطر لكل نقطة)',ad:'+ أضف خبرة',ed:'التعليم',dg:'الشهادة',sc:'الجامعة',ae:'+ أضف مؤهلًا',sk:'المهارات (سطر لكل مهارة)',co:'الدورات والشهادات (سطر لكل دورة)',la:'اللغات (سطر لكل لغة)',rm:'حذف'};
+ const T=en?{p:'Personal details',n:'Full name',t:'Job title',ph:'Phone',em:'Email',ci:'City',li:'LinkedIn or website',su:'Profile',ex:'Experience',ro:'Job title',or:'Company and city',da:'Dates',pt:'Achievements (one per line)',ad:'+ Add experience',ed:'Education',dg:'Degree',sc:'University',ae:'+ Add education',sk:'Skills (one per line)',cf:'Professional certifications (one per line)',co:'Training courses (one per line)',la:'Languages (one per line)',rm:'Remove'}
+  :{p:'البيانات الشخصية',n:'الاسم الكامل',t:'المسمى الوظيفي',ph:'الجوال',em:'البريد الإلكتروني',ci:'المدينة',li:'لينكدإن أو موقعك',su:'نبذة مختصرة',ex:'الخبرات العملية',ro:'المسمى الوظيفي',or:'الجهة والمدينة',da:'الفترة',pt:'الإنجازات والمهام (سطر لكل نقطة)',ad:'+ أضف خبرة',ed:'التعليم',dg:'الشهادة',sc:'الجامعة',ae:'+ أضف مؤهلًا',sk:'المهارات (سطر لكل مهارة)',cf:'الشهادات المهنية (سطر لكل شهادة)',co:'الدورات التدريبية (سطر لكل دورة)',la:'اللغات (سطر لكل لغة)',rm:'حذف'};
  const R=ACCESS?'':' readonly',FREE=['f-name','f-title'];
  const f=(id,lab,val,type='text')=>`<label for="${id}">${lab}${!ACCESS&&FREE.includes(id)?' ✍️ جرّبه':''}</label><input type="${type}" id="${id}" value="${esc(val)}"${FREE.includes(id)?'':R}>`;
  const ta=(id,lab,val)=>`<label for="${id}">${lab}</label><textarea id="${id}"${R}>${esc(val)}</textarea>`;
@@ -572,7 +574,7 @@ function form(){
  <h3>${T.su}</h3>${ta('f-summary',T.su,d.summary)}
  <h3>${T.ex}</h3>${d.exp.map((j,i)=>`<div class="item"><button class="x" data-rm="exp" data-i="${i}">${T.rm}</button>${f(`e${i}-role`,T.ro,j.role)}${f(`e${i}-org`,T.or,j.org)}${f(`e${i}-date`,T.da,j.date)}${ta(`e${i}-pts`,T.pt,j.pts)}</div>`).join('')}<button class="add" data-add="exp">${T.ad}</button>
  <h3>${T.ed}</h3>${d.edu.map((e,i)=>`<div class="item"><button class="x" data-rm="edu" data-i="${i}">${T.rm}</button>${f(`u${i}-deg`,T.dg,e.deg)}${f(`u${i}-school`,T.sc,e.school)}${f(`u${i}-date`,T.da,e.date)}</div>`).join('')}<button class="add" data-add="edu">${T.ae}</button>
- <h3>${en?'More':'أقسام أخرى'}</h3>${ta('f-skills',T.sk,d.skills)}${ta('f-courses',T.co,d.courses)}${ta('f-langs',T.la,d.langs)}`;
+ <h3>${en?'More':'أقسام أخرى'}</h3>${ta('f-skills',T.sk,d.skills)}${ta('f-certs',T.cf,d.certs||'')}${ta('f-courses',T.co,d.courses)}${ta('f-langs',T.la,d.langs)}`;
 }
 $('p-f').addEventListener('input',e=>{
  const id=e.target.id;if(!ACCESS&&!['f-name','f-title'].includes(id))return;const v=e.target.value,d=S.data[S.lang];let m;
@@ -609,7 +611,7 @@ function style(){
  const en=S.lang==='en';
  $('orns').innerHTML=ORN.map(o=>`<button data-o="${o[0]}" aria-pressed="${(S.orn||'none')===o[0]}">${en?o[2]:o[1]}</button>`).join('');
  $('shapes').innerHTML=SHAPES.map(s=>`<button data-s="${s[0]}" aria-pressed="${S.shape===s[0]}">${en?s[2]:s[1]}</button>`).join('');
- $('secs').innerHTML=SECKEYS.map(k=>`<label><input type="checkbox" id="s-${k}" ${S.show[k]?'checked':''}>${SEC[S.lang][k]}</label>`).join('');
+ $('secs').innerHTML=SECKEYS.map(k=>`<label><input type="checkbox" id="s-${k}" ${S.show[k]!==0?'checked':''}>${SEC[S.lang][k]}</label>`).join('');
  $('pv').style.backgroundImage=S.photo?`url(${S.photo})`:'';
 }
 $('p-s').addEventListener('click',e=>{
