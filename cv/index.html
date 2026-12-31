@@ -154,7 +154,9 @@ textarea{min-height:80px;resize:vertical}
 .L-center .chips{text-align:center}
 .L-center .chips span{background:var(--a18);color:#3b2a10}
 /* ===== v2: shared controls ===== */
-.cv{background:var(--pg,#fff);color:var(--tc,#22282a);font-size:calc(var(--bs,14)*1px)}
+.cv{background:var(--pg,#fff);color:var(--tc,#22282a);font-size:calc(var(--bs,14)*var(--fs,1)*(1 - var(--t,0)*.2)*1px);line-height:calc(1.55 + var(--g,0)*.004 - var(--t,0)*.17)}
+.cv section{margin-bottom:calc(18px*(1 - var(--t,0)*.65))}.cv .jb{margin-bottom:calc(10px*(1 - var(--t,0)*.65))}.cv h2{font-size:calc(16px*(1 - var(--t,0)*.15));margin-bottom:calc(8px*(1 - var(--t,0)*.5))}.cv .jr{font-size:calc(15px*(1 - var(--t,0)*.15))}
+.cv section{padding-bottom:calc(var(--g,0)*1px)}.cv .jb{padding-bottom:calc(var(--g,0)*.4px)}.cv li{padding:calc(var(--g,0)*.1px) 0}.cv .chips span{margin-bottom:calc(6px + var(--g,0)*.15px)}
 .cv h1{font-family:var(--hf);font-size:calc(var(--ns,34)*1px);text-shadow:var(--shd,none)}
 .cv h2{font-family:var(--hf)}
 .cv .cr{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:.93em;opacity:.85;margin-top:10px}
@@ -385,6 +387,7 @@ textarea{min-height:80px;resize:vertical}
       <h3>الزخرفة</h3><div class="opts" id="orns"></div>
       <h3 id="h-fonts">خط النص</h3><div class="opts" id="fonts"></div>
       <label for="r-bs">حجم النص</label><input type="range" id="r-bs" min="11" max="17" step="0.5">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="af" style="width:20px;height:20px"> <span id="af-t">ملء الصفحة تلقائيًا (ينسّق المسافات حتى تمتلئ الصفحة بدون فراغ ولا قص)</span></label>
       <h3>خط الاسم والعناوين</h3><div class="opts" id="hfonts"></div>
       <label for="r-ns">حجم الاسم</label><input type="range" id="r-ns" min="24" max="56">
       <h3>ظل الاسم</h3><div class="opts" id="shds"></div>
@@ -401,6 +404,7 @@ textarea{min-height:80px;resize:vertical}
     <div class="bar"><span class="nm" id="dname"></span><button class="btn" id="dl">تحميل PDF</button></div>
     <div id="buy" hidden><b>🔒 لتكتب بياناتك وتحمّل سيرتك PDF، اختر باقتك:</b><a href="https://mnssq.com/?product_id=1218916523">سيرة ذاتية — عربي<span>19 ر.س</span></a><a href="https://mnssq.com/?product_id=523617039">سيرة ذاتية — عربي وإنجليزي<span>29 ر.س</span></a><button type="button" id="code2">عندي رمز دخول</button></div>
     <div class="paper" id="paper"></div>
+    <p id="fitnote" hidden style="background:#fff4e5;color:#8a4b00;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px">⚠️ المحتوى أطول من صفحة واحدة، وجزء منه لن يظهر. اختصر بعض النقاط، أو أخفِ قسمًا، أو اختر تصميمًا بعمود جانبي.</p>
     <div id="msg" role="status"></div>
     <p class="note" id="sample">البيانات الظاهرة تجريبية، استبدلها ببياناتك من تبويب «البيانات».</p>
   </div>
@@ -442,22 +446,24 @@ const SHAPES=[['circle','دائرية','Circle'],['round','مربعة','Square']
 const SEC={ar:{summary:'نبذة مختصرة',exp:'الخبرات العملية',edu:'التعليم',skills:'المهارات',courses:'الدورات والشهادات',langs:'اللغات',contact:'التواصل'},en:{summary:'Profile',exp:'Experience',edu:'Education',skills:'Skills',courses:'Courses & certificates',langs:'Languages',contact:'Contact'}};
 const SECKEYS=['summary','exp','edu','skills','courses','langs'];
 const SAMPLE={
- ar:{name:'نورة عبدالله',title:'أخصائية موارد بشرية',phone:'0555 123 456',email:'noura@example.com',city:'الرياض',link:'linkedin.com/in/noura',
-  summary:'أخصائية موارد بشرية بخبرة 5 سنوات في التوظيف وتطوير الموظفين، أبحث عن فرصة أساهم فيها في بناء بيئة عمل محفّزة ورفع رضا الموظفين.',
-  exp:[{role:'أخصائية موارد بشرية',org:'شركة الأفق للتقنية، الرياض',date:'2022 – حتى الآن',pts:'قدت توظيف أكثر من 60 موظفًا خلال سنتين\nصممت برنامج تهيئة للموظفين الجدد خفّض الاستقالات المبكرة 25%\nأدرت ملفات الرواتب والإجازات لـ 200 موظف'},
-       {role:'منسقة توظيف',org:'مجموعة الريادة، جدة',date:'2019 – 2022',pts:'نظّمت أكثر من 15 يومًا مفتوحًا للتوظيف\nتابعت المرشحين من المقابلة حتى التعيين'}],
-  edu:[{deg:'بكالوريوس إدارة الأعمال',school:'جامعة الملك سعود',date:'2015 – 2019'}],
-  skills:'التوظيف والمقابلات\nتطوير الموظفين\nنظام مدد وقوى\nMicrosoft Excel\nالتواصل الفعّال\nحل المشكلات',
-  courses:'شهادة SHRM-CP — 2023\nإدارة الأداء — صندوق تنمية الموارد البشرية، 2021',
-  langs:'العربية — اللغة الأم\nالإنجليزية — جيد جدًا'},
- en:{name:'Noura Abdullah',title:'HR Specialist',phone:'+966 555 123 456',email:'noura@example.com',city:'Riyadh',link:'linkedin.com/in/noura',
-  summary:'HR specialist with 5 years of experience in recruitment and employee development, looking to help build a motivating workplace and raise employee satisfaction.',
-  exp:[{role:'HR Specialist',org:'Al Ofuq Technology, Riyadh',date:'2022 – Present',pts:'Led hiring of 60+ employees in two years\nDesigned an onboarding program that cut early resignations by 25%\nManaged payroll and leave records for 200 staff'},
-       {role:'Recruitment Coordinator',org:'Al Riyada Group, Jeddah',date:'2019 – 2022',pts:'Organized 15+ open hiring days\nFollowed candidates from interview to offer'}],
-  edu:[{deg:'BSc Business Administration',school:'King Saud University',date:'2015 – 2019'}],
-  skills:'Recruitment & interviewing\nEmployee development\nMudad & Qiwa\nMicrosoft Excel\nCommunication\nProblem solving',
-  courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021',
-  langs:'Arabic — Native\nEnglish — Very good'}};
+ ar:{name:'نورة عبدالله',title:'أخصائية موارد بشرية أولى',phone:'0555 123 456',email:'noura@example.com',city:'الرياض',link:'linkedin.com/in/noura',
+  summary:'أخصائية موارد بشرية بخبرة 6 سنوات في التوظيف وتطوير الموظفين وإدارة الأداء، في قطاعي التقنية والتجزئة. أجيد بناء برامج التهيئة وقياس رضا الموظفين، وأبحث عن فرصة أساهم فيها في بناء بيئة عمل محفّزة وتحقيق أهداف المنشأة.',
+  exp:[{role:'أخصائية موارد بشرية أولى',org:'شركة الأفق للتقنية، الرياض',date:'2022 – حتى الآن',pts:'قدت توظيف أكثر من 60 موظفًا خلال سنتين في وظائف تقنية وإدارية\nصممت برنامج تهيئة للموظفين الجدد خفّض الاستقالات المبكرة 25%\nأدرت ملفات الرواتب والإجازات لـ 200 موظف عبر نظامي مدد وقوى\nأطلقت استبيان رضا ربع سنوي رفع نسبة الرضا من 68% إلى 82%'},
+       {role:'منسقة توظيف',org:'مجموعة الريادة للتجزئة، جدة',date:'2019 – 2022',pts:'نظّمت أكثر من 15 يومًا مفتوحًا للتوظيف بالتعاون مع الجامعات\nتابعت المرشحين من المقابلة حتى التعيين، وخفّضت مدة التوظيف 30%\nبنيت قاعدة بيانات لأكثر من 1,500 مرشح مؤهل'},
+       {role:'متدربة موارد بشرية',org:'شركة النخبة المالية، الرياض',date:'2019 (6 أشهر)',pts:'شاركت في تحديث الأوصاف الوظيفية لـ 40 وظيفة\nساعدت في تنظيم برامج تدريب الموظفين الجدد'}],
+  edu:[{deg:'بكالوريوس إدارة الأعمال — مرتبة الشرف الثانية',school:'جامعة الملك سعود',date:'2015 – 2019'},{deg:'دبلوم الموارد البشرية',school:'معهد الإدارة العامة',date:'2020'}],
+  skills:'التوظيف والمقابلات\nتطوير الموظفين\nإدارة الأداء\nنظام مدد وقوى\nنظام العمل السعودي\nMicrosoft Excel\nالتواصل الفعّال\nحل المشكلات\nالعمل ضمن فريق',
+  courses:'شهادة SHRM-CP — 2023\nإدارة الأداء — صندوق تنمية الموارد البشرية، 2021\nالتحليل الإحصائي لبيانات الموظفين — دورات، 2022',
+  langs:'العربية — اللغة الأم\nالإنجليزية — جيد جدًا\nالفرنسية — مبتدئ'},
+ en:{name:'Noura Abdullah',title:'Senior HR Specialist',phone:'+966 555 123 456',email:'noura@example.com',city:'Riyadh',link:'linkedin.com/in/noura',
+  summary:'HR specialist with 6 years of experience in recruitment, employee development and performance management across the technology and retail sectors. Skilled at building onboarding programs and measuring employee satisfaction, looking to help build a motivating workplace and reach company goals.',
+  exp:[{role:'Senior HR Specialist',org:'Al Ofuq Technology, Riyadh',date:'2022 – Present',pts:'Led hiring of 60+ employees in two years for technical and admin roles\nDesigned an onboarding program that cut early resignations by 25%\nManaged payroll and leave records for 200 staff on Mudad and Qiwa\nLaunched a quarterly survey that raised satisfaction from 68% to 82%'},
+       {role:'Recruitment Coordinator',org:'Al Riyada Retail Group, Jeddah',date:'2019 – 2022',pts:'Organized 15+ open hiring days with local universities\nFollowed candidates from interview to offer, cutting time-to-hire by 30%\nBuilt a database of 1,500+ qualified candidates'},
+       {role:'HR Intern',org:'Al Nukhba Finance, Riyadh',date:'2019 (6 months)',pts:'Helped update job descriptions for 40 roles\nSupported onboarding training for new hires'}],
+  edu:[{deg:'BSc Business Administration — Second-class honors',school:'King Saud University',date:'2015 – 2019'},{deg:'Diploma in Human Resources',school:'Institute of Public Administration',date:'2020'}],
+  skills:'Recruitment & interviewing\nEmployee development\nPerformance management\nMudad & Qiwa\nSaudi Labor Law\nMicrosoft Excel\nCommunication\nProblem solving\nTeamwork',
+  courses:'SHRM-CP — 2023\nPerformance management — HRDF, 2021\nHR data analytics — Doroob, 2022',
+  langs:'Arabic — Native\nEnglish — Very good\nFrench — Beginner'}};
 const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':'bi','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'};
 let ACCESS=null;
 const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s_]+/g,'').replace(/[–—]/g,'-');
@@ -516,7 +522,7 @@ function cv(st){
  if(st.lay==='bento')h=`<div class="L-bento"><div class="hd">${p.ph}<div>${p.name}${cr}</div></div>${p.summary}${p.exp}<div class="grid4">${p.eduS}${p.skills}${p.courses}${p.langs}</div></div>`;
  if(st.lay==='mono')h=`<div class="L-mono"><div class="hd">${p.ph}${p.name}${cr}</div>${p.summary}${p.exp}${p.eduS}${p.skills}${p.courses}${p.langs}</div>`;
  const hf=st.hfont||st.font,sh=(SHD.find(x=>x[0]===st.shd)||SHD[0])[3];
- return `<div class="cv" dir="${dir}" style="--pg:${st.pg||'#fff'};--tc:${st.tc||'#22282a'};--ns:${st.ns||34};--bs:${st.bs||14};--shd:${sh};--hf:'${hf}','${st.font}',Tajawal,sans-serif;--c:${st.c};--a:${st.a};--c09:${mix(st.c,.09)};--c10:${mix(st.c,.1)};--a50:${mix(st.a,.5)};--a18:${mix(st.a,.18)};--f:'${st.font}',Tajawal,sans-serif">${h}${orn(st.orn||'none',st.c,st.a,dir==='rtl')}</div>`;
+ return `<div class="cv" dir="${dir}" style="--g:${st._g||0};--fs:${st._fs||1};--t:${st._t||0};--pg:${st.pg||'#fff'};--tc:${st.tc||'#22282a'};--ns:${st.ns||34};--bs:${st.bs||14};--shd:${sh};--hf:'${hf}','${st.font}',Tajawal,sans-serif;--c:${st.c};--a:${st.a};--c09:${mix(st.c,.09)};--c10:${mix(st.c,.1)};--a50:${mix(st.a,.5)};--a18:${mix(st.a,.18)};--f:'${st.font}',Tajawal,sans-serif">${h}${orn(st.orn||'none',st.c,st.a,dir==='rtl')}</div>`;
 }
 function fit(box){const w=box.clientWidth;const inner=box.firstElementChild;if(inner)inner.style.transform=`scale(${w/794})`}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
@@ -524,16 +530,31 @@ const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function gallery(){
  const g=$('gal'),en=S.lang==='en';let html=`<p class="th2" style="grid-column:1/-1;margin-top:0">${en?LAY.length+' layouts. Pick one, then its colors below.':LAY.length+' تصميمًا مختلفًا. اختر التصميم، ثم لونه من الأسفل.'}</p>`;
  LAY.forEach((l,li)=>{const pl=PAL[li%PAL.length],o=li<5?ORN[(li*3+li%PAL.length)%ORN.length][0]:'none';
-  const st={...S,lay:l[0],c:pl[0],a:pl[1],orn:o};
+  const st={...S,lay:l[0],c:pl[0],a:pl[1],orn:o,_g:0,_fs:1,_t:0};
   html+=`<button class="th" data-l="${l[0]}" data-p="${li%PAL.length}" data-o="${o}" aria-pressed="${S.lay===l[0]}"><div class="mini"><div ${en?'dir="ltr"':''}>${cv(st)}</div></div><span>${en?l[2]:l[1]}</span></button>`});
  const cur=LAY.find(x=>x[0]===S.lay)||LAY[0];
  html+=`<p class="th2" style="grid-column:1/-1">${en?'Colors for “'+cur[2]+'”':'ألوان تصميم «'+cur[1]+'»'}</p>`;
- PAL.forEach((pl,i)=>{const st={...S,c:pl[0],a:pl[1]};html+=`<button class="th" data-l="${S.lay}" data-p="${i}" data-o="${S.orn||'none'}" aria-pressed="${S.c===pl[0]&&S.a===pl[1]}"><div class="mini"><div ${en?'dir="ltr"':''}>${cv(st)}</div></div><span>${en?pl[3]:pl[2]}</span></button>`});
+ PAL.forEach((pl,i)=>{const st={...S,c:pl[0],a:pl[1],_g:0,_fs:1,_t:0};html+=`<button class="th" data-l="${S.lay}" data-p="${i}" data-o="${S.orn||'none'}" aria-pressed="${S.c===pl[0]&&S.a===pl[1]}"><div class="mini"><div ${en?'dir="ltr"':''}>${cv(st)}</div></div><span>${en?pl[3]:pl[2]}</span></button>`});
  g.innerHTML=html;
  g.querySelectorAll('.mini').forEach(m=>{fit(m);ro.observe(m)});
 }
+function cvBottom(el){const r=el.getBoundingClientRect(),k=r.height/1123;let m=0;
+ el.querySelectorAll('section,.jb,li,h1,.ti,.ct,.chips span,p').forEach(e=>{if(e.closest('.orn,.ft'))return;const b=e.getBoundingClientRect();if(b.height)m=Math.max(m,(b.bottom-r.top)/k)});return m}
+function autofill(el){
+ const set=(g,f,t)=>{el.style.setProperty('--g',g);el.style.setProperty('--fs',f);el.style.setProperty('--t',t)};
+ const note=document.getElementById('fitnote');
+ let g=0,f=1,t=0;
+ if(S.autofill!==false){const fe=el.querySelector('.ft'),rr=el.getBoundingClientRect();const T=fe?(fe.getBoundingClientRect().top-rr.top)/(rr.height/1123)-18:1123-46;set(0,1,0);const b0=cvBottom(el);
+  if(b0<T){let lo=0,hi=42;set(hi,1,0);
+   if(cvBottom(el)<=T){g=hi;let a=1,z=1.12;for(let i=0;i<7;i++){const m=(a+z)/2;set(g,m,0);cvBottom(el)<=T?a=m:z=m}f=a}
+   else{for(let i=0;i<8;i++){const m=(lo+hi)/2;set(m,1,0);cvBottom(el)<=T?lo=m:hi=m}g=lo}}
+  else if(b0>T+6){let a=0,z=1;set(0,1,1);if(cvBottom(el)>T+20)a=1;else for(let i=0;i<8;i++){const m=(a+z)/2;set(0,1,m);cvBottom(el)<=T?z=m:a=m}t=z}
+  g=Math.round(g*10)/10;f=Math.round(f*1000)/1000;t=Math.round(t*1000)/1000}
+ set(g,f,t);S._g=g;S._fs=f;S._t=t;
+ if(note){set(g,f,t);const over=cvBottom(el)>1123-10;note.hidden=!over}
+}
 function preview(){
- const pp=$('paper');pp.innerHTML=`<div ${S.lang==='en'?'dir="ltr"':''}>${cv(S)}</div>`+(ACCESS?'':'<i class="wm"></i>');fit(pp);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
+ const pp=$('paper');pp.innerHTML=`<div ${S.lang==='en'?'dir="ltr"':''}>${cv(S)}</div>`+(ACCESS?'':'<i class="wm"></i>');fit(pp);autofill(pp.firstElementChild.firstElementChild);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
  const l=LAY.find(x=>x[0]===S.lay),pi=PAL.findIndex(p=>p[0]===S.c&&p[1]===S.a);
  $('dname').textContent=(S.lang==='ar'?'التصميم: '+l[1]:'Design: '+l[2])+(pi>=0?' • '+PAL[pi][S.lang==='ar'?2:3]:'');
  $('sample').hidden=!!S.edited;
@@ -582,7 +603,7 @@ function style(){
  $('fonts').innerHTML=FL.map(([f,n])=>`<button data-f="${f}" style="font-family:'${f}'" aria-pressed="${S.font===f}">${n}</button>`).join('');
  $('hfonts').innerHTML=`<button data-hf="" aria-pressed="${!S.hfont}">${S.lang==='en'?'Same as text':'نفس خط النص'}</button>`+FL.map(([f,n])=>`<button data-hf="${f}" style="font-family:'${f}'" aria-pressed="${S.hfont===f}">${n}</button>`).join('');
  $('h-fonts').textContent=S.lang==='en'?'خط النص (الخطوط الإنجليزية أولًا)':'خط النص';
- $('r-bs').value=S.bs||14;$('r-ns').value=S.ns||34;$('c-pg').value=S.pg||'#ffffff';$('c-tc').value=S.tc||'#22282a';
+ $('r-bs').value=S.bs||14;$('af').checked=S.autofill!==false;$('r-ns').value=S.ns||34;$('c-pg').value=S.pg||'#ffffff';$('c-tc').value=S.tc||'#22282a';
  $('shds').innerHTML=SHD.map(x=>`<button data-sd="${x[0]}" aria-pressed="${(S.shd||'none')===x[0]}">${S.lang==='en'?x[2]:x[1]}</button>`).join('');
  $('sw-pg').innerHTML=PGS.map(c=>`<button style="background:${c}" data-pg="${c}" aria-label="${c}" aria-pressed="${(S.pg||'#ffffff')===c}"></button>`).join('');
  const en=S.lang==='en';
@@ -601,7 +622,7 @@ $('c-a').addEventListener('input',e=>{S.a=e.target.value;upd()});
 $('c-c').addEventListener('change',style);
 $('c-pg').addEventListener('input',e=>{S.pg=e.target.value;upd()});$('c-pg').addEventListener('change',style);
 $('c-tc').addEventListener('input',e=>{S.tc=e.target.value;upd()});
-$('r-bs').addEventListener('input',e=>{S.bs=+e.target.value;upd()});$('r-ns').addEventListener('input',e=>{S.ns=+e.target.value;upd()});$('c-a').addEventListener('change',style);
+$('r-bs').addEventListener('input',e=>{S.bs=+e.target.value;upd()});$('af').addEventListener('change',e=>{S.autofill=e.target.checked;upd()});$('r-ns').addEventListener('input',e=>{S.ns=+e.target.value;upd()});$('c-a').addEventListener('change',style);
 $('secs').addEventListener('change',e=>{S.show[e.target.id.slice(2)]=e.target.checked?1:0;upd()});
 $('ph').addEventListener('click',e=>{if(!ACCESS){e.preventDefault();$('buy').hidden=false;$('buy').scrollIntoView({block:'center'})}});
 $('ph').addEventListener('change',e=>{
@@ -645,7 +666,7 @@ function save(){try{localStorage.setItem('munassaq-cv',JSON.stringify(S))}catch(
 function start(saved){
  let s=saved&&saved.data?saved:null;
  if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-cv')||'null')}catch(e){}}
- if(s&&s.data&&s.data.ar)S={...S,...s};
+ if(s&&s.data&&s.data.ar){S={...S,...s};if(!S.edited)S.data=clone(SAMPLE)}
  boot();
 }
 let RAN=0;function run(){$('pvbar').hidden=!!ACCESS;$('buy').hidden=true;$('dl').textContent=ACCESS?'تحميل PDF':'🔒 تحميل PDF';
