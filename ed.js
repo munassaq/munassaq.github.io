@@ -11,6 +11,10 @@ const FONTS=[
 const l=document.createElement('link');l.rel='stylesheet';
 l.href='https://fonts.googleapis.com/css2?'+FONTS.map(f=>'family='+f[0].replace(/ /g,'+')+':wght@400;700').join('&')+'&display=swap';
 document.head.appendChild(l);
+const EFONTS=[['Great Vibes'],['Playfair Display'],['Cormorant Garamond'],['Cinzel'],['Dancing Script'],['Montserrat'],['Poppins'],['Pacifico'],['Lobster'],['Josefin Sans'],['Abril Fatface'],['Sacramento'],['Bebas Neue'],['Parisienne'],['Allura'],['Satisfy'],['Lora'],['Raleway'],['Marcellus'],['Italiana']];
+const l2=document.createElement('link');l2.rel='stylesheet';
+l2.href='https://fonts.googleapis.com/css2?'+EFONTS.map(f=>'family='+f[0].replace(/ /g,'+')).join('&')+'&display=swap';
+document.head.appendChild(l2);
 
 const CSS=`
 .med-on [data-mid]{cursor:move;outline:3px dashed rgba(26,115,232,.45);outline-offset:3px}
@@ -187,7 +191,7 @@ function move(e){if(!drag||e.pointerId!==drag.pid)return;const o=cur();if(!o)ret
 function up(){if(!drag)return;drag=null;save();refresh()}
 addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
 
-const MED={FONTS,
+const MED={FONTS,EFONTS,
  init(opt){O={...O,...opt};load();panel();if(O.btn)O.btn.addEventListener('click',()=>MED.toggle(!on));document.addEventListener('click',e=>{if(e.target.closest('[data-medbtn]'))MED.toggle(!on)})},
  cta(t){return `<div class="medcta"><b>✨ ${t||'لمسة أخيرة على مزاجك'}</b><p>حرّك أي نص بإصبعك، وكبّره أو صغّره، وغيّر خطه ولونه، وأضف نصوصًا وأشكالًا كما تحب.</p><button type="button" data-medbtn aria-pressed="${on}">${on?'✓ إنهاء التعديل':'✏️ عدّل على مزاجك'}</button></div>`},
  mount(list){roots=list.filter(x=>x[0]);roots.forEach(([r,k])=>{apply(r,k,true);if(!r._mbound){r._mbound=1;r.addEventListener('pointerdown',down)}});

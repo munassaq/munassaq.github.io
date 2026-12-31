@@ -86,6 +86,65 @@ input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
 .card .ms{font:500 44px/1.7 var(--fb);white-space:pre-line;max-width:780px}
 .card .fr{font:700 40px var(--fb);color:var(--a)}
 .card .dv{width:180px;height:4px;background:var(--a);border-radius:2px}
+.th .tn{display:block;padding:6px 4px;font-size:14px;font-weight:700;color:var(--ink);background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cols label{margin:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.cols input[type=color]{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--bg);cursor:pointer}
+.card svg.lb{position:absolute;inset:0;width:100%;height:100%}
+.card .ga,.card .gb{display:flex;flex-direction:column;align-items:center;gap:34px;width:100%}
+.card .gb{gap:30px}
+.card .en{font:400 calc(var(--hs)*.42px)/1.25 var(--fe);color:var(--a);direction:ltr;margin-top:-12px}
+.card .hl{text-shadow:var(--shd)}
+.card .ms{font-size:calc(var(--bs)*1px)}
+.card .bgt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--hs)*3.1px)/1 var(--fh);color:var(--c);opacity:.07;white-space:nowrap;transform:rotate(-10deg);pointer-events:none}
+.card .inv .to,.card .inv .hl,.card .inv .ms,.card .inv .fr,.card .inv .en{color:var(--b)}
+.card .inv .dv{background:var(--b);opacity:.7}
+.card.L-band .tx{position:absolute;inset:0;padding:0 120px;display:grid;grid-template-rows:24% 40% 1fr;gap:0}
+.card.L-band .ga{grid-row:2;justify-content:center;gap:16px}.card.L-band .gb{grid-row:3;justify-content:flex-start;padding-top:46px;gap:22px}
+.card.L-split .tx{position:absolute;inset:0;padding:0 120px;display:grid;grid-template-rows:50% 1fr;gap:0}
+.card.L-split .ga{justify-content:flex-end;padding-bottom:40px;gap:16px}.card.L-split .gb{justify-content:flex-start;padding-top:120px;gap:22px}
+.card.L-arch .tx{position:absolute;left:0;right:0;top:calc(42% - 330px);bottom:9%;padding:0 230px;justify-content:center;gap:22px}
+.card.L-arch .ga,.card.L-arch .gb{gap:18px}
+.card.L-medal .tx{position:absolute;inset:0;padding:0}
+.card.L-medal .ga{position:absolute;top:calc(40% - 290px);height:580px;left:0;right:0;padding:0 250px;justify-content:center;gap:10px}
+.card.L-medal .gb{position:absolute;top:calc(40% + 370px);left:0;right:0;padding:0 150px;gap:16px}
+.card.L-side .tx{padding:0 400px 0 90px;align-items:flex-start;text-align:right}
+.card.L-side .ga,.card.L-side .gb{align-items:flex-start;gap:22px}
+.card.L-diag .tx{position:absolute;inset:0;padding:0 130px;display:grid;grid-template-rows:40% 1fr;gap:0}
+.card.L-diag .ga{justify-content:center;gap:14px}.card.L-diag .gb{justify-content:flex-end;padding-bottom:9%;gap:22px}
+.card.L-layer .tx{padding:0 200px;gap:26px}.card.L-layer .ga,.card.L-layer .gb{gap:22px}
+.card.L-ticket .tx{position:absolute;inset:0;padding:0}
+.card.L-ticket .ga{position:absolute;top:10%;height:54%;left:0;right:0;padding:0 200px;justify-content:center;gap:14px}
+.card.L-ticket .gb{position:absolute;top:64%;height:26%;left:0;right:0;padding:0 200px;justify-content:center;gap:14px}
+.card.L-ticket .ms{font-size:calc(var(--bs)*.85px)}
+.card.L-bigtype .tx{padding:0 130px 0 110px;align-items:flex-start;text-align:right}
+.card.L-bigtype .ga,.card.L-bigtype .gb{align-items:flex-start;gap:24px}
+.card.L-sun .tx{position:absolute;inset:0;padding:0}
+.card.L-sun .ga{position:absolute;top:0;left:0;right:0;bottom:680px;padding:0 120px;justify-content:center;gap:12px}
+.card.L-sun .gb{position:absolute;bottom:80px;left:0;right:0;padding:0 240px;gap:16px}
+.card.L-sun .ms{font-size:calc(var(--bs)*.9px)}
+.card.L-editorial .tx{position:absolute;inset:0;padding:170px 130px 130px;justify-content:space-between;align-items:flex-start;text-align:right}
+.card.L-editorial .ga{align-items:flex-start;gap:18px}.card.L-editorial .gb{align-items:flex-start;gap:22px;padding-left:300px}
+.card.L-ribbon .hl{background:var(--c);color:var(--b);padding:12px 70px 26px;border-radius:14px;box-shadow:0 12px 0 var(--a)}
+.card.L-ribbon .tx{gap:40px}
+.card.L-polaroid .tx{position:absolute;inset:0;padding:0}
+.card.L-polaroid .ga{position:absolute;top:calc(50% - 435px);height:680px;left:200px;right:200px;padding:0 40px;justify-content:center;gap:12px}
+.card.L-polaroid .gb{position:absolute;top:calc(50% + 250px);height:225px;left:150px;right:150px;padding:0 60px;justify-content:center;gap:10px}
+.card.L-polaroid .ms{font-size:calc(var(--bs)*.78px)}
+.card.L-stripes .tx{padding:0 210px;gap:26px}.card.L-stripes .ga,.card.L-stripes .gb{gap:20px}
+.card.L-royal{background:var(--c)}
+.card.L-royal .tx{padding:0 170px}
+.card.L-envelope .tx{position:absolute;left:0;right:0;top:calc(34% + 78px);bottom:5%;padding:0 140px;justify-content:center;gap:18px}
+.card.L-envelope .ga,.card.L-envelope .gb{gap:16px}.card.L-envelope .ms{font-size:calc(var(--bs)*.9px)}
+.card.L-tiles .tx{position:absolute;inset:0;padding:0}
+.card.L-tiles .ga{position:absolute;top:60px;left:60px;right:60px;height:calc(55% - 60px);padding:0 60px;justify-content:center;gap:12px}
+.card.L-tiles .gb{position:absolute;top:calc(55% + 30px);bottom:60px;left:390px;right:60px;padding:0 36px;justify-content:center;gap:12px}
+.card.L-tiles .ms{font-size:calc(var(--bs)*.75px)}
+.card.L-corner .tx{position:absolute;left:0;right:0;bottom:9%;padding:0 120px;align-items:flex-start;text-align:right;gap:26px}
+.card.L-corner .ga,.card.L-corner .gb{align-items:flex-start;gap:18px}
+.card.L-minimal .tx{position:absolute;left:0;right:0;bottom:9%;padding:0 150px;gap:26px}
+.card.L-minimal .ga,.card.L-minimal .gb{gap:20px}
+.card.L-polaroid .ga,.card.L-polaroid .gb,.card.L-tiles .ga,.card.L-tiles .gb{width:auto}
 </style>
 </head>
 <body>
@@ -117,7 +176,7 @@ const OCC=[
  ['thanks','شكر','شكرًا لك','على كل ما قدّمته\nلك منّا كل التقدير والامتنان',['minimal','corners','floral','hearts','dots','frame','waves']],
  ['national','اليوم الوطني','دام عزّك يا وطن','فخر وانتماء\nكل عام ووطننا بخير',['najdi','star','geo','corners','frame','waves']],
  ['custom','تهنئة أخرى','اكتب عنوانك','اكتب تهنئتك هنا كما تحب',['frame','corners','mandala','floral','geo','star','dots','minimal']]];
-const ORN=[['mandala','وردة زخرفية'],['corners','زوايا ذهبية'],['hearts','قلوب'],['balloons','بالونات'],['geo','شبكة هندسية'],['dots','نقاط ناعمة'],['star','نجمة إسلامية'],['arch','قوس'],['najdi','نقش نجدي'],['lantern','فوانيس وهلال'],['floral','ورد'],['frame','إطار فاخر'],['confetti','احتفال'],['grad','قبعة تخرج'],['waves','أمواج ناعمة'],['minimal','بسيط']];
+const ORN=[['none','بدون زخرفة'],['mandala','وردة زخرفية'],['corners','زوايا ذهبية'],['hearts','قلوب'],['balloons','بالونات'],['geo','شبكة هندسية'],['dots','نقاط ناعمة'],['star','نجمة إسلامية'],['arch','قوس'],['najdi','نقش نجدي'],['lantern','فوانيس وهلال'],['floral','ورد'],['frame','إطار فاخر'],['confetti','احتفال'],['grad','قبعة تخرج'],['waves','أمواج ناعمة'],['minimal','بسيط']];
 const PAL=[['عاجي وذهبي','#FBF6EC','#7A5C2E','#C9A24A','#3A2C14'],['بترولي','#0E3B43','#F7F3EA','#F2A93B','#FFFFFF'],['زمردي','#0F4D3A','#F4E7C5','#D4AF37','#FFFFFF'],['وردي','#FCE8EC','#B03A5B','#E8A0B4','#5A1A2C'],['ليلي فضي','#14213D','#FFFFFF','#9FB7E8','#E8EEF9'],['أبيض','#FFFFFF','#1F2A2C','#E0942A','#2B3335'],['ملكي','#3B1F4F','#F3E9FF','#D9B26F','#FFFFFF'],['مشمشي','#FFE9D6','#9C4A1A','#F08A4B','#4A2410'],['سماوي','#E4F3F8','#0F5A73','#F2A93B','#123E4D'],['عنابي','#5C1A2B','#FBEFE6','#E3B26B','#FFFFFF'],['ذهبي على أسود','#141414','#F3E3B5','#D4AF37','#F5F0E6'],['رملي','#F1E4CF','#6B4A2B','#B8863B','#4A3420'],['زيتوني','#3F4A2A','#F4EFDC','#C9B458','#FFFFFF'],['لافندر','#EEE7F7','#5A3E85','#C49BE0','#3A2857']];
 const FH=MED.FONTS,FH0=[['Aref Ruqaa','رقعة'],['Amiri','نسخ'],['Reem Kufi','كوفي'],['Lalezar','عريض'],['Marhey','يدوي'],['El Messiri','المسيري'],['Rakkas','ركّاس'],['Lemonada','ليموناضة'],['Kufam','كوفام'],['Changa','شانجا'],['Cairo','القاهرة'],['Tajawal','تجوال']];
 const FB=MED.FONTS,FB0=[['Tajawal','تجوال'],['Amiri','نسخ'],['Cairo','القاهرة'],['El Messiri','المسيري'],['Marhey','يدوي'],['Mada','مدى'],['Changa','شانجا']];
@@ -145,6 +204,36 @@ const O={
  dots:(h,c,a)=>{let s='';for(let x=40;x<1080;x+=56)for(let y=40;y<h;y+=56){const d=Math.min(y,h-y);if(d<220)s+=`<circle cx="${x}" cy="${y}" r="${(7-d/40).toFixed(1)}" fill="${a}" opacity=".6"/>`}return s},
  minimal:(h,c,a)=>`<rect x="80" y="80" width="920" height="${h-160}" fill="none" stroke="${a}" stroke-width="2"/><circle cx="540" cy="80" r="10" fill="${a}"/><circle cx="540" cy="${h-80}" r="10" fill="${a}"/>`};
 
+O.none=()=>'';
+const EN={eid:'Eid Mubarak',ramadan:'Ramadan Kareem',wedding:'Happy Wedding',baby:'Welcome Baby',grad:'Happy Graduation',promo:'Congratulations',bday:'Happy Birthday',thanks:'Thank You',national:'Happy National Day',custom:''};
+const FE=MED.EFONTS;
+const SH=[['none','بدون','none'],['soft','ناعم','0 6px 18px rgba(0,0,0,.28)'],['hard','بارز','5px 6px 0 rgba(0,0,0,.30)'],['glow','توهّج','0 0 26px var(--a)'],['long','مزدوج','3px 3px 0 var(--a),7px 7px 0 rgba(0,0,0,.18)']];
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const LAY={
+ classic:{n:'كلاسيكي',bg:()=>''},
+ band:{n:'شريط عريض',i:'a',bg:(h,k)=>R(0,h*.24,1080,h*.40,k.c)+R(0,h*.24-16,1080,5,k.a)+R(0,h*.64+11,1080,5,k.a)},
+ split:{n:'نصفين',i:'a',bg:(h,k)=>{const y=h*.5;return R(0,0,1080,y+150,k.c)+`<path d="M0 ${y} Q540 ${y+150} 1080 ${y} V${h} H0Z" fill="${k.b}"/><path d="M0 ${y} Q540 ${y+150} 1080 ${y}" fill="none" stroke="${k.a}" stroke-width="7"/>`}},
+ arch:{n:'نافذة القوس',i:'ab',bg:(h,k)=>{const y=h*.42,b=h*.92;return `<path d="M180 ${b} V${y} A360 360 0 0 1 900 ${y} V${b}Z" fill="${k.c}"/><path d="M155 ${b+22} V${y} A385 385 0 0 1 925 ${y} V${b+22}" fill="none" stroke="${k.a}" stroke-width="4"/>`}},
+ medal:{n:'دائرة',i:'a',bg:(h,k)=>{const y=h*.40;let d='';for(let i=0;i<36;i++){const t=i*Math.PI/18;d+=`<circle cx="${(540+372*Math.cos(t)).toFixed(1)}" cy="${(y+372*Math.sin(t)).toFixed(1)}" r="5" fill="${k.a}"/>`}return `<circle cx="540" cy="${y}" r="330" fill="${k.c}"/><circle cx="540" cy="${y}" r="348" fill="none" stroke="${k.a}" stroke-width="4"/>`+d}},
+ side:{n:'عمود جانبي',bg:(h,k)=>R(740,0,340,h,k.c)+R(770,0,5,h,k.a)+`<circle cx="910" cy="${h*.5}" r="70" fill="none" stroke="${k.a}" stroke-width="4"/><circle cx="910" cy="${h*.5}" r="40" fill="${k.a}"/>`},
+ diag:{n:'قطري',i:'a',bg:(h,k)=>`<path d="M0 0 H1080 V${h*.6} L0 ${h*.42}Z" fill="${k.c}"/><path d="M0 ${h*.42+22} L1080 ${h*.6+22}" stroke="${k.a}" stroke-width="6"/>`},
+ layer:{n:'ورقة فوق ورقة',bg:(h,k)=>R(0,0,1080,h,k.c)+R(120,110,840,h-220,k.a,`transform="rotate(4 540 ${h/2})" opacity=".85"`)+`<defs><filter id="lsh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".3"/></filter></defs>`+R(120,110,840,h-220,k.b,'rx="10" filter="url(#lsh)"')},
+ ticket:{n:'تذكرة',i:'ab',bg:(h,k)=>{const y=h*.64;return `<rect x="110" y="${h*.1}" width="860" height="${h*.8}" rx="34" fill="${k.c}"/><circle cx="110" cy="${y}" r="48" fill="${k.b}"/><circle cx="970" cy="${y}" r="48" fill="${k.b}"/><path d="M175 ${y} H905" stroke="${k.b}" stroke-width="5" stroke-dasharray="18 16" opacity=".7"/><rect x="140" y="${h*.1+30}" width="800" height="${h*.8-60}" rx="22" fill="none" stroke="${k.a}" stroke-width="3"/>`}},
+ bigtype:{n:'خط عملاق',big:1,bg:(h,k)=>R(1040,0,40,h,k.a)+`<circle cx="120" cy="${h-120}" r="260" fill="${k.c}" opacity=".1"/>`},
+ sun:{n:'شروق',i:'b',bg:(h,k)=>{let r='';for(let i=0;i<11;i++){const t=Math.PI+(i+1)*Math.PI/12;r+=`<line x1="${(540+615*Math.cos(t)).toFixed(1)}" y1="${(h+615*Math.sin(t)).toFixed(1)}" x2="${(540+665*Math.cos(t)).toFixed(1)}" y2="${(h+665*Math.sin(t)).toFixed(1)}" stroke="${k.a}" stroke-width="5" stroke-linecap="round"/>`}return `<path d="M-20 ${h} A560 560 0 0 1 1100 ${h}Z" fill="${k.c}"/><path d="M-60 ${h} A600 600 0 0 1 1140 ${h}" fill="none" stroke="${k.a}" stroke-width="4"/>`+r}},
+ editorial:{n:'مجلة',bg:(h,k)=>R(130,110,820,4,k.c)+R(130,124,820,2,k.a)+R(130,h-350,220,220,k.a)+R(150,h-330,180,180,'none',`stroke="${k.b}" stroke-width="3"`)},
+ ribbon:{n:'لافتة',bg:(h,k,id='rp'+(++UID))=>`<defs><pattern id="${id}" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="60" fill="${k.a}" opacity=".13"/></pattern></defs>`+R(0,0,1080,h,`url(#${id})`)},
+ polaroid:{n:'صورة فورية',i:'a',bg:(h,k)=>{const y=(h-970)/2;return R(0,0,1080,h,k.a)+`<defs><filter id="psh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-opacity=".35"/></filter></defs>`+R(150,y,780,970,k.b,'rx="8" filter="url(#psh)"')+R(200,y+50,680,680,k.c)+R(160,y-26,170,56,k.t,`opacity=".22" transform="rotate(-24 245 ${y})"`)+R(750,y-26,170,56,k.t,`opacity=".22" transform="rotate(24 835 ${y})"`)}},
+ stripes:{n:'خطوط',bg:(h,k,id='sp'+(++UID))=>`<defs><pattern id="${id}" width="72" height="72" patternUnits="userSpaceOnUse"><rect width="36" height="72" fill="${k.a}" opacity=".22"/></pattern></defs>`+R(0,0,1080,h,`url(#${id})`)+R(150,h*.12,780,h*.76,k.b,`stroke="${k.c}" stroke-width="6"`)+R(170,h*.12+20,740,h*.76-40,'none',`stroke="${k.a}" stroke-width="2"`)},
+ blobs:{n:'ألوان ناعمة',bg:(h,k,id='bl'+(++UID))=>`<defs><radialGradient id="${id}a"><stop offset="0" stop-color="${k.a}" stop-opacity=".6"/><stop offset="1" stop-color="${k.a}" stop-opacity="0"/></radialGradient><radialGradient id="${id}c"><stop offset="0" stop-color="${k.c}" stop-opacity=".35"/><stop offset="1" stop-color="${k.c}" stop-opacity="0"/></radialGradient></defs><circle cx="170" cy="190" r="460" fill="url(#${id}a)"/><circle cx="930" cy="${h-170}" r="520" fill="url(#${id}c)"/><circle cx="930" cy="170" r="260" fill="url(#${id}c)"/><circle cx="180" cy="${h-150}" r="240" fill="url(#${id}a)"/>`},
+ royal:{n:'ملكي',i:'ab',bg:(h,k)=>{const D=(x,y)=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="${k.a}" transform="rotate(45 ${x} ${y})"/>`;return R(0,0,1080,h,k.c)+R(44,44,992,h-88,'none',`stroke="${k.a}" stroke-width="6"`)+R(68,68,944,h-136,'none',`stroke="${k.a}" stroke-width="2"`)+D(44,44)+D(1036,44)+D(44,h-44)+D(1036,h-44)+`<path d="M440 68 Q540 150 640 68" fill="none" stroke="${k.a}" stroke-width="3"/><path d="M440 ${h-68} Q540 ${h-150} 640 ${h-68}" fill="none" stroke="${k.a}" stroke-width="3"/>`}},
+ envelope:{n:'ظرف',bg:(h,k)=>{const y=h*.34;return `<path d="M0 ${h} L540 ${h*.6} L1080 ${h}" fill="none" stroke="${k.a}" stroke-width="3" opacity=".45"/><path d="M0 0 H1080 L540 ${y}Z" fill="${k.c}"/><circle cx="540" cy="${y}" r="62" fill="${k.a}"/><circle cx="540" cy="${y}" r="44" fill="none" stroke="${k.b}" stroke-width="3"/>`}},
+ tiles:{n:'مربعات',i:'a',bg:(h,k)=>{const y=h*.55+30,hh=h-60-y;return R(0,0,1080,h,k.b)+R(60,60,960,h*.55-60,k.c,'rx="28"')+R(60,y,300,hh,k.a,'rx="28"')+star(210,y+hh/2,70,k.b)+R(390,y,630,hh,'none',`rx="28" stroke="${k.c}" stroke-width="4"`)}},
+ corner:{n:'دائرة الزاوية',bg:(h,k)=>`<circle cx="170" cy="140" r="430" fill="${k.c}"/><circle cx="170" cy="140" r="470" fill="none" stroke="${k.a}" stroke-width="4"/><circle cx="990" cy="${h-90}" r="26" fill="${k.a}"/>`},
+ minimal:{n:'هادئ',bg:(h,k)=>`<line x1="540" y1="0" x2="540" y2="${h*.2}" stroke="${k.a}" stroke-width="3"/><circle cx="540" cy="${h*.2}" r="12" fill="${k.a}"/><circle cx="540" cy="${h*.2}" r="28" fill="none" stroke="${k.a}" stroke-width="2"/>`}
+};
+const LK=Object.keys(LAY);
+const KC=st=>{const p=PAL[st.pal];return{b:st.cb||p[1],c:st.cc||p[2],a:st.ca||p[3],t:st.ct||p[4]}};
 const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':9999,'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':1,'7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':5,'0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':10,'1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':25};
 let ACC=null;
 const norm=v=>String(v||'').trim().toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s_]+/g,'').replace(/[–—]/g,'-');
@@ -154,16 +243,16 @@ const usedKey=()=>'munassaq-cards-used-'+ACC.h.slice(0,16);
 function used(){try{return JSON.parse(localStorage.getItem(usedKey())||'[]')}catch(e){return[]}}
 function setUsed(u){try{localStorage.setItem(usedKey(),JSON.stringify(u))}catch(e){}}
 const fp=st=>[st.to,st.hl,st.ms,st.fr].map(x=>String(x||'').replace(/\s+/g,' ').trim()).join('|');
-let S={occ:'eid',orn:'lantern',pal:1,size:'p',fh:'Aref Ruqaa',fb:'Tajawal',hs:120,to:'إلى: عائلتي الغالية',hl:OCC[0][2],ms:OCC[0][3],fr:'من: أحمد وعائلته',step:0,filt:'occ',edited:0};
+let S={lay:'classic',fe:'Great Vibes',en:'Eid Mubarak',bs:44,sh:'none',cb:'',cc:'',ca:'',ct:'',occ:'eid',orn:'lantern',pal:1,size:'p',fh:'Aref Ruqaa',fb:'Tajawal',hs:120,to:'إلى: عائلتي الغالية',hl:OCC[0][2],ms:OCC[0][3],fr:'من: أحمد وعائلته',step:0,filt:'occ',edited:0};
 const H=()=>SIZE.find(s=>s[0]===S.size)[2];
 function card(st){
- const h=SIZE.find(s=>s[0]===st.size)[2],p=PAL[st.pal];
- return `<div class="card" style="height:${h}px;--b:${p[1]};--c:${p[2]};--a:${p[3]};--t:${p[4]};--fh:'${st.fh}',Amiri,serif;--fb:'${st.fb}',Tajawal,sans-serif;--hs:${st.hs}"><svg class="o" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${O[st.orn](h,p[2],p[3],p[1])}</svg><div class="tx" style="${st.orn==='grad'?'padding-top:260px':''}">${st.to?`<div class="to">${esc(st.to)}</div>`:''}<div class="hl">${esc(st.hl)}</div><div class="dv"></div><div class="ms">${esc(st.ms)}</div>${st.fr?`<div class="fr">${esc(st.fr)}</div>`:''}</div></div>`;
+ const h=SIZE.find(s=>s[0]===st.size)[2],k=KC(st),lay=LAY[st.lay]?st.lay:'classic',L=LAY[lay],i=L.i||'',sh=(SH.find(x=>x[0]===st.sh)||SH[0])[2],orn=O[st.orn]?st.orn:'none';
+ return `<div class="card L-${lay}" style="height:${h}px;--b:${k.b};--c:${k.c};--a:${k.a};--t:${k.t};--fh:'${st.fh}',Amiri,serif;--fb:'${st.fb}',Tajawal,sans-serif;--fe:'${st.fe||'Great Vibes'}',serif;--hs:${st.hs};--bs:${st.bs||44};--shd:${sh}"><svg class="lb" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${L.bg(h,k)}</svg>${orn==='none'?'':`<svg class="o" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${O[orn](h,k.c,k.a,k.b)}</svg>`}${L.big?`<div class="bgt" aria-hidden="true">${esc(st.hl)}</div>`:''}<div class="tx${i==='ab'?' inv':''}" style="${orn==='grad'&&lay==='classic'?'padding-top:260px':''}"><div class="ga${i==='a'?' inv':''}">${st.to?`<div class="to">${esc(st.to)}</div>`:''}<div class="hl">${esc(st.hl)}</div>${st.en?`<div class="en">${esc(st.en)}</div>`:''}</div><div class="gb${i==='b'?' inv':''}"><div class="dv"></div><div class="ms">${esc(st.ms)}</div>${st.fr?`<div class="fr">${esc(st.fr)}</div>`:''}</div></div></div>`;
 }
 function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.clientWidth,h=+i.dataset.h;i.style.transform=`scale(${w/1080})`;box.style.height=(h*w/1080)+'px'}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
- $('cap').textContent=`${ORN.find(o=>o[0]===S.orn)[1]} • ${PAL[S.pal][0]}`}
+ $('cap').textContent=`${(LAY[S.lay]||LAY.classic).n} • ${(ORN.find(o=>o[0]===S.orn)||['','بدون زخرفة'])[1]} • ${S.cb||S.cc||S.ca||S.ct?'ألوان مخصصة':PAL[S.pal][0]}`}
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
 
 const PK=[['بطاقة واحدة',7,'1040260772'],['5 بطاقات ⭐ الأكثر طلبًا',19,'142370595'],['10 بطاقات',34,'1473791747'],['25 بطاقة',55,'1937999117']];
@@ -173,19 +262,28 @@ const TMAX=3;const trials=()=>{try{return +localStorage.getItem('munassaq-card-t
 const RO=()=>ACC||trials()<TMAX?'':' readonly';
 const V=[
 ()=>`<h2>ما المناسبة؟</h2><p class="sub">اختر المناسبة، وسنقترح لك التصاميم والنص المناسب لها. وتستطيع تغيير كل شيء بعد ذلك.</p><div class="grid">${OCC.map(o=>`<button class="oc" data-occ="${o[0]}" aria-pressed="${S.occ===o[0]}">${o[1]}</button>`).join('')}</div>`,
-()=>{const oc=OCC.find(o=>o[0]===S.occ),list=S.filt==='occ'?oc[4]:ORN.map(o=>o[0]);let th='';
- list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,orn:on,pal:i,size:'s'};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
- return `<h2>اختر التصميم</h2><p class="sub">${list.length*PAL.length} تصميمًا. اضغط على أي تصميم لتراه بالحجم الكامل.</p><div class="filt"><button data-filt="occ" aria-pressed="${S.filt==='occ'}">المقترح لـ${oc[1]}</button><button data-filt="all" aria-pressed="${S.filt==='all'}">كل الزخارف (${ORN.length*PAL.length})</button></div><div class="grid">${th}</div>`},
+()=>{const oc=OCC.find(o=>o[0]===S.occ),list=S.filt==='occ'?['none',...oc[4]]:ORN.map(o=>o[0]);let lt='',th='';
+ LK.forEach(id=>{const st={...S,lay:id,orn:id==='classic'?(S.lay==='classic'?S.orn:oc[4][0]):'none',size:'s'};lt+=`<button class="th" data-lay="${id}" aria-pressed="${S.lay===id}"><div class="mini"><div data-h="1080">${card(st)}</div></div><span class="tn">${LAY[id].n}</span></button>`});
+ list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,orn:on,pal:i,size:'s',cb:'',cc:'',ca:'',ct:''};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i&&!S.cb}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
+ return `<h2>اختر التصميم</h2><p class="sub">${LK.length} شكلًا مختلفًا، ولكل شكل ${ORN.length-1} زخرفة و${PAL.length} لونًا. وتغيّر الخط واللون والحجم في الخطوة التالية.</p>
+ <h3>1. الشكل</h3><div class="grid">${lt}</div>
+ <h3>2. الزخرفة واللون</h3><div class="filt"><button data-filt="occ" aria-pressed="${S.filt==='occ'}">المقترح لـ${oc[1]}</button><button data-filt="all" aria-pressed="${S.filt==='all'}">كل الزخارف (${ORN.length*PAL.length})</button></div><div class="grid">${th}</div>`},
 ()=>`<h2>اكتب تهنئتك</h2><p class="sub">اكتب ما تريد بالضبط. اترك أي خانة فارغة لإخفائها.</p>${ACC?'':trials()<TMAX?`<div class="lock"><b>✍️ جرّب الكتابة: ${TMAX-trials()} من ${TMAX} تجارب مجانية</b>البطاقة في المعاينة عليها علامة «معاينة». بعد الشراء تُحذف العلامة، وتكتب بلا حدود، وتحفظها PDF.</div>`:lockHTML('انتهت تجاربك المجانية للكتابة')}
  <label for="i-to">إلى</label><input type="text" id="i-to" value="${esc(S.to)}"${RO()}>
  <label for="i-hl">العنوان</label><input type="text" id="i-hl" value="${esc(S.hl)}"${RO()}>
+ <label for="i-en">سطر بالإنجليزية (اختياري)</label><input type="text" id="i-en" dir="ltr" value="${esc(S.en)}"${RO()}>
  <label for="i-ms">نص التهنئة</label><textarea id="i-ms"${RO()}>${esc(S.ms)}</textarea>
  <label for="i-fr">من</label><input type="text" id="i-fr" value="${esc(S.fr)}"${RO()}>`,
 ()=>`<h2>الخط واللون والمقاس</h2>
  <h3>خط العنوان</h3><div class="opts fnt">${FH.map(f=>`<button data-fh="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fh===f[0]}">${f[1]}</button>`).join('')}</div>
  <label for="i-hs">حجم العنوان</label><input type="range" id="i-hs" min="70" max="190" value="${S.hs}">
+ <h3>ظل العنوان</h3><div class="opts">${SH.map(x=>`<button data-sh="${x[0]}" aria-pressed="${(S.sh||'none')===x[0]}">${x[1]}</button>`).join('')}</div>
  <h3>خط النص</h3><div class="opts fnt">${FB.map(f=>`<button data-fb="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fb===f[0]}">${f[1]}</button>`).join('')}</div>
- <h3>الألوان</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[1]} 55%,${p[3]} 55%)"></button>`).join('')}</div>
+ <label for="i-bs">حجم النص</label><input type="range" id="i-bs" min="30" max="64" value="${S.bs||44}">
+ <h3>خط السطر الإنجليزي</h3><div class="opts fnt">${FE.map(f=>`<button data-fe="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fe===f[0]}" dir="ltr">${f[0]}</button>`).join('')}</div>
+ <h3>الألوان الجاهزة</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[1]} 55%,${p[3]} 55%)"></button>`).join('')}</div>
+ <h3>ألوان على ذوقك</h3><div class="cols">${[['cb','الخلفية','b'],['cc','العنوان','c'],['ca','الزخرفة','a'],['ct','النص','t']].map(x=>`<label>${x[1]}<input type="color" id="i-${x[0]}" value="${KC(S)[x[2]]}"></label>`).join('')}</div>${S.cb||S.cc||S.ca||S.ct?'<p><button class="btn s" id="rcol">رجوع لألوان التصميم</button></p>':''}
+ <h3>الشكل</h3><div class="opts">${LK.map(id=>`<button data-lay="${id}" aria-pressed="${S.lay===id}">${LAY[id].n}</button>`).join('')}</div>
  <h3>الزخرفة</h3><div class="opts">${ORN.map(o=>`<button data-orn="${o[0]}" aria-pressed="${S.orn===o[0]}">${o[1]}</button>`).join('')}</div>
  <h3>المقاس</h3><div class="opts">${SIZE.map(s=>`<button data-size="${s[0]}" aria-pressed="${S.size===s[0]}">${s[1]}</button>`).join('')}</div>`,
 ()=>{if(!ACC)return `<div class="final"><h2>أعجبك التصميم؟</h2>${lockHTML('الحفظ PDF متاح بعد الشراء')}<p class="sub">اختر باقتك. كل بطاقة باسم ونص مختلف.</p>${pkHTML()}<button class="btn s" id="code2">عندي رمز دخول</button></div>`;
@@ -205,15 +303,17 @@ function go(i){S.step=Math.max(0,Math.min(4,i));view();save();if(innerWidth<900)
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});
 $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id==='next')return go(S.step+1);if(b.id==='back')return go(S.step-1);if(b.id==='dl')return pdf();if(b.id==='code2')return openGate();if(b.id==='newc'){S.to='إلى: ';S.edited=1;return go(2)}
- if(d.occ){const o=OCC.find(x=>x[0]===d.occ);S.occ=d.occ;if(!S.edited){S.hl=o[2];S.ms=o[3]}S.orn=o[4][0];S.filt='occ'}
+ if(b.id==='next')return go(S.step+1);if(b.id==='back')return go(S.step-1);if(b.id==='dl')return pdf();if(b.id==='code2')return openGate();if(b.id==='newc'){S.to='إلى: ';S.edited=1;return go(2)}if(b.id==='rcol'){S.cb=S.cc=S.ca=S.ct='';view();return upd()}
+ if(d.occ){const o=OCC.find(x=>x[0]===d.occ);S.occ=d.occ;if(!S.edited){S.hl=o[2];S.ms=o[3];S.en=EN[o[0]]}S.orn=S.lay==='classic'?o[4][0]:'none';S.filt='occ'}
+ else if(d.lay){S.lay=d.lay;S.orn=d.lay==='classic'?OCC.find(o=>o[0]===S.occ)[4][0]:'none'}
+ else if(d.sh)S.sh=d.sh;else if(d.fe)S.fe=d.fe;
  else if(d.filt)S.filt=d.filt;
- else if(d.orn&&d.pal!==undefined){S.orn=d.orn;S.pal=+d.pal}
- else if(d.orn)S.orn=d.orn;else if(d.pal!==undefined)S.pal=+d.pal;
+ else if(d.orn&&d.pal!==undefined){S.orn=d.orn;S.pal=+d.pal;S.cb=S.cc=S.ca=S.ct=''}
+ else if(d.orn)S.orn=d.orn;else if(d.pal!==undefined){S.pal=+d.pal;S.cb=S.cc=S.ca=S.ct=''}
  else if(d.fh)S.fh=d.fh;else if(d.fb)S.fb=d.fb;else if(d.size)S.size=d.size;else return;
  const y=$('panel').scrollTop;view();upd();
 });
-$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;if(!ACC&&id!=='i-hs'&&trials()>=TMAX)return;const k=id.slice(2);S[k]=k==='hs'?+e.target.value:e.target.value;if(k!=='hs')S.edited=1;upd()});
+$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;const free=/^i-(hs|bs|cb|cc|ca|ct)$/.test(id);if(!ACC&&!free&&trials()>=TMAX)return;const k=id.slice(2);S[k]=(k==='hs'||k==='bs')?+e.target.value:e.target.value;if(!free)S.edited=1;upd()});
 
 let dlApi=null;
 async function pdf(){
@@ -238,11 +338,11 @@ async function pdf(){
 function save(){try{localStorage.setItem('munassaq-card',JSON.stringify(S))}catch(e){}}
 function start(saved){
  let s=saved&&saved.occ?saved:null;if(!s){try{s=JSON.parse(localStorage.getItem('munassaq-card')||'null')}catch(e){}}
- if(s&&s.occ&&O[s.orn])S={...S,...s};
+ if(s&&s.occ&&O[s.orn]){const hadEn='en' in s;S={...S,...s};if(!hadEn)S.en=EN[S.occ]||''}
  boot();
 }
 let RAN=0;function run(){$('pv').hidden=!!ACC;if(RAN){view();preview();return}RAN=1;view();preview();ro.observe($('paper'))}
-const EK=()=>'c|'+S.orn+'|'+S.size;
+const EK=()=>'c|'+(S.lay&&S.lay!=='classic'?S.lay+'|':'')+S.orn+'|'+S.size;
 {const v3=V[3],v4=V[4];V[3]=()=>v3()+MED.cta('تريد لمسة خاصة؟');V[4]=()=>{const h=v4();return ACC?h.replace('<button class="btn" id="dl"',MED.cta('قبل الحفظ: لمسة أخيرة على مزاجك')+'<button class="btn" id="dl"'):h}}
 MED.init({tool:'cards',canAdd:()=>!!ACC,onBuy:()=>{MED.toggle(false);go(4)},colors:()=>{const p=PAL[S.pal];return [p[4],p[3],p[2],p[1]]},textSize:56});
 function openGate(){$('gate').hidden=false;$('gerr').textContent='';$('gcode').focus()}
@@ -260,7 +360,7 @@ $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gcode'
  if(!a&&({'133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'ar','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'bi'})[await sha(norm(v))]){location.replace('../cv/?k='+encodeURIComponent(v));return}
  if(!a){$('gerr').textContent='الرمز غير صحيح. تأكد منه كما وصلك، أو تواصل معنا.';return}
  ACC=a;try{localStorage.setItem('munassaq-cards-key',norm(v))}catch(e){};$('gate').hidden=true;run()});
-$('panel').addEventListener('change',e=>{if(ACC||!/^i-(to|hl|ms|fr)$/.test(e.target.id))return;try{localStorage.setItem('munassaq-card-trials',trials()+1)}catch(x){}if(trials()>=TMAX&&S.step===2)view()});
+$('panel').addEventListener('change',e=>{if(/^i-c[bcat]$/.test(e.target.id)){view();return}if(ACC||!/^i-(to|hl|en|ms|fr)$/.test(e.target.id))return;try{localStorage.setItem('munassaq-card-trials',trials()+1)}catch(x){}if(trials()>=TMAX&&S.step===2)view()});
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{});
