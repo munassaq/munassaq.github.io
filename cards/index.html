@@ -95,7 +95,9 @@ input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
 .card .gb{gap:30px}
 .card .en{font:400 calc(var(--hs)*.42px)/1.25 var(--fe);color:var(--a);direction:ltr;margin-top:-12px}
 .card .hl{text-shadow:var(--shd)}
-.card .ms{font-size:calc(var(--bs)*1px)}
+.card .ms{font-size:calc(var(--bs)*var(--af,1)*1px)}
+.card .hl{font-size:calc(var(--hs)*var(--af,1)*1px)}
+.card .qrb{position:absolute;z-index:3;left:44px;bottom:44px;background:#fff;padding:12px 12px 6px;border-radius:16px;line-height:0;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}.card .qrb span{display:block;font:700 20px/1.6 var(--fb);color:#222;margin-top:4px}
 .card .bgt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--hs)*3.1px)/1 var(--fh);color:var(--c);opacity:.07;white-space:nowrap;transform:rotate(-10deg);pointer-events:none}
 .card .inv .to,.card .inv .hl,.card .inv .ms,.card .inv .fr,.card .inv .en{color:var(--b)}
 .card .inv .dv{background:var(--b);opacity:.7}
@@ -159,6 +161,7 @@ input[readonly],textarea[readonly]{opacity:.6;cursor:not-allowed}
   <div class="stage"><div class="paper" id="paper"></div><p class="cap" id="cap"></p></div>
 </main>
 <script src="../ed.js"></script>
+<script src="../qr.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -245,15 +248,24 @@ function setUsed(u){try{localStorage.setItem(usedKey(),JSON.stringify(u))}catch(
 const fp=st=>[st.to,st.hl,st.ms,st.fr].map(x=>String(x||'').replace(/\s+/g,' ').trim()).join('|');
 let S={lay:'classic',fe:'Great Vibes',en:'Eid Mubarak',bs:44,sh:'none',cb:'',cc:'',ca:'',ct:'',occ:'eid',orn:'lantern',pal:1,size:'p',fh:'Aref Ruqaa',fb:'Tajawal',hs:120,to:'إلى: عائلتي الغالية',hl:OCC[0][2],ms:OCC[0][3],fr:'من: أحمد وعائلته',step:0,filt:'occ',edited:0};
 const H=()=>SIZE.find(s=>s[0]===S.size)[2];
+const QRC=new Map();
+function qrLink(st){const w=String(st.qrl||'').trim();if(!w||typeof qrcode==='undefined')return '';return /^[a-z][a-z0-9+.-]*:/i.test(w)?w:'https://'+w}
+function qrSVG(text,size){let v=QRC.get(text);if(!v){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;v={n,d};QRC.set(text,v)}
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${v.n} ${v.n}" shape-rendering="crispEdges"><rect width="${v.n}" height="${v.n}" fill="#fff"/><path d="${v.d}" fill="#000"/></svg>`}
+function qrBox(st,h){const t=qrLink(st);return t?`<div class="qrb">${qrSVG(t,h>1500?200:160)}<span>امسح الرمز</span></div>`:''}
+function cardBad(el){const r=el.getBoundingClientRect(),k=r.width/1080,m=40*k,q=el.querySelector('.qrb'),qr=q&&q.getBoundingClientRect();let bad=0;
+ el.querySelectorAll('.tx .to,.tx .hl,.tx .en,.tx .ms,.tx .fr').forEach(e=>{const g=document.createRange();g.selectNodeContents(e);for(const x of g.getClientRects()){if(x.width<1)continue;if(x.top<r.top+m||x.bottom>r.bottom-m)bad=1;if(qr&&x.left<qr.right+8*k&&x.right>qr.left-8*k&&x.top<qr.bottom+8*k&&x.bottom>qr.top-8*k)bad=1}});return bad}
 function card(st){
  const h=SIZE.find(s=>s[0]===st.size)[2],k=KC(st),lay=LAY[st.lay]?st.lay:'classic',L=LAY[lay],i=L.i||'',sh=(SH.find(x=>x[0]===st.sh)||SH[0])[2],orn=O[st.orn]?st.orn:'none';
- return `<div class="card L-${lay}" style="height:${h}px;--b:${k.b};--c:${k.c};--a:${k.a};--t:${k.t};--fh:'${st.fh}',Amiri,serif;--fb:'${st.fb}',Tajawal,sans-serif;--fe:'${st.fe||'Great Vibes'}',serif;--hs:${st.hs};--bs:${st.bs||44};--shd:${sh}"><svg class="lb" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${L.bg(h,k)}</svg>${orn==='none'?'':`<svg class="o" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${O[orn](h,k.c,k.a,k.b)}</svg>`}${L.big?`<div class="bgt" aria-hidden="true">${esc(st.hl)}</div>`:''}<div class="tx${i==='ab'?' inv':''}" style="${orn==='grad'&&lay==='classic'?'padding-top:260px':''}"><div class="ga${i==='a'?' inv':''}">${st.to?`<div class="to">${esc(st.to)}</div>`:''}<div class="hl">${esc(st.hl)}</div>${st.en?`<div class="en">${esc(st.en)}</div>`:''}</div><div class="gb${i==='b'?' inv':''}"><div class="dv"></div><div class="ms">${esc(st.ms)}</div>${st.fr?`<div class="fr">${esc(st.fr)}</div>`:''}</div></div></div>`;
+ return `<div class="card L-${lay}" style="height:${h}px;--b:${k.b};--c:${k.c};--a:${k.a};--t:${k.t};--fh:'${st.fh}',Amiri,serif;--fb:'${st.fb}',Tajawal,sans-serif;--fe:'${st.fe||'Great Vibes'}',serif;--hs:${st.hs};--bs:${st.bs||44};--af:${st._af||1};--shd:${sh}"><svg class="lb" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${L.bg(h,k)}</svg>${orn==='none'?'':`<svg class="o" viewBox="0 0 1080 ${h}" preserveAspectRatio="none">${O[orn](h,k.c,k.a,k.b)}</svg>`}${L.big?`<div class="bgt" aria-hidden="true">${esc(st.hl)}</div>`:''}<div class="tx${i==='ab'?' inv':''}" style="${orn==='grad'&&lay==='classic'?'padding-top:260px':''}"><div class="ga${i==='a'?' inv':''}">${st.to?`<div class="to">${esc(st.to)}</div>`:''}<div class="hl">${esc(st.hl)}</div>${st.en?`<div class="en">${esc(st.en)}</div>`:''}</div><div class="gb${i==='b'?' inv':''}"><div class="dv"></div><div class="ms">${esc(st.ms)}</div>${st.fr?`<div class="fr">${esc(st.fr)}</div>`:''}</div></div>${qrBox(st,h)}</div>`;
 }
 function fit(box){const i=box.firstElementChild;if(!i)return;const w=box.clientWidth,h=+i.dataset.h;i.style.transform=`scale(${w/1080})`;box.style.height=(h*w/1080)+'px'}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
-function preview(){const pp=$('paper');pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
+function preview(){const pp=$('paper');S._af=1;pp.innerHTML=`<div data-h="${H()}">${card(S)}</div>`+(ACC?'':'<i class="wm"></i>');fit(pp);
+ {const el=pp.querySelector('.card');while(el&&S._af>0.62&&cardBad(el)){S._af=Math.round((S._af-0.04)*100)/100;el.style.setProperty('--af',S._af)}}MED.mount([[pp.firstElementChild.firstElementChild,EK()]]);
  $('cap').textContent=`${(LAY[S.lay]||LAY.classic).n} • ${(ORN.find(o=>o[0]===S.orn)||['','بدون زخرفة'])[1]} • ${S.cb||S.cc||S.ca||S.ct?'ألوان مخصصة':PAL[S.pal][0]}`}
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
+try{document.fonts.addEventListener('loadingdone',()=>upd());document.fonts.ready.then(()=>upd())}catch(e){}
 
 const PK=[['بطاقة واحدة',7,'1040260772'],['5 بطاقات ⭐ الأكثر طلبًا',19,'142370595'],['10 بطاقات',34,'1473791747'],['25 بطاقة',55,'1937999117']];
 const pkHTML=()=>`<div class="pk">${PK.map(k=>`<a href="https://mnssq.com/?product_id=${k[2]}" class="${k[1]===19?'hot':''}">${k[0]}<span>${k[1]} ر.س</span></a>`).join('')}</div>`;
@@ -263,8 +275,8 @@ const RO=()=>ACC||trials()<TMAX?'':' readonly';
 const V=[
 ()=>`<h2>ما المناسبة؟</h2><p class="sub">اختر المناسبة، وسنقترح لك التصاميم والنص المناسب لها. وتستطيع تغيير كل شيء بعد ذلك.</p><div class="grid">${OCC.map(o=>`<button class="oc" data-occ="${o[0]}" aria-pressed="${S.occ===o[0]}">${o[1]}</button>`).join('')}</div>`,
 ()=>{const oc=OCC.find(o=>o[0]===S.occ),list=S.filt==='occ'?['none',...oc[4]]:ORN.map(o=>o[0]);let lt='',th='';
- LK.forEach(id=>{const st={...S,lay:id,orn:id==='classic'?(S.lay==='classic'?S.orn:oc[4][0]):'none',size:'s'};lt+=`<button class="th" data-lay="${id}" aria-pressed="${S.lay===id}"><div class="mini"><div data-h="1080">${card(st)}</div></div><span class="tn">${LAY[id].n}</span></button>`});
- list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,orn:on,pal:i,size:'s',cb:'',cc:'',ca:'',ct:''};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i&&!S.cb}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
+ LK.forEach(id=>{const st={...S,qrl:'',_af:1,lay:id,orn:id==='classic'?(S.lay==='classic'?S.orn:oc[4][0]):'none',size:'s'};lt+=`<button class="th" data-lay="${id}" aria-pressed="${S.lay===id}"><div class="mini"><div data-h="1080">${card(st)}</div></div><span class="tn">${LAY[id].n}</span></button>`});
+ list.forEach(on=>PAL.forEach((p,i)=>{const st={...S,qrl:'',_af:1,orn:on,pal:i,size:'s',cb:'',cc:'',ca:'',ct:''};th+=`<button class="th" data-orn="${on}" data-pal="${i}" aria-pressed="${S.orn===on&&S.pal===i&&!S.cb}" aria-label="${ORN.find(o=>o[0]===on)[1]} ${p[0]}"><div class="mini"><div data-h="1080">${card(st)}</div></div></button>`}));
  return `<h2>اختر التصميم</h2><p class="sub">${LK.length} شكلًا مختلفًا، ولكل شكل ${ORN.length-1} زخرفة و${PAL.length} لونًا. وتغيّر الخط واللون والحجم في الخطوة التالية.</p>
  <h3>1. الشكل</h3><div class="grid">${lt}</div>
  <h3>2. الزخرفة واللون</h3><div class="filt"><button data-filt="occ" aria-pressed="${S.filt==='occ'}">المقترح لـ${oc[1]}</button><button data-filt="all" aria-pressed="${S.filt==='all'}">كل الزخارف (${ORN.length*PAL.length})</button></div><div class="grid">${th}</div>`},
@@ -273,7 +285,8 @@ const V=[
  <label for="i-hl">العنوان</label><input type="text" id="i-hl" value="${esc(S.hl)}"${RO()}>
  <label for="i-en">سطر بالإنجليزية (اختياري)</label><input type="text" id="i-en" dir="ltr" value="${esc(S.en)}"${RO()}>
  <label for="i-ms">نص التهنئة</label><textarea id="i-ms"${RO()}>${esc(S.ms)}</textarea>
- <label for="i-fr">من</label><input type="text" id="i-fr" value="${esc(S.fr)}"${RO()}>`,
+ <label for="i-fr">من</label><input type="text" id="i-fr" value="${esc(S.fr)}"${RO()}>
+ <h3>رمز QR (اختياري)</h3><label for="i-qrl">رابط فيديو أو رسالة صوتية، أو موقع الحفل، أو أي رابط</label><input type="url" id="i-qrl" dir="ltr" value="${esc(S.qrl||'')}"${RO()}><button type="button" class="btn s" id="rmqr" style="margin-top:8px"${S.qrl?'':' hidden'}>حذف الرمز</button><p style="font-size:14px;opacity:.75;margin:4px 0 0">اتركه فارغًا إذا لا تريد رمزًا. يظهر الرمز في زاوية البطاقة، ومن يصوّره بجواله يفتح الرابط.</p>`,
 ()=>`<h2>الخط واللون والمقاس</h2>
  <h3>خط العنوان</h3><div class="opts fnt">${FH.map(f=>`<button data-fh="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fh===f[0]}">${f[1]}</button>`).join('')}</div>
  <label for="i-hs">حجم العنوان</label><input type="range" id="i-hs" min="70" max="190" value="${S.hs}">
@@ -303,7 +316,7 @@ function go(i){S.step=Math.max(0,Math.min(4,i));view();save();if(innerWidth<900)
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});
 $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id==='next')return go(S.step+1);if(b.id==='back')return go(S.step-1);if(b.id==='dl')return pdf();if(b.id==='code2')return openGate();if(b.id==='newc'){S.to='إلى: ';S.edited=1;return go(2)}if(b.id==='rcol'){S.cb=S.cc=S.ca=S.ct='';view();return upd()}
+ if(b.id==='next')return go(S.step+1);if(b.id==='back')return go(S.step-1);if(b.id==='dl')return pdf();if(b.id==='rmqr'){S.qrl='';go(S.step);return upd()}if(b.id==='code2')return openGate();if(b.id==='newc'){S.to='إلى: ';S.edited=1;return go(2)}if(b.id==='rcol'){S.cb=S.cc=S.ca=S.ct='';view();return upd()}
  if(d.occ){const o=OCC.find(x=>x[0]===d.occ);S.occ=d.occ;if(!S.edited){S.hl=o[2];S.ms=o[3];S.en=EN[o[0]]}S.orn=S.lay==='classic'?o[4][0]:'none';S.filt='occ'}
  else if(d.lay){S.lay=d.lay;S.orn=d.lay==='classic'?OCC.find(o=>o[0]===S.occ)[4][0]:'none'}
  else if(d.sh)S.sh=d.sh;else if(d.fe)S.fe=d.fe;
@@ -313,7 +326,7 @@ $('panel').addEventListener('click',e=>{
  else if(d.fh)S.fh=d.fh;else if(d.fb)S.fb=d.fb;else if(d.size)S.size=d.size;else return;
  const y=$('panel').scrollTop;view();upd();
 });
-$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;const free=/^i-(hs|bs|cb|cc|ca|ct)$/.test(id);if(!ACC&&!free&&trials()>=TMAX)return;const k=id.slice(2);S[k]=(k==='hs'||k==='bs')?+e.target.value:e.target.value;if(!free)S.edited=1;upd()});
+$('panel').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('i-'))return;const free=/^i-(hs|bs|cb|cc|ca|ct)$/.test(id);if(!ACC&&!free&&trials()>=TMAX)return;const k=id.slice(2);S[k]=(k==='hs'||k==='bs')?+e.target.value:e.target.value;if(!free)S.edited=1;upd();if(id==='i-qrl'){const r=$('rmqr');if(r)r.hidden=!e.target.value.trim()}});
 
 let dlApi=null;
 async function pdf(){
