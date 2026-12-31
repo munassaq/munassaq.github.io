@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:22px;p
 .cap{margin:0 0 6px}
 .opts.prof button{display:inline-flex;align-items:center;gap:6px}
 .bc.v{width:600px;height:1080px}
-.bc.v .nm{font-size:56px}.bc.v .ti{font-size:32px}.bc.v .co{font-size:28px}.bc.v .ct{font-size:26px}
+.bc.v .nm{font-size:calc(56px*var(--ns,1))}.bc.v .ti{font-size:calc(32px*var(--ts,1))}.bc.v .co{font-size:calc(28px*var(--ts,1))}.bc.v .ct{font-size:calc(26px*var(--ts,1))}
 .mini>div,.paper>div{position:absolute;top:0;left:0;transform-origin:top left}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
@@ -82,10 +82,15 @@ h3{margin:18px 0 8px;font-size:16px}
 /* business card 1080x600 */
 .bc{width:1080px;height:600px;position:relative;overflow:hidden;background:var(--b);color:var(--t);font-family:var(--f)}
 .bc svg.o{position:absolute;inset:0;width:100%;height:100%}
-.bc .nm{font-weight:800;font-size:64px;line-height:1.15;color:var(--h)}
-.bc .ti{font-size:34px;color:var(--a);font-weight:700;margin-top:6px}
-.bc .co{font-size:30px;opacity:.85;margin-top:4px}
-.bc .ct{display:grid;gap:10px;font-size:28px}
+.bc .nm{font-weight:800;font-size:calc(64px*var(--ns,1));line-height:1.15;color:var(--h);text-shadow:var(--shd,none)}
+.bc .ti{font-size:calc(34px*var(--ts,1));color:var(--a);font-weight:700;margin-top:6px}
+.bc .co{font-size:calc(30px*var(--ts,1));opacity:.85;margin-top:4px}
+.bc .ct{display:grid;gap:10px;font-size:calc(28px*var(--ts,1))}
+.bc .big{position:absolute;font:800 560px/1 var(--f);color:var(--a);opacity:.13;pointer-events:none}
+.bc .mk .nm{display:inline-block;background:linear-gradient(transparent 60%,var(--mk) 60%);padding:0 8px}
+.bc .chp .ct div,.bc .chp.ct div{background:var(--chp);border-radius:999px;padding:6px 24px 6px 6px}
+.bc[dir=ltr] .chp .ct div,.bc[dir=ltr] .chp.ct div{padding:6px 6px 6px 24px}
+.bc .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px}
 .bc .ct div{display:flex;align-items:center;gap:14px}
 .bc .ct i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--a);color:var(--b);display:inline-grid;place-items:center;font-size:20px;flex:none}
 .bc .ct span{direction:ltr;unicode-bidi:isolate}
@@ -150,8 +155,10 @@ const PAL=[
  ['برتقالي','#FFFFFF','#33261C','#F07B1C','#3A2A1E','#3A2A1E'],
  ['قهوة','#F3EBE1','#3D2B1F','#B07A47','#3D2B1F','#5B3E2B']];
 const FONTS=MED.FONTS;
-const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة'],['gradient','تدرّج عصري'],['blob','دوائر ناعمة'],['glass','بطاقة عائمة'],['bold','عنوان عريض']];
-const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة'],['vgradient','تدرّج عصري'],['vblob','دوائر ناعمة']];
+const LAYH=[['split','لوح جانبي'],['band','شريط علوي'],['center','متوسّط'],['corner','زاوية مائلة'],['frame','إطار ذهبي'],['najdi','نقش نجدي'],['minimal','بسيط'],['dots','نقاط'],['wave','موجة'],['geo','هندسي'],['stripe','شريط مائل'],['arch','قوس'],['half','نصف دائرة'],['lines','خطوط ناعمة'],['badge','شارة'],['ribbon','شريطة'],['gradient','تدرّج عصري'],['blob','دوائر ناعمة'],['glass','بطاقة عائمة'],['bold','عنوان عريض'],
+ ['letter','حرف كبير'],['dark','فخم داكن'],['chips','كبسولات'],['cols','أعمدة'],['frame2','إطار ملوّن'],['brutal','ظل صلب'],['sunrise','شروق'],['mosaic','فسيفساء'],['marker','قلم تحديد'],['ticket','تذكرة'],['half2','نصفان'],['strip','شريط سفلي']];
+const LAYV=[['vtop','لوح علوي'],['vbottom','لوح سفلي'],['vframe','إطار ذهبي'],['vnajdi','نقش نجدي'],['vside','شريط جانبي'],['vwave','موجة'],['varch','قوس'],['vgeo','هندسي'],['vminimal','بسيط'],['vcircle','دائرة'],['vgradient','تدرّج عصري'],['vblob','دوائر ناعمة'],
+ ['vdark','فخم داكن'],['vhalf','نصف ملوّن'],['vletter','حرف كبير'],['vsunrise','شروق'],['vmosaic','فسيفساء'],['vticket','تذكرة'],['vchips','كبسولات'],['vbrutal','ظل صلب']];
 const LAYS=()=>S.orient==='v'?LAYV:LAYH;
 const allLay=()=>[...LAYH,...LAYV];
 /* professions: id, name, ar title, en title, ar company, en company, icon */
@@ -230,7 +237,7 @@ function markHTML(st,side,size,col,op){const d=side==='en'?st.en:st.ar,pr=PR(st.
  const ch=(d.company||d.name||'م').trim().charAt(0);return `<div class="lg" style="width:${size}px;height:${size}px;${o}"><span class="mono" style="font-size:${size*.62}px;color:${c}">${esc(ch)}</span></div>`}
 function logoHTML(st,side,size,col){if(st.showLogo===0)return '';const z=Math.round(size*(st.lgsz||100)/100);
  return `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;overflow:visible">${markHTML(st,side,z,col,(st.lgop??100)/100)}</div>`}
-function bgLogo(st,side,W,H){if(!st.bgLogo||st.bgLogo==='none')return '';const a=PAL[st.pal][3],z=Math.round(Math.min(W,H)*(st.bgsz||80)/100),op=(st.bgop||12)/100,isR=side!=='en';
+function bgLogo(st,side,W,H){if(!st.bgLogo||st.bgLogo==='none')return '';const a=P(st)[3],z=Math.round(Math.min(W,H)*(st.bgsz||80)/100),op=(st.bgop||12)/100,isR=side!=='en';
  const pos=st.bgLogo==='corner'?`${isR?'left':'right'}:${-z*.18}px;bottom:${-z*.18}px`:`left:${(W-z)/2}px;top:${(H-z)/2}px`;
  return `<div class="ab" style="${pos};width:${z}px;height:${z}px;display:grid;place-items:center;pointer-events:none">${markHTML(st,side,z,a,op)}</div>`}
 function who(d){return `<div class="nm">${esc(d.name)}</div><div class="ti">${esc(d.title)}</div>${d.company?`<div class="co">${esc(d.company)}</div>`:''}`}
@@ -238,14 +245,18 @@ function contacts(st,d,inline){const it=[['phone',st.phone],['email',st.email],[
  return `<div class="ct"${inline?' style="display:contents"':''}>${it.map(([k,v])=>`<div><i>${ICON[k]}</i>${k==='city'?esc(v):`<span>${esc(v)}</span>`}</div>`).join('')}</div>`}
 const mir=(isR,x,w=1080)=>isR?x:w-x;
 function bc(st,side){return st.orient==='v'?bcV(st,side):bcH(st,side)}
-function vars(st){const [,b,t,a,h]=PAL[st.pal];return `--b:${b};--t:${t};--a:${a};--h:${h};--f:'${st.font}',Tajawal,sans-serif`}
-function logoSide(st,W,H){const [,,,a,,pn]=PAL[st.pal],d2=st.ar;
+const BSH=[['none','بدون','none'],['soft','ناعم','0 4px 12px rgba(0,0,0,.35)'],['hard','بارز','4px 4px 0 var(--a)'],['glow','توهّج','0 0 18px var(--a)']];
+const rgba=(h,al)=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${al})`};
+function P(st){const p=PAL[st.pal]||PAL[0];return [p[0],st.cb||p[1],st.ct||p[2],st.ca||p[3],st.ch||p[4],st.cp||p[5]]}
+function vars(st,side){const [,b,t,a,h]=P(st),f=side==='en'&&st.fe?`'${st.fe}','${st.font}'`:`'${st.font}'`,sh=(BSH.find(x=>x[0]===st.shd)||BSH[0])[2];
+ return `--b:${b};--t:${t};--a:${a};--h:${h};--f:${f},Tajawal,sans-serif;--ns:${(st.ns||100)/100};--ts:${(st.ts||100)/100};--shd:${sh};--mk:${rgba(a,.35)};--chp:${rgba(a,.16)}`}
+function logoSide(st,W,H){const [,,,a,,pn]=P(st),d2=st.ar;
  return `<div class="bc" dir="rtl" style="${vars(st)};--b:${pn};width:${W}px;height:${H}px;display:grid;place-items:center;text-align:center">
   <svg class="o" viewBox="0 0 ${W} ${H}"><rect x="30" y="30" width="${W-60}" height="${H-60}" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/></svg>
   <div style="position:relative;display:grid;justify-items:center;gap:18px;padding:0 50px">${markHTML(st,'ar',220,a,1)}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
 function bcH(st,side){
  if(side==='logo')return logoSide(st,1080,600);
- const [,b,t,a,h,pn]=PAL[st.pal],d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
+ const [,b,t,a,h,pn]=P(st),d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
  const isR=dir==='rtl',S0=isR?'right':'left',E0=isR?'left':'right',m=x=>mir(isR,x);
  const info=(top,w)=>`<div class="ab" style="${S0}:70px;top:${top}px;width:${w}px">${who(d)}<div class="ln"></div>${contacts(st,d)}</div>`;
  let bg='',body='',ov='';const uid='u'+Math.random().toString(36).slice(2,7);
@@ -304,13 +315,37 @@ function bcH(st,side){
  case 'bold':bg=`<rect x="${isR?380:0}" y="0" width="700" height="290" fill="${pn}"/><rect x="${isR?380:0}" y="290" width="700" height="10" fill="${a}"/>`;
   body=`<div class="ab" style="${S0}:70px;top:55px;width:600px;--h:#fff">${who(d).replace('class="co"','class="co" style="color:#fff"')}</div>
   <div class="ab" style="${S0}:70px;top:340px;width:620px">${contacts(st,d)}</div><div class="ab" style="${E0}:80px;top:200px">${logoHTML(st,side,190)}</div>`;break;
+ case 'letter':{const ch=esc((d.name||'م').trim().charAt(0));bg=`<rect y="586" width="1080" height="14" fill="${a}"/>`;
+  body=`<div class="big" style="${E0}:40px;top:-40px">${ch}</div><div class="ab" style="${E0}:80px;top:60px">${logoHTML(st,side,120)}</div>`+info(80,620);break}
+ case 'dark':ov=`;--b:${pn};--t:#ECE7DC;--h:#fff`;bg=`<rect x="60" y="40" width="960" height="2" fill="${a}"/><rect x="60" y="48" width="960" height="1" fill="${a}" opacity=".6"/><rect x="60" y="551" width="960" height="1" fill="${a}" opacity=".6"/><rect x="60" y="558" width="960" height="2" fill="${a}"/><rect x="528" y="28" width="24" height="24" fill="${a}" transform="rotate(45 540 40)"/><rect x="528" y="547" width="24" height="24" fill="${a}" transform="rotate(45 540 559)"/>`;
+  body=`<div class="ab" style="left:0;right:0;top:80px;display:grid;justify-items:center;text-align:center">${logoHTML(st,side,100,a)}<div style="margin-top:8px">${who(d)}</div></div><div class="ab row" style="left:60px;right:60px;top:440px">${contacts(st,d,1)}</div>`;break;
+ case 'chips':bg=`<circle cx="${m(60)}" cy="60" r="180" fill="${a}" opacity=".15"/><circle cx="${m(60)}" cy="60" r="110" fill="${pn}" opacity=".9"/>`;
+  body=`<div class="ab" style="${E0}:30px;top:20px;width:150px;height:130px;display:grid;place-items:center">${logoHTML(st,side,90,'#fff')}</div><div class="ab" style="${S0}:70px;top:60px;width:700px">${who(d)}</div><div class="ab chp" style="${S0}:70px;top:300px;width:960px;display:flex;flex-wrap:wrap;gap:14px 16px">${contacts(st,d,1)}</div>`;break;
+ case 'cols':bg=`<rect x="${m(560)-2}" y="80" width="4" height="440" fill="${a}"/><rect y="0" width="1080" height="12" fill="${pn}"/>`;
+  body=`<div class="ab" style="${S0}:70px;top:90px;width:440px">${logoHTML(st,side,100)}<div style="margin-top:18px">${who(d)}</div></div><div class="ab" style="${E0}:70px;top:0;height:600px;width:420px;display:flex;align-items:center">${contacts(st,d)}</div>`;break;
+ case 'frame2':bg=`<rect x="40" y="70" width="1000" height="490" rx="40" fill="none" stroke="${pn}" stroke-width="14"/><circle cx="540" cy="70" r="70" fill="${b}" stroke="${a}" stroke-width="6"/>`;
+  body=`<div class="ab" style="left:440px;top:0;width:200px;height:140px;display:grid;place-items:center">${logoHTML(st,side,90)}</div><div class="ab" style="left:0;right:0;top:170px;text-align:center">${who(d)}</div><div class="ab row" style="left:90px;right:90px;top:420px">${contacts(st,d,1)}</div>`;break;
+ case 'brutal':{const id='p'+uid;bg=`<defs><pattern id="${id}" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2.5" fill="${pn}" opacity=".35"/></pattern></defs><rect width="1080" height="600" fill="url(#${id})"/>`;
+  body=`<div class="ab" style="left:50px;top:45px;width:950px;height:480px;background:var(--b);border:5px solid var(--h);box-shadow:24px 24px 0 var(--a)"></div><div class="ab" style="${E0}:110px;top:190px">${logoHTML(st,side,160)}</div>`+info(90,600).replace(`${S0}:70px`,`${S0}:100px`);break}
+ case 'sunrise':bg=[400,320,240,160].map((r,i)=>`<circle cx="${m(0)}" cy="600" r="${r}" fill="${i%2?a:pn}" opacity="${i%2?.55:1}"/>`).join('');
+  body=`<div class="ab" style="${E0}:40px;bottom:40px;width:150px;height:150px;display:grid;place-items:center">${logoHTML(st,side,110,'#fff')}</div>`+info(60,560);break;
+ case 'mosaic':{let q='';const X=isR?0:720;for(let i=0;i<6;i++)for(let j=0;j<10;j++){const k=(i*7+j*13)%5;q+=`<rect x="${X+i*60}" y="${j*60}" width="60" height="60" fill="${k===1?a:pn}" opacity="${[1,.9,.75,.55,.85][k]}"/>`}
+  bg=q;body=`<div class="ab" style="${E0}:90px;top:200px;width:180px;height:200px;background:var(--b);border-radius:24px;display:grid;place-items:center">${logoHTML(st,side,140)}</div>`+info(70,580);break}
+ case 'marker':bg=`<rect x="${isR?1040:0}" y="0" width="40" height="600" fill="${pn}"/>`;
+  body=`<div class="ab mk" style="${S0}:90px;top:70px;width:820px">${who(d)}</div><div class="ab" style="${S0}:90px;top:340px;width:600px">${contacts(st,d)}</div><div class="ab" style="${E0}:90px;bottom:60px">${logoHTML(st,side,150)}</div>`;break;
+ case 'ticket':{const X=isR?300:780;bg=`<rect x="${isR?0:780}" width="300" height="600" fill="${pn}"/><line x1="${X}" y1="40" x2="${X}" y2="560" stroke="${a}" stroke-width="4" stroke-dasharray="14 12"/><circle cx="${X}" cy="0" r="34" fill="${b}"/><circle cx="${X}" cy="600" r="34" fill="${b}"/>`;
+  body=`<div class="ab" style="${E0}:0;top:0;width:300px;height:600px;display:grid;place-items:center">${logoHTML(st,side,170,a)}</div>`+info(70,600);break}
+ case 'half2':ov=``;bg=`<rect x="${isR?540:0}" width="540" height="600" fill="${pn}"/><rect x="${isR?532:540}" width="8" height="600" fill="${a}"/>`;
+  body=`<div class="ab" style="${S0}:60px;top:0;height:600px;width:440px;display:flex;flex-direction:column;justify-content:center;--h:#fff;color:#fff">${who(d)}</div><div class="ab" style="${E0}:60px;top:60px;width:420px">${logoHTML(st,side,120)}<div style="margin-top:26px">${contacts(st,d)}</div></div>`;break;
+ case 'strip':bg=`<rect y="440" width="1080" height="160" fill="${pn}"/><rect y="440" width="1080" height="8" fill="${a}"/>`;
+  body=`<div class="ab" style="${S0}:70px;top:70px;width:700px">${who(d)}</div><div class="ab" style="${E0}:70px;top:60px">${logoHTML(st,side,150)}</div><div class="ab" style="left:60px;right:60px;top:470px;height:110px;display:flex;flex-wrap:wrap;align-content:center;gap:12px 40px;color:#fff">${contacts(st,d,1)}</div>`;break;
  }
- return `<div class="bc" dir="${dir}" style="${vars(st)}${ov}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${bgLogo(st,side,1080,600)}${body}</div>`;
+ return `<div class="bc" dir="${dir}" style="${vars(st,side)}${ov}"><svg class="o" viewBox="0 0 1080 600">${bg}</svg>${bgLogo(st,side,1080,600)}${body}</div>`;
 }
 /* vertical 600x1080 */
 function bcV(st,side){
  if(side==='logo')return logoSide(st,600,1080);
- const [,b,t,a,h,pn]=PAL[st.pal],d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay,isR=dir==='rtl';
+ const [,b,t,a,h,pn]=P(st),d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay,isR=dir==='rtl';
  const C=(top,extra='')=>`<div class="ab" style="left:40px;right:40px;top:${top}px;text-align:center;${extra}">${who(d)}<div class="ln" style="margin:20px auto"></div></div>`;
  const K=(top,extra='')=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center;${extra}"><div class="ct" style="display:inline-grid">${contacts(st,d).replace(/^<div class="ct">|<\/div>$/g,'')}</div></div>`;
  const LG=(top,size,col)=>`<div class="ab" style="left:0;right:0;top:${top}px;display:grid;justify-items:center">${logoHTML(st,side,size,col)}</div>`;
@@ -330,8 +365,18 @@ function bcV(st,side){
  case 'vcircle':bg=`<circle cx="300" cy="60" r="330" fill="${pn}"/><circle cx="300" cy="60" r="350" fill="none" stroke="${a}" stroke-width="6"/>`;body=LG(90,190,a)+C(440)+K(730);break;
  case 'vgradient':ov=`;--t:#fff;--h:#fff;--a:#fff;--b:${pn}`;bg=`<defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pn}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="600" height="1080" fill="url(#${uid})"/><circle cx="520" cy="980" r="260" fill="#fff" opacity=".07"/><circle cx="60" cy="120" r="160" fill="#fff" opacity=".06"/>`;body=LG(110,190,'#fff')+C(380)+K(680);break;
  case 'vblob':bg=`<circle cx="520" cy="60" r="230" fill="${pn}" opacity=".9"/><circle cx="80" cy="1040" r="240" fill="${a}" opacity=".22"/><circle cx="380" cy="1100" r="140" fill="${pn}" opacity=".5"/><circle cx="130" cy="140" r="36" fill="${a}" opacity=".5"/>`;body=LG(130,170)+C(380)+K(680);break;
+ case 'vdark':ov=`;--b:${pn};--t:#ECE7DC;--h:#fff`;bg=`<rect x="40" y="40" width="520" height="2" fill="${a}"/><rect x="40" y="48" width="520" height="1" fill="${a}" opacity=".6"/><rect x="40" y="1031" width="520" height="1" fill="${a}" opacity=".6"/><rect x="40" y="1038" width="520" height="2" fill="${a}"/><rect x="288" y="28" width="24" height="24" fill="${a}" transform="rotate(45 300 40)"/><rect x="288" y="1027" width="24" height="24" fill="${a}" transform="rotate(45 300 1039)"/>`;body=LG(120,170,a)+C(350)+K(650);break;
+ case 'vhalf':bg=`<rect width="600" height="560" fill="${pn}"/><rect y="560" width="600" height="8" fill="${a}"/>`;body=LG(90,160,'#fff')+C(300,'--h:#fff;color:#fff')+K(640);break;
+ case 'vletter':{const ch=esc((d.name||'م').trim().charAt(0));bg=`<rect y="1066" width="600" height="14" fill="${a}"/>`;body=`<div class="big" style="left:0;right:0;text-align:center;top:-60px;font-size:720px">${ch}</div>`+LG(130,150)+C(360)+K(660);break}
+ case 'vsunrise':bg=[300,240,180,120].map((r,i)=>`<circle cx="300" cy="1080" r="${r}" fill="${i%2?a:pn}" opacity="${i%2?.55:1}"/>`).join('');body=LG(80,150)+C(280)+K(560);break;
+ case 'vmosaic':{let q='';for(let i=0;i<12;i++)for(let j=0;j<6;j++){const k=(i*7+j*13)%5;q+=`<rect x="${i*50}" y="${j*50}" width="50" height="50" fill="${k===1?a:pn}" opacity="${[1,.9,.75,.55,.85][k]}"/>`}
+  bg=q;body=`<div class="ab" style="left:200px;top:50px;width:200px;height:200px;background:var(--b);border-radius:28px;display:grid;place-items:center">${logoHTML(st,side,150)}</div>`+C(360)+K(660);break}
+ case 'vticket':bg=`<rect width="600" height="330" fill="${pn}"/><line x1="40" y1="330" x2="560" y2="330" stroke="${a}" stroke-width="4" stroke-dasharray="14 12"/><circle cx="0" cy="330" r="32" fill="${b}"/><circle cx="600" cy="330" r="32" fill="${b}"/>`;body=LG(80,170,'#fff')+C(400)+K(690);break;
+ case 'vchips':bg=`<circle cx="300" cy="-40" r="250" fill="${a}" opacity=".15"/><circle cx="300" cy="-40" r="180" fill="${pn}"/>`;body=LG(20,110,'#fff')+C(270)+`<div class="ab chp" style="left:0;right:0;top:580px;display:grid;justify-items:center"><div class="ct" style="display:inline-grid;gap:14px">${contacts(st,d).replace(/^<div class="ct">|<\/div>$/g,'')}</div></div>`;break;
+ case 'vbrutal':{const id='p'+uid;bg=`<defs><pattern id="${id}" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2.5" fill="${pn}" opacity=".35"/></pattern></defs><rect width="600" height="1080" fill="url(#${id})"/>`;
+  body=`<div class="ab" style="left:40px;top:50px;width:500px;height:950px;background:var(--b);border:5px solid var(--h);box-shadow:20px 20px 0 var(--a)"></div>`+LG(120,150)+C(330,'left:80px;right:80px')+K(640);break}
  }
- return `<div class="bc v" dir="${dir}" style="${vars(st)}${ov}"><svg class="o" viewBox="0 0 600 1080">${bg}</svg>${bgLogo(st,side,600,1080)}${body}</div>`;
+ return `<div class="bc v" dir="${dir}" style="${vars(st,side)}${ov}"><svg class="o" viewBox="0 0 600 1080">${bg}</svg>${bgLogo(st,side,600,1080)}${body}</div>`;
 }
 
 /* ---------- ui ---------- */
@@ -349,7 +394,7 @@ function preview(){const v=S.orient==='v';$('orq').querySelectorAll('button').fo
 }
 let q=0;const upd=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;preview();save()})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target;io.unobserve(b);
- const m=b.querySelector('.mini');m.innerHTML=`<div>${bc({...S,lay:b.dataset.l,pal:+b.dataset.p},'ar')}</div>`;fit(m);ro.observe(m)}),{rootMargin:'300px'});
+ const m=b.querySelector('.mini');m.innerHTML=`<div>${bc({...S,lay:b.dataset.l,pal:+b.dataset.p,cb:'',ct:'',ca:'',ch:'',cp:''},'ar')}</div>`;fit(m);ro.observe(m)}),{rootMargin:'300px'});
 function setProf(id){const p=PR(id);S.prof=id;if(!S.edited&&p[3]){S.ar.title=p[3];S.en.title=p[4];S.ar.company=p[5];S.en.company=p[6]}
  else if(!S.edited){S.ar.title=SAMPLE.ar.title;S.en.title=SAMPLE.en.title;S.ar.company=SAMPLE.ar.company;S.en.company=SAMPLE.en.company}}
 function gallery(){const v=S.orient==='v',L=LAYS();let h='';
@@ -371,6 +416,12 @@ function form(){
 function style(){
  $('p-s').innerHTML=`<h3>الألوان</h3><div class="sw">${PAL.map((p,i)=>`<button data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[5]} 50%,${p[3]} 50%)"></button>`).join('')}</div>
  <h3>الخط</h3><div class="opts">${FONTS.map(f=>`<button data-font="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.font===f[0]}">${f[1]}</button>`).join('')}</div>
+ <h3>الخط الإنجليزي (للوجه الإنجليزي)</h3><div class="opts"><button data-fe="" aria-pressed="${!S.fe}">نفس الخط العربي</button>${MED.EFONTS.map(f=>`<button data-fe="${f[0]}" style="font-family:'${f[0]}'" aria-pressed="${S.fe===f[0]}">${f[0]}</button>`).join('')}</div>
+ <label for="r-ns">حجم الاسم: ${S.ns||100}%</label><input type="range" id="r-ns" min="60" max="140" value="${S.ns||100}">
+ <label for="r-ts">حجم النص: ${S.ts||100}%</label><input type="range" id="r-ts" min="70" max="130" value="${S.ts||100}">
+ <h3>ظل الاسم</h3><div class="opts">${BSH.map(x=>`<button data-shd="${x[0]}" aria-pressed="${(S.shd||'none')===x[0]}">${x[1]}</button>`).join('')}</div>
+ <h3>ألوان على ذوقك</h3><div class="row4" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">${[['cb','الخلفية',1],['cp','اللوح والزخرفة',5],['ca','اللون المميز',3],['ch','الاسم',4],['ct','النص',2]].map(([k,n,i])=>`<label style="display:grid;gap:4px;font-size:14px">${n}<input type="color" id="k-${k}" value="${P(S)[i]}" style="width:100%;height:44px;border:0;background:none"></label>`).join('')}</div>
+ <button data-rcol="1" class="btn" style="background:var(--bg);margin-top:8px;min-height:40px;padding:6px 14px">رجوع لألوان التصميم</button>
  <h3>الشكل</h3><div class="opts">${LAYS().map(l=>`<button data-lay="${l[0]}" aria-pressed="${S.lay===l[0]}">${l[1]}</button>`).join('')}</div>
  <h3>الوجه الخلفي</h3><div class="opts"><button data-back="en" aria-pressed="${S.back==='en'}">بياناتي بالإنجليزية</button><button data-back="logo" aria-pressed="${S.back==='logo'}">الشعار واسم الشركة</button></div>
  <h3>الشعار في البطاقة</h3><div class="opts"><button data-show="1" aria-pressed="${S.showLogo!==0}">ظاهر</button><button data-show="0" aria-pressed="${S.showLogo===0}">مخفي</button></div>
@@ -385,12 +436,12 @@ function tab(t){S.tab=t;['d','f','s'].forEach(k=>{$('t-'+k).setAttribute('aria-s
 $('p-d').addEventListener('click',e=>{const o=e.target.closest('[data-or]'),pf=e.target.closest('[data-prof]');
  if(o){if(S.orient!==o.dataset.or){S.orient=o.dataset.or;S.lay=LAYS()[0][0]}gallery();upd();return}
  if(pf){setProf(pf.dataset.prof);gallery();upd();return}
- const b=e.target.closest('.th');if(!b)return;S.lay=b.dataset.l;S.pal=+b.dataset.p;
+ const b=e.target.closest('.th');if(!b)return;S.lay=b.dataset.l;S.pal=+b.dataset.p;S.cb=S.ct=S.ca=S.ch=S.cp='';
  $('p-d').querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();
  if(innerWidth<900)$('front').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
 $('p-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.pal!==undefined)S.pal=+d.pal;else if(d.font)S.font=d.font;else if(d.lay)S.lay=d.lay;else if(d.back)S.back=d.back;else if(d.show)S.showLogo=+d.show;else if(d.bgl)S.bgLogo=d.bgl;else return;style();upd()});
-$('p-s').addEventListener('input',e=>{const id=e.target.id;if(!id.startsWith('r-'))return;const k=id.slice(2);S[k]=+e.target.value;const l=e.target.previousElementSibling;if(l)l.textContent=l.textContent.replace(/\d+%/,S[k]+'%');upd()});
+ if(d.pal!==undefined){S.pal=+d.pal;S.cb=S.ct=S.ca=S.ch=S.cp=''}else if(d.fe!==undefined)S.fe=d.fe;else if(d.shd)S.shd=d.shd;else if(d.rcol){S.cb=S.ct=S.ca=S.ch=S.cp=''}else if(d.font)S.font=d.font;else if(d.lay)S.lay=d.lay;else if(d.back)S.back=d.back;else if(d.show)S.showLogo=+d.show;else if(d.bgl)S.bgLogo=d.bgl;else return;style();upd()});
+$('p-s').addEventListener('input',e=>{const id=e.target.id;if(id.startsWith('k-')){S[id.slice(2)]=e.target.value;upd();return}if(!id.startsWith('r-'))return;const k=id.slice(2);S[k]=+e.target.value;const l=e.target.previousElementSibling;if(l)l.textContent=l.textContent.replace(/\d+%/,S[k]+'%');upd()});
 $('p-f').addEventListener('input',e=>{const id=e.target.id;if(!id||id==='lg')return;if(!ACC&&!FREE.includes(id))return;
  const [g,k]=id.split('-'),v=e.target.value;if(g==='a')S.ar[k]=v;else if(g==='e')S.en[k]=v;else if(g==='c')S[k]=v;if(k==='title'||k==='company')S.edited=1;upd()});
 function needBuy(){$('buy').hidden=false;$('buy').scrollIntoView({block:'center',behavior:'smooth'})}
