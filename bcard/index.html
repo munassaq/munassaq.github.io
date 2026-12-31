@@ -125,6 +125,7 @@ h3{margin:18px 0 8px;font-size:16px}
   </div>
 </main>
 <script src="../ed.js"></script>
+<script src="../qr.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -219,7 +220,7 @@ const PR=id=>PROF.find(p=>p[0]===id)||PROF[0];
 const SAMPLE={ar:{name:'محمد عبدالله',title:'مدير تسويق',company:'شركة الأفق للتقنية',city:'الرياض، المملكة العربية السعودية'},
  en:{name:'Mohammed Abdullah',title:'Marketing Manager',company:'Al-Ofuq Technology',city:'Riyadh, Saudi Arabia'},
  phone:'+966 55 123 4567',email:'name@example.com',web:'www.example.com'};
-let S={showLogo:1,lgop:100,lgsz:100,bgLogo:'none',bgop:12,bgsz:80,orient:'h',lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',prof:'general',edited:0,ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web};
+let S={showLogo:1,lgop:100,lgsz:100,bgLogo:'none',bgop:12,bgsz:80,orient:'h',lay:'split',pal:0,font:'Tajawal',back:'en',tab:'d',logo:'',prof:'general',edited:0,ar:{...SAMPLE.ar},en:{...SAMPLE.en},phone:SAMPLE.phone,email:SAMPLE.email,web:SAMPLE.web,qrl:''};
 
 const KEYS={'4e46653c9a9784d268b7a3911bb2b6b323b0b9fa4e6a1a84926ec857a8355706':1,'5b8110207b46944293cc8e131a88a79aed2fc5af535e3e2cff8a60079efd711f':1};
 const OTHER={'a51cb2e902716191cadbbf3b4ec3f12d1122b364ad57113273f3197f7375ae4a':'cards','7826b5652bd29f9544d399746914414f89ba995437d0e6a6a2995fc4ce107370':'cards','0ded8f0a3c0b34235979af59cbc12da61e3dbb347e198e0e4ab5d0b04b6b8f85':'cards','1f2b13f374238d90e43c74de09094dda1b550f1f06ba293eb3bc9f63d1c336d5':'cards','133e44e9a11f0c731d4a6b86f8e3d512034464c52afc5f417ea725a907600761':'cv','1819c0eff95688d403bec5f299a06a760b30a24cc2ea60e2aa8d96fb8dfb9725':'cv','879153210fc65ae495823dfc4ff1396bdd4efbd0a8d00562de24fad2813a2c17':'rate'};
@@ -250,10 +251,16 @@ const rgba=(h,al)=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').ma
 function P(st){const p=PAL[st.pal]||PAL[0];return [p[0],st.cb||p[1],st.ct||p[2],st.ca||p[3],st.ch||p[4],st.cp||p[5]]}
 function vars(st,side){const [,b,t,a,h]=P(st),f=side==='en'&&st.fe?`'${st.fe}','${st.font}'`:`'${st.font}'`,sh=(BSH.find(x=>x[0]===st.shd)||BSH[0])[2];
  return `--b:${b};--t:${t};--a:${a};--h:${h};--f:${f},Tajawal,sans-serif;--ns:${(st.ns||100)/100};--ts:${(st.ts||100)/100};--shd:${sh};--mk:${rgba(a,.35)};--chp:${rgba(a,.16)}`}
-function logoSide(st,W,H){const [,,,a,,pn]=P(st),d2=st.ar;
+const QRC=new Map();
+function qrSVG(text,size){let v=QRC.get(text);if(!v){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;v={n,d};QRC.set(text,v)}
+ return `<svg width="${size}" height="${size}" viewBox="-2 -2 ${v.n+4} ${v.n+4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${v.n+4}" height="${v.n+4}" fill="#fff"/><path d="${v.d}" fill="#000"/></svg>`}
+function qrLink(st){const w=String(st.qrl||'').trim();if(!w)return '';return /^[a-z][a-z0-9+.-]*:/i.test(w)?w:'https://'+w}
+function logoSide(st,W,H){const [,,,a,,pn]=P(st),d2=st.ar,qt=typeof qrcode!=='undefined'?qrLink(st):'',v=H>W;
+ const qb=qt?`<div style="display:grid;justify-items:center;gap:10px"><div style="background:#fff;padding:12px;border-radius:16px;line-height:0">${qrSVG(qt,v?250:220)}</div><div style="font-size:24px;color:${a};font-weight:700">امسح الرمز</div></div>`:'';
+ const main=`<div style="display:grid;justify-items:center;gap:18px">${markHTML(st,'ar',qt&&!v?170:220,a,1)}<div style="font-size:${qt&&!v?38:44}px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div>`;
  return `<div class="bc" dir="rtl" style="${vars(st)};--b:${pn};width:${W}px;height:${H}px;display:grid;place-items:center;text-align:center">
   <svg class="o" viewBox="0 0 ${W} ${H}"><rect x="30" y="30" width="${W-60}" height="${H-60}" fill="none" stroke="${a}" stroke-width="3" opacity=".7"/></svg>
-  <div style="position:relative;display:grid;justify-items:center;gap:18px;padding:0 50px">${markHTML(st,'ar',220,a,1)}<div style="font-size:44px;font-weight:800;color:#fff">${esc(d2.company||d2.name)}</div><div style="font-size:28px;color:${a};direction:ltr">${esc(st.web||'')}</div></div></div>`}
+  <div style="position:relative;display:${qt&&!v?'flex':'grid'};${qt&&!v?'align-items:center;gap:60px':'justify-items:center;gap:40px'};padding:0 50px">${main}${qb}</div></div>`}
 function bcH(st,side){
  if(side==='logo')return logoSide(st,1080,600);
  const [,b,t,a,h,pn]=P(st),d=side==='ar'?st.ar:st.en,dir=side==='ar'?'rtl':'ltr',L=st.lay;
@@ -411,6 +418,7 @@ function form(){
  `<h3>الوجه العربي</h3>${f('a-name','الاسم',S.ar.name)}${f('a-title','المسمى الوظيفي',S.ar.title)}${f('a-company','الشركة أو المكتب (اختياري)',S.ar.company)}${f('a-city','المدينة أو العنوان (اختياري)',S.ar.city)}
  <h3>English side</h3>${f('e-name','Name',S.en.name,'ltr')}${f('e-title','Job title',S.en.title,'ltr')}${f('e-company','Company (optional)',S.en.company,'ltr')}${f('e-city','City (optional)',S.en.city,'ltr')}
  <h3>التواصل (يظهر في الوجهين)</h3>${f('c-phone','الجوال',S.phone,'ltr','tel')}${f('c-email','البريد الإلكتروني',S.email,'ltr','email')}${f('c-web','الموقع أو الحساب (اختياري)',S.web,'ltr')}
+ <h3>رمز QR (اختياري)</h3>${f('c-qrl','رابط الرمز: موقعك أو حسابك أو واتساب',S.qrl||'','ltr','url')}<p style="font-size:14px;color:var(--mute);margin:4px 0 0">اتركه فارغًا إذا لا تريد رمزًا. يظهر الرمز في الوجه الخلفي عند اختيار «الشعار واسم الشركة».</p>
  <h3>الشعار (اختياري)</h3><div class="logo"><div class="pv" style="background-image:${S.logo?`url(${S.logo})`:'none'}"></div><div><input type="file" id="lg" accept="image/*">${S.logo?'<button type="button" class="btn" id="rmlogo" style="background:var(--bg);margin-top:8px;min-height:40px;padding:6px 14px">حذف الشعار</button>':''}</div></div>
  <p style="font-size:14px;color:var(--mute)">بدون شعار، يظهر رمز مهنتك، أو أول حرف من اسم شركتك.</p>`}
 function style(){
