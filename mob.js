@@ -17,7 +17,8 @@ b.onclick=function(){big=!big;lbl();adj()};
 st.appendChild(b);
 var pn=st.parentElement.querySelector('.panel'),tb=pn&&(pn.querySelector('.tabs')||document.getElementById('steps')),home=tb&&tb.parentNode,nx=tb&&tb.nextSibling;
 if(tb)tb.classList.add('mtabs');
-function place(){if(!tb||!pn||pn.contains(home))return;if(mq.matches){if(tb.parentNode!==pn)pn.insertBefore(tb,pn.firstChild)}else if(tb.parentNode!==home)home.insertBefore(tb,nx)}
+if(tb)new MutationObserver(function(){if(!mq.matches)return;var c=tb.querySelector('[aria-current],[aria-selected="true"]');if(c&&tb.scrollWidth>tb.clientWidth){var r=c.getBoundingClientRect(),q=tb.getBoundingClientRect();if(r.left<q.left||r.right>q.right)tb.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)}}).observe(tb,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-selected']});
+function place(){if(!tb||!pn||pn.contains(home))return;if(mq.matches){if(tb.nextSibling!==pn)pn.parentNode.insertBefore(tb,pn)}else if(tb.parentNode!==home)home.insertBefore(tb,nx)}
 var t=0;
 function adj(){
  place();document.documentElement.style.setProperty('--stH',(mq.matches?Math.round(st.getBoundingClientRect().height):0)+'px');
